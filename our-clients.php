@@ -596,27 +596,28 @@
                 <div class="industry-head reveal">
                     <span class="icon"><i class="fa fa-industry"></i></span>
                     <h3>Tea Manufacturing Industry</h3>
-                    <span class="badge">18 clients</span>
+                    <span class="badge">19 clients</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/1_1.png" alt="Lumbini Tea Factory" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/8.png" alt="Green House Tea Factory" loading="lazy"></div><div class="client-info"><h4>Green House Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Pitabaddara</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/13.png" alt="Avissawella Tea Factory" loading="lazy"></div><div class="client-info"><h4>Avissawella Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Avissawella</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/9.png" alt="Jasmine Valley Tea Factory" loading="lazy"></div><div class="client-info"><h4>Jasmine Valley Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Hiniduma</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/haughton.jpg" alt="Haughton Tea Factory" loading="lazy"></div><div class="client-info"><h4>Haughton Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kalawana</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/17.png" alt="Mihidum Valley Tea Factory" loading="lazy"></div><div class="client-info"><h4>Mihidum Valley Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Pitigala</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/11.png" alt="Kamarangapitiya Tea Factory" loading="lazy"></div><div class="client-info"><h4>Kamarangapitiya Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Palmadulla</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/20.png" alt="Doralavitiyahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>Doralavitiyahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Palmadulla</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/18.png" alt="New Doralavitiyahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>New Doralavitiyahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kahawatta</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/19.png" alt="Kadigalahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>Kadigalahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Balangoda</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/hidellena.jpg" alt="Hidellana Tea Factory" loading="lazy"></div><div class="client-info"><h4>Hidellana Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kuruwita</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/2.png" alt="Lumbini Tea Exports" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Exports (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/9_1.png" alt="Winwood Tea Factory" loading="lazy"></div><div class="client-info"><h4>Winwood Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Ingiriya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/27.png" alt="Daduwangala Tea Factory" loading="lazy"></div><div class="client-info"><h4>Daduwangala Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kuruwita</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/28.png" alt="Biyolta Tea Factory" loading="lazy"></div><div class="client-info"><h4>Biyolta Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Urubokka</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/29.png" alt="Nawalakanda Tea Factory" loading="lazy"></div><div class="client-info"><h4>Nawalakanda Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Nivithigala</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/30.png" alt="Ambathanna Tea Factory" loading="lazy"></div><div class="client-info"><h4>Ambathanna Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Bandarawela</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/31.png" alt="Malpudanalla Tea Factory" loading="lazy"></div><div class="client-info"><h4>Malpudanalla Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Opatha</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/mathota-tea-factory.png" alt="Mathota Tea Factory" loading="lazy"></div><div class="client-info"><h4>Mathota Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/lumbini-tea-factory-pvt-ltd.png" alt="Lumbini Tea Factory" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/green-house-tea-factory-pvt-ltd.png" alt="Green House Tea Factory" loading="lazy"></div><div class="client-info"><h4>Green House Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Pitabaddara</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/avissawella-tea-factory.png" alt="Avissawella Tea Factory" loading="lazy"></div><div class="client-info"><h4>Avissawella Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Avissawella</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/jasmine-valley-tea-factory-pvt-ltd.png" alt="Jasmine Valley Tea Factory" loading="lazy"></div><div class="client-info"><h4>Jasmine Valley Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Hiniduma</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/haughton-tea-factory.jpg" alt="Haughton Tea Factory" loading="lazy"></div><div class="client-info"><h4>Haughton Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kalawana</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/mihidum-valley-tea-factory.png" alt="Mihidum Valley Tea Factory" loading="lazy"></div><div class="client-info"><h4>Mihidum Valley Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Pitigala</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/kamarangapitiya-tea-factory.png" alt="Kamarangapitiya Tea Factory" loading="lazy"></div><div class="client-info"><h4>Kamarangapitiya Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Palmadulla</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/doralavitiyahena-tea-factory.png" alt="Doralavitiyahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>Doralavitiyahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Palmadulla</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/new-doralavitiyahena-tea-factory.png" alt="New Doralavitiyahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>New Doralavitiyahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kahawatta</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/kadigalahena-tea-factory.png" alt="Kadigalahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>Kadigalahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Balangoda</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/hidellana-tea-factory.jpg" alt="Hidellana Tea Factory" loading="lazy"></div><div class="client-info"><h4>Hidellana Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kuruwita</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/lumbini-tea-exports-pvt-ltd.png" alt="Lumbini Tea Exports" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Exports (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/winwood-tea-factory.png" alt="Winwood Tea Factory" loading="lazy"></div><div class="client-info"><h4>Winwood Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Ingiriya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/daduwangala-tea-factory.png" alt="Daduwangala Tea Factory" loading="lazy"></div><div class="client-info"><h4>Daduwangala Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kuruwita</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/biyolta-tea-factory.png" alt="Biyolta Tea Factory" loading="lazy"></div><div class="client-info"><h4>Biyolta Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Urubokka</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/nawalakanda-tea-factory.png" alt="Nawalakanda Tea Factory" loading="lazy"></div><div class="client-info"><h4>Nawalakanda Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Nivithigala</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/ambathanna-tea-factory.png" alt="Ambathanna Tea Factory" loading="lazy"></div><div class="client-info"><h4>Ambathanna Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Bandarawela</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/malpudanalla-tea-factory.png" alt="Malpudanalla Tea Factory" loading="lazy"></div><div class="client-info"><h4>Malpudanalla Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Opatha</span></div></div>
                 </div>
             </div>
 
@@ -628,11 +629,11 @@
                     <span class="badge">5 clients</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/4_1.png" alt="Maduragoda Tea Estate" loading="lazy"></div><div class="client-info"><h4>Maduragoda Tea Estate</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/3.png" alt="Lumbini Tea Estate" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Estate</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/5.png" alt="Amingos Tea Estate" loading="lazy"></div><div class="client-info"><h4>Amingos Tea Estate (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/31.png" alt="Malpudanalla Plantation" loading="lazy"></div><div class="client-info"><h4>Malpudanalla Plantation (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Opatha</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/32.png" alt="Haughton Plantation" loading="lazy"></div><div class="client-info"><h4>Haughton Plantation (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Kalawana</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/maduragoda-tea-estate.png" alt="Maduragoda Tea Estate" loading="lazy"></div><div class="client-info"><h4>Maduragoda Tea Estate</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/lumbini-tea-estate.png" alt="Lumbini Tea Estate" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Estate</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/amingos-tea-estate-pvt-ltd.png" alt="Amingos Tea Estate" loading="lazy"></div><div class="client-info"><h4>Amingos Tea Estate (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/malpudanalla-tea-factory.png" alt="Malpudanalla Plantation" loading="lazy"></div><div class="client-info"><h4>Malpudanalla Plantation (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Opatha</span></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/haughton-plantation-pvt-ltd.png" alt="Haughton Plantation" loading="lazy"></div><div class="client-info"><h4>Haughton Plantation (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Kalawana</span></div></div>
                 </div>
             </div>
 
@@ -644,12 +645,12 @@
                     <span class="badge">6 clients</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/25.png" alt="KAATSU International University" loading="lazy"></div><div class="client-info"><h4>KAATSU International University</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/gateway.png" alt="Gateway Graduate School" loading="lazy"></div><div class="client-info"><h4>Gateway Graduate School</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/ca.png" alt="CA Sri Lanka" loading="lazy"></div><div class="client-info"><h4>CA Sri Lanka</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/american.png" alt="American College of Higher Education" loading="lazy"></div><div class="client-info"><h4>American College of Higher Education</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/esoft.png" alt="ESOFT Metro Campus" loading="lazy"></div><div class="client-info"><h4>ESOFT Metro Campus</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/csbm.png" alt="CSBM Campus" loading="lazy"></div><div class="client-info"><h4>CSBM Campus</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/kaatsu-international-university.png" alt="KAATSU International University" loading="lazy"></div><div class="client-info"><h4>KAATSU International University</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/gateway-graduate-school.png" alt="Gateway Graduate School" loading="lazy"></div><div class="client-info"><h4>Gateway Graduate School</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/ca-sri-lanka.png" alt="CA Sri Lanka" loading="lazy"></div><div class="client-info"><h4>CA Sri Lanka</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/american-college-of-higher-education.png" alt="American College of Higher Education" loading="lazy"></div><div class="client-info"><h4>American College of Higher Education</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/esoft-metro-campus.png" alt="ESOFT Metro Campus" loading="lazy"></div><div class="client-info"><h4>ESOFT Metro Campus</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/csbm-campus.png" alt="CSBM Campus" loading="lazy"></div><div class="client-info"><h4>CSBM Campus</h4></div></div>
                 </div>
             </div>
 
@@ -661,8 +662,8 @@
                     <span class="badge">2 clients</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/8_1.png" alt="ARYA Hospitals" loading="lazy"></div><div class="client-info"><h4>ARYA Hospitals (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/1_2.png" alt="SLIM Pharmaceuticals" loading="lazy"></div><div class="client-info"><h4>SLIM Pharmaceuticals (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/arya-hospitals-pvt-ltd.png" alt="ARYA Hospitals" loading="lazy"></div><div class="client-info"><h4>ARYA Hospitals (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/slim-pharmaceuticals-pvt-ltd.png" alt="SLIM Pharmaceuticals" loading="lazy"></div><div class="client-info"><h4>SLIM Pharmaceuticals (Pvt) Ltd</h4></div></div>
                 </div>
             </div>
 
@@ -674,9 +675,9 @@
                     <span class="badge">3 clients</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/4.png" alt="Anuradha Distributors" loading="lazy"></div><div class="client-info"><h4>Anuradha Distributors (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/2_1.png" alt="Master Panels" loading="lazy"></div><div class="client-info"><h4>Master Panels (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/7_1.png" alt="Zenra Echo Products" loading="lazy"></div><div class="client-info"><h4>Zenra Echo Products (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/anuradha-distributors-pvt-ltd.png" alt="Anuradha Distributors" loading="lazy"></div><div class="client-info"><h4>Anuradha Distributors (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/master-panels-pvt-ltd.png" alt="Master Panels" loading="lazy"></div><div class="client-info"><h4>Master Panels (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/zenra-echo-products-pvt-ltd.png" alt="Zenra Echo Products" loading="lazy"></div><div class="client-info"><h4>Zenra Echo Products (Pvt) Ltd</h4></div></div>
                 </div>
             </div>
 
@@ -688,7 +689,7 @@
                     <span class="badge">1 client</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/7.png" alt="SAVANAH Outdoor" loading="lazy"></div><div class="client-info"><h4>SAVANAH Outdoor (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/savanah-outdoor-pvt-ltd.png" alt="SAVANAH Outdoor" loading="lazy"></div><div class="client-info"><h4>SAVANAH Outdoor (Pvt) Ltd</h4></div></div>
                 </div>
             </div>
 
@@ -700,7 +701,7 @@
                     <span class="badge">1 client</span>
                 </div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/10.png" alt="North Port Logistics" loading="lazy"></div><div class="client-info"><h4>North Port Logistics (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/north-port-logistics-pvt-ltd.png" alt="North Port Logistics" loading="lazy"></div><div class="client-info"><h4>North Port Logistics (Pvt) Ltd</h4></div></div>
                 </div>
             </div>
 
