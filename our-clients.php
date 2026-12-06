@@ -289,6 +289,14 @@
             transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), border-color .4s ease, box-shadow .4s ease;
         }
         .client-card:hover .client-logo img { transform: scale(1.03); border-color: rgba(13,179,164,.35); box-shadow: 0 10px 26px rgba(13,179,164,.14); }
+        .text-logo {
+            width: 100%; aspect-ratio: 2 / 1; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+            background: linear-gradient(135deg, #eef9f7, #ffffff 58%, #edf4fb);
+            border: 1px solid rgba(15,23,42,.07); color: var(--abc-secondary);
+            text-align: center; font-size: 13px; font-weight: 800; line-height: 1.25; padding: 14px;
+        }
+        .text-logo i { font-size: 28px; color: var(--abc-primary); }
         .client-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 20px 20px; text-align: center; }
         .client-info h4 { font-size: 15.5px; font-weight: 700; color: var(--abc-deep); line-height: 1.35; }
         .client-info .location {
@@ -546,10 +554,10 @@
 
             <!-- Stats -->
             <div class="stats-strip reveal">
-                <div class="stat"><span class="stat-icon"><i class="fa fa-users"></i></span><div><strong class="counter" data-target="36" data-suffix="+">0+</strong><span>Valued clients</span></div></div>
-                <div class="stat"><span class="stat-icon"><i class="fa fa-th-large"></i></span><div><strong class="counter" data-target="7">0</strong><span>Industries served</span></div></div>
-                <div class="stat"><span class="stat-icon"><i class="fa fa-industry"></i></span><div><strong class="counter" data-target="18">0</strong><span>Tea factories</span></div></div>
-                <div class="stat"><span class="stat-icon"><i class="fa fa-graduation-cap"></i></span><div><strong class="counter" data-target="6">0</strong><span>Education partners</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-users"></i></span><div><strong class="counter" data-target="51" data-suffix="+">0+</strong><span>Valued clients</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-th-large"></i></span><div><strong class="counter" data-target="12">0</strong><span>Industries served</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-industry"></i></span><div><strong class="counter" data-target="19">0</strong><span>Tea factories</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-graduation-cap"></i></span><div><strong class="counter" data-target="8">0</strong><span>Education partners</span></div></div>
             </div>
 
             <!-- Client slideshow -->
@@ -560,7 +568,7 @@
                         <h2>Our Clients at a Glance</h2>
                     </div>
                     <div class="showcase-controls">
-                        <span class="showcase-count"><b id="slideNow">01</b> / <span id="slideTotal">36</span></span>
+                        <span class="showcase-count"><b id="slideNow">01</b> / <span id="slideTotal">51</span></span>
                         <button class="sc-btn" id="slidePlay" aria-label="Pause slideshow"><i class="fa fa-pause"></i></button>
                         <button class="sc-btn" id="slidePrev" aria-label="Previous client"><i class="fa fa-angle-left"></i></button>
                         <button class="sc-btn" id="slideNext" aria-label="Next client"><i class="fa fa-angle-right"></i></button>
@@ -581,10 +589,15 @@
 
             <!-- Filter -->
             <div class="filter-bar reveal" role="tablist" aria-label="Filter clients by industry">
-                <button class="filter-btn active" data-filter="all"><i class="fa fa-th"></i> All <span class="count">36</span></button>
-                <button class="filter-btn" data-filter="tea-factory"><i class="fa fa-industry"></i> Tea Factories <span class="count">18</span></button>
+                <button class="filter-btn active" data-filter="all"><i class="fa fa-th"></i> All <span class="count">51</span></button>
+                <button class="filter-btn" data-filter="tea-factory"><i class="fa fa-industry"></i> Tea Factories <span class="count">19</span></button>
+                <button class="filter-btn" data-filter="tea-export"><i class="fa fa-globe"></i> Tea Exports <span class="count">1</span></button>
                 <button class="filter-btn" data-filter="tea-estate"><i class="fa fa-tree"></i> Tea Estates <span class="count">5</span></button>
-                <button class="filter-btn" data-filter="education"><i class="fa fa-graduation-cap"></i> Education <span class="count">6</span></button>
+                <button class="filter-btn" data-filter="hospitality"><i class="fa fa-bed"></i> Hospitality <span class="count">1</span></button>
+                <button class="filter-btn" data-filter="education"><i class="fa fa-graduation-cap"></i> Education <span class="count">8</span></button>
+                <button class="filter-btn" data-filter="cafeteria"><i class="fa fa-cutlery"></i> Cafeterias <span class="count">5</span></button>
+                <button class="filter-btn" data-filter="automotive"><i class="fa fa-car"></i> Automotive <span class="count">4</span></button>
+                <button class="filter-btn" data-filter="pet-care"><i class="fa fa-paw"></i> Pet Care <span class="count">1</span></button>
                 <button class="filter-btn" data-filter="healthcare"><i class="fa fa-hospital-o"></i> Healthcare <span class="count">2</span></button>
                 <button class="filter-btn" data-filter="distributors"><i class="fa fa-handshake-o"></i> Distributors <span class="count">3</span></button>
                 <button class="filter-btn" data-filter="advertising"><i class="fa fa-bullhorn"></i> Advertising <span class="count">1</span></button>
@@ -621,6 +634,30 @@
                 </div>
             </div>
 
+            <!-- Tea Export Industry -->
+            <div class="industry" data-group="tea-export">
+                <div class="industry-head reveal">
+                    <span class="icon"><i class="fa fa-globe"></i></span>
+                    <h3>Tea Export Industry</h3>
+                    <span class="badge">1 client</span>
+                </div>
+                <div class="clients-grid">
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/giri-tea-marketing.svg" alt="Giri Tea Marketing" loading="lazy"></div><div class="client-info"><h4>Giri Tea Marketing (Private) Limited</h4></div></div>
+                </div>
+            </div>
+
+            <!-- Hospitality & Rental Property Industry -->
+            <div class="industry" data-group="hospitality">
+                <div class="industry-head reveal">
+                    <span class="icon"><i class="fa fa-bed"></i></span>
+                    <h3>Hospitality &amp; Rental Property Management Industry</h3>
+                    <span class="badge">1 client</span>
+                </div>
+                <div class="clients-grid">
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/yaka-residencies.png" alt="Yaka Residencies" loading="lazy"></div><div class="client-info"><h4>Yaka Residencies</h4><span class="location"><i class="fa fa-globe"></i> yakaresidencies.com</span></div></div>
+                </div>
+            </div>
+
             <!-- Tea Estate Industry -->
             <div class="industry" data-group="tea-estate">
                 <div class="industry-head reveal">
@@ -642,7 +679,7 @@
                 <div class="industry-head reveal">
                     <span class="icon"><i class="fa fa-graduation-cap"></i></span>
                     <h3>Educational Industry</h3>
-                    <span class="badge">6 clients</span>
+                    <span class="badge">8 clients</span>
                 </div>
                 <div class="clients-grid">
                     <div class="client-card"><div class="client-logo"><img src="images/clients/kaatsu-international-university.png" alt="KAATSU International University" loading="lazy"></div><div class="client-info"><h4>KAATSU International University</h4></div></div>
@@ -651,6 +688,8 @@
                     <div class="client-card"><div class="client-logo"><img src="images/clients/american-college-of-higher-education.png" alt="American College of Higher Education" loading="lazy"></div><div class="client-info"><h4>American College of Higher Education</h4></div></div>
                     <div class="client-card"><div class="client-logo"><img src="images/clients/esoft-metro-campus.png" alt="ESOFT Metro Campus" loading="lazy"></div><div class="client-info"><h4>ESOFT Metro Campus</h4></div></div>
                     <div class="client-card"><div class="client-logo"><img src="images/clients/csbm-campus.png" alt="CSBM Campus" loading="lazy"></div><div class="client-info"><h4>CSBM Campus</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/polymath-college.svg" alt="Polymath College" loading="lazy"></div><div class="client-info"><h4>Polymath College</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/polymath-campus.svg" alt="Polymath Campus" loading="lazy"></div><div class="client-info"><h4>Polymath Campus</h4></div></div>
                 </div>
             </div>
 
@@ -775,7 +814,7 @@
 
     <!-- WHATSAPP -->
     <a class="abc-wa" wa-tooltip="Click here to chat with Us" target="_blank" href="https://wa.me/94768036368?text=Hey,%20Can%20i%20know%20about%20your%20consultancy%20services?" aria-label="Chat with Alex Business Consultancy on WhatsApp">
-        <svg width="36" height="36" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23.8759 4.06939C21.4959 1.68839 18.3316 0.253548 14.9723 0.0320463C11.613 -0.189455 8.28774 0.817483 5.61565 2.86535C2.94357 4.91323 1.10682 7.86244 0.447451 11.1638C-0.21192 14.4652 0.351026 17.8937 2.03146 20.8109L0.0625 28.0004L7.42006 26.0712C9.45505 27.1794 11.7353 27.7601 14.0524 27.7602H14.0583C16.8029 27.7599 19.4859 26.946 21.768 25.4212C24.0502 23.8965 25.829 21.7294 26.8798 19.1939C27.9305 16.6583 28.206 13.8682 27.6713 11.1761C27.1367 8.48406 25.8159 6.01095 23.8759 4.06939Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.6291 7.98363C10.3723 7.41271 10.1019 7.40123 9.85771 7.39143C9.65779 7.38275 9.42903 7.38331 9.20083 7.38331C8.8562 7.42837 8.54154 7.57602 8.28663 7.81227C7.899 8.17929 7.08655 9.11526 7.08655 10.6711C7.08655 12.3578 8.31519 13.9877 8.48655 14.2164C8.65791 14.4452 10.8581 18.0169 14.3425 19.3908C17.2382 20.5327 17.8276 20.3056 18.4562 20.2485C19.0848 20.1913 20.4843 19.4194 20.7701 18.6189C21.056 17.8183 21.0557 17.1323 20.9701 16.989C20.8844 16.8456 20.6559 16.7605 20.3129 16.5889C19.9699 16.4172 18.2849 15.5879 17.9704 15.4736C17.656 15.3594 17.4275 15.3023 17.199 15.6455C16.9705 15.9888 16.3139 16.7602 16.1137 16.9895C15.9135 17.2189 15.7136 17.2471 15.3709 17.0758C14.3603 16.6729 13.4275 16.0972 12.6143 15.3745C11.8648 14.6818 11.2221 13.8819 10.7072 13.0007C10.5073 12.6579 10.6857 12.472 10.8579 12.3007C11.0119 12.1472 11.2006 11.9005 11.3722 11.7003C11.5129 11.5271 11.6282 11.3346 11.7147 11.1289C11.7603 11.0343 11.7817 10.9299 11.7768 10.825C11.7719 10.7201 11.7409 10.6182 11.6867 10.5283C11.6001 10.3566 10.9337 8.66151 10.6291 7.98363Z" fill="#25D366"/></svg>
+        <svg width="36" height="36" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23.8759 4.06939C21.4959  1.68839 18.3316 0.253548 14.9723 0.0320463C11.613 -0.189455 8.28774 0.817483 5.61565 2.86535C2.94357 4.91323 1.10682 7.86244 0.447451 11.1638C-0.21192 14.4652 0.351026 17.8937 2.03146 20.8109L0.0625 28.0004L7.42006 26.0712C9.45505 27.1794 11.7353 27.7601 14.0524 27.7602H14.0583C16.8029 27.7599 19.4859 26.946 21.768 25.4212C24.0502 23.8965 25.829 21.7294 26.8798 19.1939C27.9305 16.6583 28.206 13.8682 27.6713 11.1761C27.1367 8.48406 25.8159 6.01095 23.8759 4.06939Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.6291 7.98363C10.3723 7.41271 10.1019 7.40123 9.85771 7.39143C9.65779 7.38275 9.42903 7.38331 9.20083 7.38331C8.8562 7.42837 8.54154 7.57602 8.28663 7.81227C7.899 8.17929 7.08655 9.11526 7.08655 10.6711C7.08655 12.3578 8.31519 13.9877 8.48655 14.2164C8.65791 14.4452 10.8581 18.0169 14.3425 19.3908C17.2382 20.5327 17.8276 20.3056 18.4562 20.2485C19.0848 20.1913 20.4843 19.4194 20.7701 18.6189C21.056 17.8183 21.0557 17.1323 20.9701 16.989C20.8844 16.8456 20.6559 16.7605 20.3129 16.5889C19.9699 16.4172 18.2849 15.5879 17.9704 15.4736C17.656 15.3594 17.4275 15.3023 17.199 15.6455C16.9705 15.9888 16.3139 16.7602 16.1137 16.9895C15.9135 17.2189 15.7136 17.2471 15.3709 17.0758C14.3603 16.6729 13.4275 16.0972 12.6143 15.3745C11.8648 14.6818 11.2221 13.8819 10.7072 13.0007C10.5073 12.6579 10.6857 12.472 10.8579 12.3007C11.0119 12.1472 11.2006 11.9005 11.3722 11.7003C11.5129 11.5271 11.6282 11.3346 11.7147 11.1289C11.7603 11.0343 11.7817 10.9299 11.7768 10.825C11.7719 10.7201 11.7409 10.6182 11.6867 10.5283C11.6001 10.3566 10.9337 8.66151 10.6291 7.98363Z" fill="#25D366"/></svg>
         <span class="button-text">Chat with Us</span>
     </a>
 
@@ -822,12 +861,16 @@
                 var tag = group.querySelector('.industry-head h3').textContent.replace(/ Industry$/, '');
                 group.querySelectorAll('.client-card').forEach(function(card) {
                     var img = card.querySelector('img');
+                    var textLogo = card.querySelector('.text-logo');
                     var name = card.querySelector('h4').textContent;
                     var locEl = card.querySelector('.location');
                     var slide = document.createElement('div');
                     slide.className = 'slide';
+                    var logoMarkup = img
+                        ? '<img src="' + img.getAttribute('src') + '" alt="' + img.getAttribute('alt') + '" loading="lazy">'
+                        : '<div class="text-logo"><i class="fa fa-building"></i><span>' + name + '</span></div>';
                     slide.innerHTML =
-                        '<img src="' + img.getAttribute('src') + '" alt="' + img.getAttribute('alt') + '" loading="lazy">' +
+                        logoMarkup +
                         '<div class="slide-caption"><span class="tag"></span><h4></h4>' +
                         (locEl ? '<div class="loc"><i class="fa fa-map-marker"></i> <span></span></div>' : '') + '</div>';
                     slide.querySelector('.tag').textContent = tag;

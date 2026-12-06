@@ -1081,11 +1081,22 @@
                 </div>
                 <h4>Charith B Premarathna</h4>
                 <div class="role">Business Finance Consultant</div>
-                <div class="qualification">Higher National Diploma in Accountancy (HNDA)</div>
+                <div class="qualification">HNDA, MAAT &middot; Higher National Diploma in Accountancy</div>
                 <div class="contact-info">
                     <a href="tel:+94701774467"><i class="fa fa-phone"></i> +94 70 177 4467</a>
                     <a href="mailto:charith@alexbc.lk"><i class="fa fa-envelope"></i> charith@alexbc.lk</a>
                 </div>
+            </div>
+
+            <!-- Prathiba Perera -->
+            <div class="team-card">
+                <div class="card-band"></div>
+                <div class="avatar">
+                    <img src="images/consultants/prathiba-perera.png" alt="Prathiba Perera">
+                </div>
+                <h4>Prathiba Perera</h4>
+                <div class="role">Finance Executive</div>
+                <div class="qualification">MSc Applied Finance (USJ)<br>CIMA - Passed Finalist<br>B.M. (Hons) in Accounting and Finance</div>
             </div>
 
             <!-- Thilakasiri Liyanage -->
