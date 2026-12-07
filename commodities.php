@@ -967,117 +967,69 @@
             <!-- BOP (Broken Orange Pekoe) -->
             <div class="category-title reveal"><i class="fa fa-leaf"></i> BOP (Broken Orange Pekoe)</div>
             <div class="commodities-grid reveal">
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOP.png" alt="BOP 50g" loading="lazy"></div>
-                <h4>BOP 50g</h4>
-                <div class="product-code">BOP-050</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-bop-tea-packet_2000.png" alt="Alex BOP Tea Packet" loading="lazy"></div>
+                    <h4>BOP Tea Packet</h4>
+                    <div class="product-code">BOP-PACKET</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOP.png" alt="BOP 100g" loading="lazy"></div>
-                <h4>BOP 100g</h4>
-                <div class="product-code">BOP-100</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-bop-tea-bags_2000.png" alt="Alex BOP Tea Bags" loading="lazy"></div>
+                    <h4>BOP Tea Bags</h4>
+                    <div class="product-code">BOP-BAGS</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOP.png" alt="BOP 250g" loading="lazy"></div>
-                <h4>BOP 250g</h4>
-                <div class="product-code">BOP-250</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOP.png" alt="BOP 500g" loading="lazy"></div>
-                <h4>BOP 500g</h4>
-                <div class="product-code">BOP-500</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                </div>
-            </div>
             </div>
 
-            <!-- BOPF (Broken Orange Pekoe Fanning) -->
-            <div class="category-title reveal"><i class="fa fa-leaf"></i> BOPF (Broken Orange Pekoe Fanning)</div>
+            <!-- BOPF (Broken Orange Pekoe Fannings) -->
+            <div class="category-title reveal"><i class="fa fa-leaf"></i> BOPF (Broken Orange Pekoe Fannings)</div>
             <div class="commodities-grid reveal">
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOPF.png" alt="BOPF 50g" loading="lazy"></div>
-                <h4>BOPF 50g</h4>
-                <div class="product-code">BOPF-050</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-bopf-tea-packet_2000.png" alt="Alex BOPF Tea Packet" loading="lazy"></div>
+                    <h4>BOPF Tea Packet</h4>
+                    <div class="product-code">BOPF-PACKET</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOPF.png" alt="BOPF 100g" loading="lazy"></div>
-                <h4>BOPF 100g</h4>
-                <div class="product-code">BOPF-100</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-bopf-tea-bags_2000.png" alt="Alex BOPF Tea Bags" loading="lazy"></div>
+                    <h4>BOPF Tea Bags</h4>
+                    <div class="product-code">BOPF-BAGS</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOPF.png" alt="BOPF 250g" loading="lazy"></div>
-                <h4>BOPF 250g</h4>
-                <div class="product-code">BOPF-250</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOPF.png" alt="BOPF 500g" loading="lazy"></div>
-                <h4>BOPF 500g</h4>
-                <div class="product-code">BOPF-500</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                </div>
-            </div>
             </div>
 
-            <!-- BOP Packets -->
-            <div class="category-title reveal"><i class="fa fa-archive"></i> BOP Packets</div>
+            <!-- Chai Tea -->
+            <div class="category-title reveal"><i class="fa fa-coffee"></i> Chai Tea</div>
             <div class="commodities-grid reveal">
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOP-PACKETS.png" alt="BOP 25 Packets" loading="lazy"></div>
-                <h4>BOP 25 Packets</h4>
-                <div class="product-code">BOP-P25</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-chai-tea-packet_2000.png" alt="Alex Chai Tea Packet" loading="lazy"></div>
+                    <h4>Chai Tea Packet</h4>
+                    <div class="product-code">CHAI-PACKET</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOP-PACKETS.png" alt="BOP 75 Packets" loading="lazy"></div>
-                <h4>BOP 75 Packets</h4>
-                <div class="product-code">BOP-P75</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-chai-tea-bags_2000.png" alt="Alex Chai Tea Bags" loading="lazy"></div>
+                    <h4>Chai Tea Bags</h4>
+                    <div class="product-code">CHAI-BAGS</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
             </div>
 
-            <!-- BOPF Packets -->
-            <div class="category-title reveal"><i class="fa fa-archive"></i> BOPF Packets</div>
+            <!-- Green Tea -->
+            <div class="category-title reveal"><i class="fa fa-leaf"></i> Green Tea</div>
             <div class="commodities-grid reveal">
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOPF-PACKETS.png" alt="BOPF 25 Packets" loading="lazy"></div>
-                <h4>BOPF 25 Packets</h4>
-                <div class="product-code">BOPF-P25</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-green-tea-packet_2000.png" alt="Alex Green Tea Packet" loading="lazy"></div>
+                    <h4>Green Tea Packet</h4>
+                    <div class="product-code">GREEN-PACKET</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
-            <div class="commodity-card">
-                <div class="product-image"><img src="images/commodities/BOPF-PACKETS.png" alt="BOPF 75 Packets" loading="lazy"></div>
-                <h4>BOPF 75 Packets</h4>
-                <div class="product-code">BOPF-P75</div>
-                <div class="stars">
-                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                <div class="commodity-card">
+                    <div class="product-image"><img src="images/commodities/alex-green-tea-bags_2000.png" alt="Alex Green Tea Bags" loading="lazy"></div>
+                    <h4>Green Tea Bags</h4>
+                    <div class="product-code">GREEN-BAGS</div>
+                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                 </div>
-            </div>
             </div>
         </div>
 

@@ -693,6 +693,49 @@
                 </div>
             </div>
 
+            <!-- Cafeterias Industry -->
+            <div class="industry" data-group="cafeteria">
+                <div class="industry-head reveal">
+                    <span class="icon"><i class="fa fa-cutlery"></i></span>
+                    <h3>Cafeterias &amp; Food Services Industry</h3>
+                    <span class="badge">5 clients</span>
+                </div>
+                <div class="clients-grid">
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/bake-400-pvt-ltd.svg" alt="Bake 400 (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Bake 400 (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/bakes-by-amma.svg" alt="Bakes by Amma" loading="lazy"></div><div class="client-info"><h4>Bakes by Amma</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/cake-theory-pvt-ltd.svg" alt="Cake Theory (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Cake Theory (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/the-baking-hub.svg" alt="The Baking Hub" loading="lazy"></div><div class="client-info"><h4>The Baking Hub</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/urban-oven.svg" alt="Urban Oven" loading="lazy"></div><div class="client-info"><h4>Urban Oven</h4></div></div>
+                </div>
+            </div>
+
+            <!-- Automotive Industry -->
+            <div class="industry" data-group="automotive">
+                <div class="industry-head reveal">
+                    <span class="icon"><i class="fa fa-car"></i></span>
+                    <h3>Automotive Industry</h3>
+                    <span class="badge">4 clients</span>
+                </div>
+                <div class="clients-grid">
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/amoll-pvt-ltd.svg" alt="Amoll (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Amoll (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/ar-molly-pvt-ltd.svg" alt="AR Molly (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>AR Molly (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/ar-global-service-center-pvt-ltd.svg" alt="AR Global Service Center (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>AR Global Service Center (Pvt) Ltd</h4></div></div>
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/bluetech-holding-pvt-ltd.svg" alt="Bluetech Holding (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Bluetech Holding (Pvt) Ltd</h4></div></div>
+                </div>
+            </div>
+
+            <!-- Pet Care Industry -->
+            <div class="industry" data-group="pet-care">
+                <div class="industry-head reveal">
+                    <span class="icon"><i class="fa fa-paw"></i></span>
+                    <h3>Pet Care Industry</h3>
+                    <span class="badge">1 client</span>
+                </div>
+                <div class="clients-grid">
+                    <div class="client-card"><div class="client-logo"><img src="images/clients/ceylon-american-bully-kennel-club.svg" alt="Ceylon American Bully Kennel Club" loading="lazy"></div><div class="client-info"><h4>Ceylon American Bully Kennel Club</h4></div></div>
+                </div>
+            </div>
+
             <!-- Healthcare & Hospital Industry -->
             <div class="industry" data-group="healthcare">
                 <div class="industry-head reveal">
