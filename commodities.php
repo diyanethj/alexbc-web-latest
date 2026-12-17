@@ -7,8 +7,8 @@ $site = [
     'name'      => 'Alex Business Consultancy (Pvt) Ltd',
     'url'       => 'https://www.alexbc.lk',
     'email'     => 'info@alexbc.lk',      // inquiries are sent to this address
-    'phone'     => '+94 76 803 6368',
-    'phone_raw' => '+94768036368',
+    'phone'     => '076 803 6368',
+    'phone_raw' => '0768036368',
     'wa'        => '94768036368',
     'city'      => 'Colombo, Sri Lanka',
     'logo'      => 'images/Logo/Alexbc Logo.png',
@@ -33,10 +33,16 @@ $site = [
 // =====================================================================
 $showSamples = true;   // false hides every sample item
 
+// Phone lines: tea has its own number, everything else uses the main number
+$lines = [
+    'tea'  => ['label' => 'Tea',         'phone' => '070 758 8621',  'raw' => '0707588621',     'wa' => '0707588621'],
+    'main' => ['label' => 'Other items', 'phone' => $site['phone'],     'raw' => $site['phone_raw'], 'wa' => $site['wa']],
+];
+
 $categories = [
-    'tea'   => ['name' => 'Tea', 'icon' => 'fa-mug-hot', 'text' => 'Pure Ceylon tea in packets and tea bags', 'img' => 'images/commodities/alex-bop-tea-packet_2000.png'],
-    'cakes' => ['name' => 'Cakes & Savoury Items', 'icon' => 'fa-cake-candles', 'text' => 'For tea time, parties and office events', 'img' => ''],
-    'gifts' => ['name' => 'Gifts & Ornaments', 'icon' => 'fa-gift', 'text' => 'Keepsakes and gifts for every occasion', 'img' => ''],
+    'tea'   => ['line' => 'tea',  'name' => 'Tea', 'icon' => 'fa-mug-hot', 'text' => 'Pure Ceylon tea in packets and tea bags', 'img' => 'images/commodities/alex-bop-tea-packet_2000.png'],
+    'cakes' => ['line' => 'main', 'name' => 'Cakes & Savoury Items', 'icon' => 'fa-cake-candles', 'text' => 'For tea time, parties and office events', 'img' => ''],
+    'gifts' => ['line' => 'main', 'name' => 'Gifts & Ornaments', 'icon' => 'fa-gift', 'text' => 'Keepsakes and gifts for every occasion', 'img' => ''],
 ];
 
 $products = [
@@ -208,7 +214,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $headers = 'From: AlexBC Shop <' . $site['email'] . ">\r\n" . ($email !== '' ? "Reply-To: $email\r\n" : '')
         . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
     $sent = @mail($site['email'], "Product inquiry $ref", chunk_split(base64_encode($body)), $headers);
-    if (!$sent) reply(500, ['ok' => false, 'error' => 'Sorry, the inquiry could not be sent. Please use the WhatsApp button, or call ' . $site['phone'] . '.']);
+    if (!$sent) reply(500, ['ok' => false, 'error' => 'Sorry, the inquiry could not be sent. Please use the WhatsApp button, or call us: tea ' . $lines['tea']['phone'] . ', other items ' . $lines['main']['phone'] . '.']);
     reply(200, ['ok' => true, 'ref' => $ref]);
 }
 
@@ -227,9 +233,9 @@ $shopJson = json_encode([
         $packs = [];
         foreach ($p['packs'] as $size => $price) $packs[] = ['size' => (string) $size, 'price' => $price];
         return ['id' => $p['id'], 'name' => $p['name'], 'full' => $p['full'], 'label' => $p['label'], 'img' => $p['img'], 'icon' => $p['icon'], 'packs' => $packs, 'text' => $p['text'],
-                'points' => $p['points'], 'cat' => $categories[$p['cat']]['name'], 'type' => $p['type'], 'sample' => $p['sample'], 'rating' => ratingOf($ratings, $p['id'])];
+                'points' => $p['points'], 'cat' => $categories[$p['cat']]['name'], 'line' => $categories[$p['cat']]['line'], 'type' => $p['type'], 'sample' => $p['sample'], 'rating' => ratingOf($ratings, $p['id'])];
     }, $products),
-    'wa' => $site['wa'],
+    'lines' => $lines,
 ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 ?>
 <!DOCTYPE html>
@@ -914,6 +920,19 @@ $shopJson = json_encode([
             .page-hero-bg { background-size: cover; background-position: 58% 50%; }
             .page-hero::after { background: linear-gradient(100deg, rgba(7,28,51,.9) 0%, rgba(7,28,51,.72) 60%, rgba(7,28,51,.45) 100%); }
         }
+
+        /* phone lines */
+        .line-tel { display: inline-flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; color: var(--secondary); }
+        .line-tel:hover { text-decoration: underline; }
+        .group-head .line-tel { margin-left: auto; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); white-space: nowrap; }
+        .group-head .line-tel i { flex: none; width: auto; height: auto; display: inline; background: none; color: var(--primary); font-size: 13px; }
+        .qv .line-tel { margin-top: 16px; }
+        .wa-note { margin: 12px 0 0; }
+        .wa-note[hidden], .btn[hidden] { display: none; }
+        .wa-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .wa-btns .btn { flex: 1; min-width: 0; padding-left: 12px; padding-right: 12px; }
+        .cart-foot .wa-btns .btn + .btn { margin-top: 0; }
+        @media (max-width: 560px) { .group-head { flex-wrap: wrap; gap: 12px; } .group-head h2 { flex: 1; } .group-head .line-tel { margin-left: 0; } }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
             .reveal, .reveal *, .hero-fade, .page-hero h1 .hl > span { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
@@ -945,7 +964,7 @@ $shopJson = json_encode([
     <div class="container">
         <div class="info">
             <a href="mailto:<?= e($site['email']) ?>"><i class="fa-solid fa-envelope"></i> <?= e($site['email']) ?></a>
-            <a href="tel:<?= e($site['phone_raw']) ?>"><i class="fa-solid fa-phone"></i> <?= e($site['phone']) ?></a>
+            <?php foreach ($lines as $l): ?><a href="tel:<?= e($l['raw']) ?>"><i class="fa-solid fa-phone"></i> <?= e($l['label']) ?>: <?= e($l['phone']) ?></a><?php endforeach; ?>
             <span class="loc"><i class="fa-solid fa-location-dot"></i> <?= e($site['city']) ?></span>
         </div>
         <div class="social" aria-label="Social media">
@@ -1076,7 +1095,7 @@ $shopJson = json_encode([
         <!-- ============ PRODUCTS ============ -->
         <?php foreach ($categories as $key => $c): ?>
         <div class="group group-<?= e($key) ?>" data-group="<?= e($key) ?>">
-            <div class="group-head reveal"><i class="fa-solid <?= e($c['icon']) ?>"></i><h2><?= e($c['name']) ?></h2></div>
+            <div class="group-head reveal"><i class="fa-solid <?= e($c['icon']) ?>"></i><h2><?= e($c['name']) ?></h2><a class="line-tel" href="tel:<?= e($lines[$c['line']]['raw']) ?>"><i class="fa-solid fa-phone"></i><span><?= e($lines[$c['line']]['phone']) ?></span></a></div>
             <div class="grid">
                 <?php foreach ($products as $p): if ($p['cat'] !== $key) continue; ?>
                 <article class="card reveal" data-id="<?= e($p['id']) ?>" data-type="<?= e($p['type']) ?>" data-tone="<?= e(strtolower($p['type'])) ?>">
@@ -1131,8 +1150,9 @@ $shopJson = json_encode([
                 <p>Talk to us about quantities, packaging and gift sets.</p>
             </div>
             <div class="cta-actions">
-                <a href="contact.php" class="btn btn-light">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
-                <a href="tel:<?= e($site['phone_raw']) ?>" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> Call Us</a>
+                <?php foreach ($lines as $n => $l): ?>
+                <a href="tel:<?= e($l['raw']) ?>" class="btn <?= $n === 'tea' ? 'btn-light' : 'btn-ghost' ?>"><i class="fa-solid fa-phone"></i> <?= e($l['label']) ?>: <?= e($l['phone']) ?></a>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>
@@ -1175,7 +1195,7 @@ $shopJson = json_encode([
                 <h4>Contact Info</h4>
                 <ul class="footer-contact">
                     <li><i class="fa-solid fa-location-dot"></i> <?= e($site['city']) ?></li>
-                    <li><i class="fa-solid fa-phone"></i> <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a></li>
+                    <?php foreach ($lines as $l): ?><li><i class="fa-solid fa-phone"></i> <a href="tel:<?= e($l['raw']) ?>"><?= e($l['label']) ?>: <?= e($l['phone']) ?></a></li><?php endforeach; ?>
                     <li><i class="fa-solid fa-envelope"></i> <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li>
                     <li><i class="fa-solid fa-globe"></i> <a href="<?= e($site['url']) ?>">www.alexbc.lk</a></li>
                 </ul>
@@ -1229,7 +1249,11 @@ $shopJson = json_encode([
         <div class="cart-foot">
             <div class="form-err" id="formErr" role="alert"></div>
             <button type="submit" class="btn btn-primary" id="send">Send Inquiry <i class="fa-solid fa-paper-plane"></i></button>
-            <button type="button" class="btn btn-wa" id="sendWa"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+            <p class="note wa-note" id="waNote" hidden>Or use WhatsApp. Tea and other items go to different numbers, so tap both.</p>
+            <div class="wa-btns">
+                <button type="button" class="btn btn-wa" data-wa="tea"><i class="fa-brands fa-whatsapp"></i> <span></span></button>
+                <button type="button" class="btn btn-wa" data-wa="main"><i class="fa-brands fa-whatsapp"></i> <span></span></button>
+            </div>
         </div>
     </form>
 
@@ -1258,6 +1282,7 @@ $shopJson = json_encode([
             <div class="packs" id="qvPacks"></div>
             <div class="price" id="qvPrice"></div>
             <div class="buy" id="qvBuy"></div>
+            <a class="line-tel" id="qvTel"><i class="fa-solid fa-phone"></i><span></span></a>
             <div class="rate-box" id="rateBox">
                 <strong id="rateTitle">Have you tried it? Rate this product</strong>
                 <div class="rate-stars" id="rateStars" role="group" aria-labelledby="rateTitle">
@@ -1503,6 +1528,18 @@ $shopJson = json_encode([
     });
     $$('[data-rating]').forEach(function (x) { showRating(x, x.dataset.rating); });
 
+    /* Tea and other items go to different WhatsApp numbers */
+    function linesFor(line) { return cart.filter(function (l) { return byId[l.id].line === line; }); }
+    function waButtons() {
+        var mixed = linesFor('tea').length > 0 && linesFor('main').length > 0;
+        $$('[data-wa]').forEach(function (b) {
+            b.hidden = !linesFor(b.dataset.wa).length;
+            $('span', b).textContent = mixed ? SHOP.lines[b.dataset.wa].label : 'Send on WhatsApp';
+            b.setAttribute('aria-label', mixed ? 'Send ' + SHOP.lines[b.dataset.wa].label.toLowerCase() + ' on WhatsApp' : 'Send on WhatsApp');
+        });
+        $('#waNote').hidden = !mixed;
+    }
+
     var cartBtn = $('#cartBtn'), countEl = $('#cartCount'), lines = $('#cartLines'), qvId = null;
     function render() {
         var units = cart.reduce(function (a, l) { return a + l.qty; }, 0);
@@ -1534,6 +1571,7 @@ $shopJson = json_encode([
             } else $('input', row).value = l.qty;
             $('.sum', row).textContent = price === null ? 'Price on request' : money(price) + ' each · ' + money(price * l.qty);
         });
+        waButtons();
         $('#cartFoot').hidden = !cart.length;
         var total = cart.reduce(function (a, l) { return a + (priceOf(l) || 0) * l.qty; }, 0);
         var tot = $('#cartTotal'); tot.textContent = '';
@@ -1582,6 +1620,7 @@ $shopJson = json_encode([
             p.points.forEach(function (t) { var li = el('li'); li.appendChild(icon('fa-leaf')); li.appendChild(document.createTextNode(t)); pts.appendChild(li); });
             $('#qvRating').hidden = $('#rateBox').hidden = p.sample; $('#rateMsg').textContent = '';
             if (p.sample) $('#qvRating').textContent = ''; else showRating($('#qvRating'), p.id);
+            $('#qvTel').href = 'tel:' + SHOP.lines[p.line].raw; $('#qvTel span').textContent = 'Call about this product: ' + SHOP.lines[p.line].phone;
             paintStars(mine[p.id] || 0);
             render(); openDialog($('#qv'));
         });
@@ -1622,17 +1661,19 @@ $shopJson = json_encode([
             .catch(function () { $('#formErr').textContent = 'The inquiry could not be sent. Please check your connection, or use WhatsApp.'; })
             .then(function () { sending = false; btn.disabled = false; btn.innerHTML = label; });
     });
-    $('#sendWa').addEventListener('click', function () {
-        if (!check()) return;
-        var f = form.elements, t = ['Hello AlexBC, I would like to inquire about:', ''];
-        cart.forEach(function (l) { t.push('• ' + l.qty + ' x ' + fullName(l) + (priceOf(l) === null ? '' : ' = ' + money(priceOf(l) * l.qty))); });
-        var sumAll = cart.reduce(function (a, l) { return a + (priceOf(l) || 0) * l.qty; }, 0);
-        if (sumAll) t.push('', 'Estimated total: ' + money(sumAll));
-        t.push('', 'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim());
-        if (f.email.value.trim()) t.push('Email: ' + f.email.value.trim());
-        if (f.place.value.trim()) t.push('Company / city: ' + f.place.value.trim());
-        if (f.message.value.trim()) t.push('', f.message.value.trim());
-        window.open('https://wa.me/' + SHOP.wa + '?text=' + encodeURIComponent(t.join('\n')), '_blank', 'noopener');
+    $$('[data-wa]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            if (!check()) return;
+            var list = linesFor(b.dataset.wa), f = form.elements, t = ['Hello AlexBC, I would like to inquire about:', ''];
+            list.forEach(function (l) { t.push('• ' + l.qty + ' x ' + fullName(l) + (priceOf(l) === null ? '' : ' = ' + money(priceOf(l) * l.qty))); });
+            var sumAll = list.reduce(function (a, l) { return a + (priceOf(l) || 0) * l.qty; }, 0);
+            if (sumAll) t.push('', 'Estimated total: ' + money(sumAll));
+            t.push('', 'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim());
+            if (f.email.value.trim()) t.push('Email: ' + f.email.value.trim());
+            if (f.place.value.trim()) t.push('Company / city: ' + f.place.value.trim());
+            if (f.message.value.trim()) t.push('', f.message.value.trim());
+            window.open('https://wa.me/' + SHOP.lines[b.dataset.wa].wa + '?text=' + encodeURIComponent(t.join('\n')), '_blank', 'noopener');
+        });
     });
 
     /* ---------- Categories, types and search ---------- */
