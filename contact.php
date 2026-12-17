@@ -1,5 +1,10 @@
 <?php
 // contact.php - Alex Business Consultancy
+session_name('alexbc_contact');
+session_start();
+if (empty($_SESSION['contact_csrf'])) $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
+require_once __DIR__ . '/site-db.php';
+$socialLinks = ['facebook'=>alex_site_social('social_facebook'),'twitter'=>alex_site_social('social_x'),'linkedin'=>alex_site_social('social_linkedin'),'instagram'=>alex_site_social('social_instagram'),'youtube'=>alex_site_social('social_youtube')];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -21,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="shortcut icon" href="images/Logo/Alexbc Logo.png">
+    <link rel="shortcut icon" href="images/uploads/Logo/Alexbc Logo.png">
     <style>
         /* ----- RESET & BASE ----- */
         * { margin:0; padding:0; box-sizing:border-box; }
@@ -73,7 +78,7 @@
         .loader-logo {
             width: 106px;
             height: 106px;
-            background: #fff url('images/Logo/Alexbc Logo.png') no-repeat center/78%;
+            background: #fff url('images/uploads/Logo/Alexbc Logo.png') no-repeat center/78%;
             border-radius: 28px;
             box-shadow: 0 20px 55px rgba(0,0,0,.25);
             animation: logoFloat 1.7s ease-in-out infinite;
@@ -908,11 +913,11 @@
             <span class="address-text"><i class="fa fa-map-marker"></i> Colombo, Sri Lanka</span>
         </div>
         <div class="social-links">
-            <a href="#"><i class="fa fa-facebook"></i></a>
-            <a href="#"><i class="fa fa-twitter"></i></a>
-            <a href="#"><i class="fa fa-linkedin"></i></a>
-            <a href="#"><i class="fa fa-instagram"></i></a>
-            <a href="#"><i class="fa fa-youtube-play"></i></a>
+<a href="<?= alex_site_h($socialLinks['facebook']) ?>" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+<a href="<?= alex_site_h($socialLinks['twitter']) ?>" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
+<a href="<?= alex_site_h($socialLinks['linkedin']) ?>" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
+<a href="<?= alex_site_h($socialLinks['instagram']) ?>" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
+<a href="<?= alex_site_h($socialLinks['youtube']) ?>" target="_blank" rel="noopener"><i class="fa fa-youtube-play"></i></a>
         </div>
     </div>
 </div>
@@ -921,7 +926,7 @@
 <header class="navbar-compact">
     <div class="container">
         <a href="index.php" class="brand" style="text-decoration:none;">
-            <img src="images/Logo/Alexbc Logo.png" alt="ABC Logo">
+            <img src="images/uploads/Logo/Alexbc Logo.png" alt="ABC Logo">
             <div>Alex<span>BC</span></div>
         </a>
         <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i class="fa fa-bars"></i></button>
@@ -999,6 +1004,7 @@
                 <?php endif; ?>
 
                 <form class="contact-form" action="send_mail.php" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['contact_csrf'], ENT_QUOTES, 'UTF-8') ?>">
                     <div class="form-row">
                         <div class="form-group">
                             <input type="text" name="name" id="name" required placeholder="Full Name" class="form-control">
@@ -1057,11 +1063,11 @@
 
                 <div class="social-links-wrap">
                     <div class="label" style="margin-bottom:10px;">Follow Us</div>
-                    <a href="#" class="social-icon facebook"><i class="fa fa-facebook"></i></a>
-                    <a href="#" class="social-icon twitter"><i class="fa fa-twitter"></i></a>
-                    <a href="#" class="social-icon linkedin"><i class="fa fa-linkedin"></i></a>
-                    <a href="#" class="social-icon instagram"><i class="fa fa-instagram"></i></a>
-                    <a href="#" class="social-icon youtube"><i class="fa fa-youtube-play"></i></a>
+<a href="<?= alex_site_h($socialLinks['facebook']) ?>" class="social-icon facebook" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+<a href="<?= alex_site_h($socialLinks['twitter']) ?>" class="social-icon twitter" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
+<a href="<?= alex_site_h($socialLinks['linkedin']) ?>" class="social-icon linkedin" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
+<a href="<?= alex_site_h($socialLinks['instagram']) ?>" class="social-icon instagram" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
+<a href="<?= alex_site_h($socialLinks['youtube']) ?>" class="social-icon youtube" target="_blank" rel="noopener"><i class="fa fa-youtube-play"></i></a>
                 </div>
             </div>
 
@@ -1074,7 +1080,7 @@
     <div class="container">
         <div>
             <div class="footer-brand">
-                <img src="images/Logo/Alexbc Logo.png" alt="ABC Logo">
+                <img src="images/uploads/Logo/Alexbc Logo.png" alt="ABC Logo">
                 <div>Alex<span>BC</span></div>
             </div>
             <p style="margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.6); max-width: 300px;">
@@ -1113,11 +1119,11 @@
         <div class="footer-bottom">
             <span>© 2026 Alex Business Consultancy (Pvt) Ltd. All Rights Reserved.</span>
             <div class="footer-social">
-                <a href="#"><i class="fa fa-facebook"></i></a>
-                <a href="#"><i class="fa fa-twitter"></i></a>
-                <a href="#"><i class="fa fa-linkedin"></i></a>
-                <a href="#"><i class="fa fa-instagram"></i></a>
-                <a href="#"><i class="fa fa-youtube-play"></i></a>
+<a href="<?= alex_site_h($socialLinks['facebook']) ?>" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+<a href="<?= alex_site_h($socialLinks['twitter']) ?>" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
+<a href="<?= alex_site_h($socialLinks['linkedin']) ?>" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
+<a href="<?= alex_site_h($socialLinks['instagram']) ?>" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
+<a href="<?= alex_site_h($socialLinks['youtube']) ?>" target="_blank" rel="noopener"><i class="fa fa-youtube-play"></i></a>
             </div>
             <div class="footer-credit">Photography from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> photographers.</div>
         </div>

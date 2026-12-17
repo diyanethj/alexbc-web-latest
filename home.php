@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/site-db.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +28,7 @@
     <link rel="stylesheet" href="css/owl-carousel/owl.theme.default.min.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <link rel="shortcut icon" href="images/ABC.png">
+    <link rel="shortcut icon" href="images/uploads/ABC.png">
 </head>
 
 <body id="page-top" style="margin: 0;">
@@ -321,7 +322,7 @@
         height: 100%;
     }
     .slide-1 {
-        background: url('images/slide-1.jpg') no-repeat center center/cover;
+        background: url('images/uploads/slide-1.jpg') no-repeat center center/cover;
         height: 100%;
     }
 </style>
@@ -391,7 +392,7 @@
         <div class="carousel-inner">
             <div class="carousel-item active slides">
                 <div class="overlay" style="background: rgba(0,0,0,0.2); position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></div>
-                <div class="slide-1" style="background: url('images/slide-1.jpg') no-repeat center center/cover; height: 100%;"></div>
+                <div class="slide-1" style="background: url('images/uploads/slide-1.jpg') no-repeat center center/cover; height: 100%;"></div>
                 <div class="hero" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; width: 100%; max-width: 1400px; padding: 20px; z-index: 2;">
                     <div style="display: flex; flex-direction: column; gap: 30px;">
                         <!-- First Row: Clients, Employees, Green Leaf -->
@@ -474,7 +475,7 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="story-himg">
-                    <img style="border-radius: 15px;" src="images/image-4.jpg" class="img-fluid" alt="">
+                    <img style="border-radius: 15px;" src="images/uploads/image-4.jpg" class="img-fluid" alt="">
                 </div>
             </div>
             <div class="col-md-6">
@@ -516,7 +517,7 @@
                         <div class="caption">
                             <i class="fa fa-chain"></i>
                         </div>
-                        <img style="border-top-left-radius: 15px; border-top-right-radius: 15px; width:100%;" src="images/service/finance.png" class="img-fluid" alt="...">
+                        <img style="border-top-left-radius: 15px; border-top-right-radius: 15px; width:100%;" src="images/uploads/service/finance.png" class="img-fluid" alt="...">
                     </div>
                     <h3 style="font-size: 20px;">Business Finance Consultancy & Solutions</h3>
                     <p style="font-size: 17px;" class="desc">AleX_BC helps organizations navigate finance transformation by offering a comprehensive suite of solutions. We provide a clear roadmap for organizations to transition from their current state to a future where they create and safeguard sustainable, long-term value for a diverse group of stakeholders.</p>
@@ -529,7 +530,7 @@
                         <div class="caption">
                             <i class="fa fa-chain"></i>
                         </div>
-                        <img style="border-top-left-radius: 15px; border-top-right-radius: 15px; width:100%;" src="images/service/operational.png" class="img-fluid" alt="...">
+                        <img style="border-top-left-radius: 15px; border-top-right-radius: 15px; width:100%;" src="images/uploads/service/operational.png" class="img-fluid" alt="...">
                     </div>
                     <h3 style="font-size: 20px;">Administrative & Operational Consultancy & Solutions</h3>
                     <p style="font-size: 17px;" class="desc">Efficient operations are crucial to any business’s success. We assist companies in streamlining their operations departments to ensure that daily functions run smoothly. Our focus is on optimizing the production process and empowering teams to make informed, strategic decisions.</p>
@@ -542,7 +543,7 @@
                         <div class="caption">
                             <i class="fa fa-chain"></i>
                         </div>
-                        <img style="border-top-left-radius: 15px; border-top-right-radius: 15px; width:100%;" src="images/service/educational.png" class="img-fluid" alt="...">
+                        <img style="border-top-left-radius: 15px; border-top-right-radius: 15px; width:100%;" src="images/uploads/service/educational.png" class="img-fluid" alt="...">
                     </div>
                     <h3 style="font-size: 20px;">Educational Consultancy & Solutions</h3>
                     <p style="font-size: 17px;" class="desc">Education is constantly evolving, responding to new contexts and shifting guidelines. AleX_BC offers expert consultancy to help educational institutions adapt by improving methods, materials, and overall delivery. Our solutions are designed to enhance the educational experience in a dynamic and ever-changing environment.</p>
@@ -909,7 +910,7 @@
     .loader-logo {
         width: 100px;
         height: 100px;
-        background: url('images/ABC.png') no-repeat center center;
+        background: url('images/uploads/ABC.png') no-repeat center center;
         background-size: contain;
         animation: pulseLogo 1.5s ease-in-out infinite;
     }

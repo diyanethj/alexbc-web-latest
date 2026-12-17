@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/site-db.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +27,7 @@
     <link rel="stylesheet" href="css/owl-carousel/owl.theme.default.min.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <link rel="shortcut icon" href="images/ABC.png">
+    <link rel="shortcut icon" href="images/uploads/ABC.png">
 </head>
 <body id="page-top" style="margin: 0;">
 
@@ -308,7 +309,7 @@
     .loader-logo {
         width: 100px;
         height: 100px;
-        background: url('images/ABC.png') no-repeat center center;
+        background: url('images/uploads/ABC.png') no-repeat center center;
         background-size: contain;
         animation: pulseLogo 1.5s ease-in-out infinite;
     }

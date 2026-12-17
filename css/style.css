@@ -564,7 +564,7 @@ p {
         background-size: cover;
         background-position: center center;
         background-repeat: no-repeat;
-        background-image: url(../images/home.png);
+        background-image: url(../images/uploads/home.png);
     }
 
     .carousel-fade .carousel-inner .carousel-item {
@@ -746,43 +746,43 @@ p {
       } 
 
       .home-p.pages-head1 {
-        background: url(../images/img/banner-1.jpg) no-repeat;
+        background: url(../images/uploads/img/banner-1.jpg) no-repeat;
         background-size: cover;
         background-position: center center;
       }
 
       .home-p.pages-head2 {
-        background: url(../images/img/banner-5.jpg) no-repeat;
+        background: url(../images/uploads/img/banner-5.jpg) no-repeat;
         background-size: cover;
         background-position: center center;
       } 
 
       .home-p.pages-head3 {
-        background: url(../images/img/banner-6.jpg) no-repeat;
+        background: url(../images/uploads/img/banner-6.jpg) no-repeat;
         background-size: cover;
         background-position: center center;
       }  
 
       .home-p.pages-head4 {
-        background: url(../images/img/banner-7.jpg) no-repeat;
+        background: url(../images/uploads/img/banner-7.jpg) no-repeat;
         background-size: cover;
         background-position: center center;
       }
       
       .home-p.pages-head5 {
-        background: url(../images/img/banner-8.jpg) no-repeat;
+        background: url(../images/uploads/img/banner-8.jpg) no-repeat;
         background-size: cover;
         background-position: center center;
       } 
 
       .home-p.pages-head6 {
-        background: url(../images/img/banner-9.jpg) no-repeat;
+        background: url(../images/uploads/img/banner-9.jpg) no-repeat;
         background-size: cover;
         background-position: center center;
       }
 
       .home-p.pages-head7 {
-        background: url(../images/img/banner-10.png) no-repeat;
+        background: url(../images/uploads/img/banner-10.png) no-repeat;
         background-size: cover;
         background-position: center center;
       }  
@@ -1220,7 +1220,7 @@ p {
 
     .thought-bg {
         height: 400px;
-        background-image: url(../images/thought-bg.jpg);
+        background-image: url(../images/uploads/thought-bg.jpg);
     }
 
     .title-bar-thought p {
@@ -1700,7 +1700,7 @@ p {
 ======================================================*/
 
     .contact-h-bg {
-        background-image: url(../images/contact-bg.jpg);
+        background-image: url(../images/uploads/contact-bg.jpg);
         background-attachment: fixed;
         background-repeat: no-repeat;
         background-size: cover;

@@ -31,7 +31,7 @@
       <nav style="background-color:#ffffff;" class="navbar navbar-expand-lg navbar-light" id="mainNav" data-toggle="affix">
         <div class="container">
           <a class="navbar-brand smooth-scroll" href="/">
-            <img style="width: 120px; height: 120px;" src="images/logo.png" alt="logo">
+            <img style="width: 120px; height: 120px;" src="images/uploads/logo.png" alt="logo">
           </a> 
           <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"> 
                 <span class="navbar-toggler-icon"></span>

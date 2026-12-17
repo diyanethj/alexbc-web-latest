@@ -5,7 +5,7 @@
                     <div class="row">
                         <!-- About Us -->
                         <div class="col-md-3 col-sm-6 ">
-                            <div><img style="height: 120px; width: 220px;" src="images/ABC_Logo.png" alt="" class="img-fluid"></div>
+                            <div><img style="height: 120px; width: 220px;" src="images/uploads/ABC_Logo.png" alt="" class="img-fluid"></div>
                             <ul class="list-unstyled comp-desc-f">
                                 <li>
                                     <p>Our Business Finance consulting services focus on our clients' most critical issues and opportunities: </p>

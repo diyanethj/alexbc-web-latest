@@ -1,3 +1,10 @@
+<?php
+require_once __DIR__ . '/site-db.php';
+$db = alex_site_db();
+if (!$db) { http_response_code(503); exit('Client data is unavailable.'); }
+$clientStats = $db->query("SELECT COUNT(c.id) AS total,COUNT(DISTINCT c.industry) AS industries,SUM(c.industry LIKE '%Tea%') AS tea_clients,SUM(c.industry LIKE '%Education%') AS education_clients FROM clients c INNER JOIN client_industries i ON i.name=c.industry AND i.is_active=1 WHERE c.is_active=1")->fetch();
+$socialLinks = ['facebook'=>alex_site_social('social_facebook'),'twitter'=>alex_site_social('social_x'),'linkedin'=>alex_site_social('social_linkedin'),'instagram'=>alex_site_social('social_instagram'),'youtube'=>alex_site_social('social_youtube')];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="shortcut icon" href="images/ABC.png">
+    <link rel="shortcut icon" href="images/uploads/ABC.png">
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
@@ -60,7 +67,7 @@
         .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .loader-logo {
             width: 106px; height: 106px;
-            background: #fff url('images/ABC.png') no-repeat center/78%;
+            background: #fff url('images/uploads/ABC.png') no-repeat center/78%;
             border-radius: 28px; box-shadow: 0 20px 55px rgba(0,0,0,.25);
             animation: logoFloat 1.7s ease-in-out infinite;
         }
@@ -546,11 +553,11 @@
                 <span><i class="fa fa-map-marker"></i> Colombo, Sri Lanka</span>
             </div>
             <div class="social-links">
-                <a href="#"><i class="fa fa-facebook"></i></a>
-                <a href="#"><i class="fa fa-twitter"></i></a>
-                <a href="#"><i class="fa fa-linkedin"></i></a>
-                <a href="#"><i class="fa fa-instagram"></i></a>
-                <a href="#"><i class="fa fa-youtube-play"></i></a>
+<a href="<?= alex_site_h($socialLinks['facebook']) ?>" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+<a href="<?= alex_site_h($socialLinks['twitter']) ?>" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
+<a href="<?= alex_site_h($socialLinks['linkedin']) ?>" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
+<a href="<?= alex_site_h($socialLinks['instagram']) ?>" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
+<a href="<?= alex_site_h($socialLinks['youtube']) ?>" target="_blank" rel="noopener"><i class="fa fa-youtube-play"></i></a>
             </div>
         </div>
     </div>
@@ -559,7 +566,7 @@
     <header class="navbar-compact">
         <div class="container">
             <a href="index.php" class="brand">
-                <img src="images/ABC.png" alt="ABC Logo">
+                <img src="images/uploads/ABC.png" alt="ABC Logo">
                 <div>Alex<span>BC</span></div>
             </a>
             <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i class="fa fa-bars"></i></button>
@@ -595,8 +602,8 @@
             </div>
             <div class="page-hero-badge">
                 <i class="fa fa-handshake-o"></i>
-                <strong>36+ Clients</strong>
-                <span>Long-term partnerships across 7 industries</span>
+                <strong><?= (int)$clientStats['total'] ?> Clients</strong>
+                <span>Long-term partnerships across <?= (int)$clientStats['industries'] ?> industries</span>
             </div>
         </div>
     </section>
@@ -607,10 +614,10 @@
 
             <!-- Stats -->
             <div class="stats-strip reveal">
-                <div class="stat"><span class="stat-icon"><i class="fa fa-users"></i></span><div><strong class="counter" data-target="51" data-suffix="+">0+</strong><span>Valued clients</span></div></div>
-                <div class="stat"><span class="stat-icon"><i class="fa fa-th-large"></i></span><div><strong class="counter" data-target="12">0</strong><span>Industries served</span></div></div>
-                <div class="stat"><span class="stat-icon"><i class="fa fa-industry"></i></span><div><strong class="counter" data-target="19">0</strong><span>Tea factories</span></div></div>
-                <div class="stat"><span class="stat-icon"><i class="fa fa-graduation-cap"></i></span><div><strong class="counter" data-target="8">0</strong><span>Education partners</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-users"></i></span><div><strong class="counter" data-target="<?= (int)$clientStats['total'] ?>" data-suffix="+">0+</strong><span>Valued clients</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-th-large"></i></span><div><strong class="counter" data-target="<?= (int)$clientStats['industries'] ?>">0</strong><span>Industries served</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-industry"></i></span><div><strong class="counter" data-target="<?= (int)$clientStats['tea_clients'] ?>">0</strong><span>Tea clients</span></div></div>
+                <div class="stat"><span class="stat-icon"><i class="fa fa-graduation-cap"></i></span><div><strong class="counter" data-target="<?= (int)$clientStats['education_clients'] ?>">0</strong><span>Education partners</span></div></div>
             </div>
 
             <!-- Client slideshow -->
@@ -621,7 +628,7 @@
                         <h2>Our Clients at a Glance</h2>
                     </div>
                     <div class="showcase-controls">
-                        <span class="showcase-count"><b id="slideNow">01</b> / <span id="slideTotal">51</span></span>
+                        <span class="showcase-count"><b id="slideNow">01</b> / <span id="slideTotal"><?= (int)$clientStats['total'] ?></span></span>
                         <button class="sc-btn" id="slidePlay" aria-label="Pause slideshow"><i class="fa fa-pause"></i></button>
                         <button class="sc-btn" id="slidePrev" aria-label="Previous client"><i class="fa fa-angle-left"></i></button>
                         <button class="sc-btn" id="slideNext" aria-label="Next client"><i class="fa fa-angle-right"></i></button>
@@ -640,206 +647,27 @@
                 <div class="line"></div>
             </div>
 
-            <!-- Filter -->
+            <?php
+            $managedClients = $db->query('SELECT c.name,c.industry,c.description,c.image,c.website FROM clients c INNER JOIN client_industries i ON i.name=c.industry AND i.is_active=1 WHERE c.is_active=1 ORDER BY i.sort_order,i.id,c.sort_order,c.id')->fetchAll();
+            $clientGroups = [];
+            foreach ($managedClients as $client) { $industry = trim($client['industry']) ?: 'Other'; $clientGroups[$industry][] = $client; }
+            ?>
             <div class="filter-bar reveal" role="tablist" aria-label="Filter clients by industry">
-                <button class="filter-btn active" data-filter="all"><i class="fa fa-th"></i> All <span class="count">51</span></button>
-                <button class="filter-btn" data-filter="tea-factory"><i class="fa fa-industry"></i> Tea Factories <span class="count">19</span></button>
-                <button class="filter-btn" data-filter="tea-export"><i class="fa fa-globe"></i> Tea Exports <span class="count">1</span></button>
-                <button class="filter-btn" data-filter="tea-estate"><i class="fa fa-tree"></i> Tea Estates <span class="count">5</span></button>
-                <button class="filter-btn" data-filter="hospitality"><i class="fa fa-bed"></i> Hospitality <span class="count">1</span></button>
-                <button class="filter-btn" data-filter="education"><i class="fa fa-graduation-cap"></i> Education <span class="count">8</span></button>
-                <button class="filter-btn" data-filter="cafeteria"><i class="fa fa-cutlery"></i> Cafeterias <span class="count">5</span></button>
-                <button class="filter-btn" data-filter="automotive"><i class="fa fa-car"></i> Automotive <span class="count">4</span></button>
-                <button class="filter-btn" data-filter="pet-care"><i class="fa fa-paw"></i> Pet Care <span class="count">1</span></button>
-                <button class="filter-btn" data-filter="healthcare"><i class="fa fa-hospital-o"></i> Healthcare <span class="count">2</span></button>
-                <button class="filter-btn" data-filter="distributors"><i class="fa fa-handshake-o"></i> Distributors <span class="count">3</span></button>
-                <button class="filter-btn" data-filter="advertising"><i class="fa fa-bullhorn"></i> Advertising <span class="count">1</span></button>
-                <button class="filter-btn" data-filter="shipping"><i class="fa fa-ship"></i> Shipping <span class="count">1</span></button>
+                <button class="filter-btn active" data-filter="all"><i class="fa fa-th"></i> All <span class="count"><?= count($managedClients) ?></span></button>
+                <?php foreach ($clientGroups as $industry=>$members): $filterKey = strtolower(preg_replace('/[^a-z0-9]+/i','-',trim($industry))); ?>
+                <button class="filter-btn" data-filter="<?= alex_site_h($filterKey) ?>"><i class="fa fa-industry"></i> <?= alex_site_h($industry) ?> <span class="count"><?= count($members) ?></span></button>
+                <?php endforeach; ?>
             </div>
-
-            <!-- Tea Manufacturing Industry -->
-            <div class="industry" data-group="tea-factory">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-industry"></i></span>
-                    <h3>Tea Manufacturing Industry</h3>
-                    <span class="badge">19 clients</span>
-                </div>
+            <?php if (!$managedClients): ?><p class="muted">There are no active clients at this time.</p><?php endif; ?>
+            <?php foreach ($clientGroups as $industry=>$members): $filterKey = strtolower(preg_replace('/[^a-z0-9]+/i','-',trim($industry))); ?>
+            <div class="industry" data-group="<?= alex_site_h($filterKey) ?>">
+                <div class="industry-head reveal"><span class="icon"><i class="fa fa-building"></i></span><h3><?= alex_site_h($industry) ?> Industry</h3><span class="badge"><?= count($members) ?> clients</span></div>
                 <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/mathota-tea-factory.png" alt="Mathota Tea Factory" loading="lazy"></div><div class="client-info"><h4>Mathota Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/lumbini-tea-factory-pvt-ltd.png" alt="Lumbini Tea Factory" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/green-house-tea-factory-pvt-ltd.png" alt="Green House Tea Factory" loading="lazy"></div><div class="client-info"><h4>Green House Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Pitabaddara</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/avissawella-tea-factory.png" alt="Avissawella Tea Factory" loading="lazy"></div><div class="client-info"><h4>Avissawella Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Avissawella</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/jasmine-valley-tea-factory-pvt-ltd.png" alt="Jasmine Valley Tea Factory" loading="lazy"></div><div class="client-info"><h4>Jasmine Valley Tea Factory (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Hiniduma</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/haughton-tea-factory.jpg" alt="Haughton Tea Factory" loading="lazy"></div><div class="client-info"><h4>Haughton Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kalawana</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/mihidum-valley-tea-factory.png" alt="Mihidum Valley Tea Factory" loading="lazy"></div><div class="client-info"><h4>Mihidum Valley Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Pitigala</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/kamarangapitiya-tea-factory.png" alt="Kamarangapitiya Tea Factory" loading="lazy"></div><div class="client-info"><h4>Kamarangapitiya Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Palmadulla</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/doralavitiyahena-tea-factory.png" alt="Doralavitiyahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>Doralavitiyahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Palmadulla</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/new-doralavitiyahena-tea-factory.png" alt="New Doralavitiyahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>New Doralavitiyahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kahawatta</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/kadigalahena-tea-factory.png" alt="Kadigalahena Tea Factory" loading="lazy"></div><div class="client-info"><h4>Kadigalahena Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Balangoda</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/hidellana-tea-factory.jpg" alt="Hidellana Tea Factory" loading="lazy"></div><div class="client-info"><h4>Hidellana Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kuruwita</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/lumbini-tea-exports-pvt-ltd.png" alt="Lumbini Tea Exports" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Exports (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/winwood-tea-factory.png" alt="Winwood Tea Factory" loading="lazy"></div><div class="client-info"><h4>Winwood Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Ingiriya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/daduwangala-tea-factory.png" alt="Daduwangala Tea Factory" loading="lazy"></div><div class="client-info"><h4>Daduwangala Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Kuruwita</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/biyolta-tea-factory.png" alt="Biyolta Tea Factory" loading="lazy"></div><div class="client-info"><h4>Biyolta Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Urubokka</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/nawalakanda-tea-factory.png" alt="Nawalakanda Tea Factory" loading="lazy"></div><div class="client-info"><h4>Nawalakanda Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Nivithigala</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/ambathanna-tea-factory.png" alt="Ambathanna Tea Factory" loading="lazy"></div><div class="client-info"><h4>Ambathanna Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Bandarawela</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/malpudanalla-tea-factory.png" alt="Malpudanalla Tea Factory" loading="lazy"></div><div class="client-info"><h4>Malpudanalla Tea Factory</h4><span class="location"><i class="fa fa-map-marker"></i> Opatha</span></div></div>
+                    <?php foreach ($members as $client): ?><div class="client-card reveal"><div class="client-logo"><?php if($client['image']): ?><img src="<?= alex_site_h($client['image']) ?>" alt="<?= alex_site_h($client['name']) ?>" loading="lazy"><?php endif; ?></div><div class="client-info"><h4><?= alex_site_h($client['name']) ?></h4><?php if($client['website']): ?><span class="location"><i class="fa fa-globe"></i> <?= alex_site_h($client['website']) ?></span><?php endif; ?></div></div><?php endforeach; ?>
                 </div>
             </div>
+            <?php endforeach; ?>
 
-            <!-- Tea Export Industry -->
-            <div class="industry" data-group="tea-export">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-globe"></i></span>
-                    <h3>Tea Export Industry</h3>
-                    <span class="badge">1 client</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/giri-tea-marketing.svg" alt="Giri Tea Marketing" loading="lazy"></div><div class="client-info"><h4>Giri Tea Marketing (Private) Limited</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Hospitality & Rental Property Industry -->
-            <div class="industry" data-group="hospitality">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-bed"></i></span>
-                    <h3>Hospitality &amp; Rental Property Management Industry</h3>
-                    <span class="badge">1 client</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/yaka-residencies.png" alt="Yaka Residencies" loading="lazy"></div><div class="client-info"><h4>Yaka Residencies</h4><span class="location"><i class="fa fa-globe"></i> yakaresidencies.com</span></div></div>
-                </div>
-            </div>
-
-            <!-- Tea Estate Industry -->
-            <div class="industry" data-group="tea-estate">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-tree"></i></span>
-                    <h3>Tea Estate Industry</h3>
-                    <span class="badge">5 clients</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/maduragoda-tea-estate.png" alt="Maduragoda Tea Estate" loading="lazy"></div><div class="client-info"><h4>Maduragoda Tea Estate</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/lumbini-tea-estate.png" alt="Lumbini Tea Estate" loading="lazy"></div><div class="client-info"><h4>Lumbini Tea Estate</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/amingos-tea-estate-pvt-ltd.png" alt="Amingos Tea Estate" loading="lazy"></div><div class="client-info"><h4>Amingos Tea Estate (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Deniyaya</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/malpudanalla-tea-factory.png" alt="Malpudanalla Plantation" loading="lazy"></div><div class="client-info"><h4>Malpudanalla Plantation (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Opatha</span></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/haughton-plantation-pvt-ltd.png" alt="Haughton Plantation" loading="lazy"></div><div class="client-info"><h4>Haughton Plantation (Pvt) Ltd</h4><span class="location"><i class="fa fa-map-marker"></i> Kalawana</span></div></div>
-                </div>
-            </div>
-
-            <!-- Educational Industry -->
-            <div class="industry" data-group="education">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-graduation-cap"></i></span>
-                    <h3>Educational Industry</h3>
-                    <span class="badge">8 clients</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/kaatsu-international-university.png" alt="KAATSU International University" loading="lazy"></div><div class="client-info"><h4>KAATSU International University</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/gateway-graduate-school.png" alt="Gateway Graduate School" loading="lazy"></div><div class="client-info"><h4>Gateway Graduate School</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/ca-sri-lanka.png" alt="CA Sri Lanka" loading="lazy"></div><div class="client-info"><h4>CA Sri Lanka</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/american-college-of-higher-education.png" alt="American College of Higher Education" loading="lazy"></div><div class="client-info"><h4>American College of Higher Education</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/esoft-metro-campus.png" alt="ESOFT Metro Campus" loading="lazy"></div><div class="client-info"><h4>ESOFT Metro Campus</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/csbm-campus.png" alt="CSBM Campus" loading="lazy"></div><div class="client-info"><h4>CSBM Campus</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/polymath-college.svg" alt="Polymath College" loading="lazy"></div><div class="client-info"><h4>Polymath College</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/polymath-campus.svg" alt="Polymath Campus" loading="lazy"></div><div class="client-info"><h4>Polymath Campus</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Cafeterias Industry -->
-            <div class="industry" data-group="cafeteria">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-cutlery"></i></span>
-                    <h3>Cafeterias &amp; Food Services Industry</h3>
-                    <span class="badge">5 clients</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/bake-400-pvt-ltd.svg" alt="Bake 400 (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Bake 400 (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/bakes-by-amma.svg" alt="Bakes by Amma" loading="lazy"></div><div class="client-info"><h4>Bakes by Amma</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/cake-theory-pvt-ltd.svg" alt="Cake Theory (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Cake Theory (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/the-baking-hub.svg" alt="The Baking Hub" loading="lazy"></div><div class="client-info"><h4>The Baking Hub</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/urban-oven.svg" alt="Urban Oven" loading="lazy"></div><div class="client-info"><h4>Urban Oven</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Automotive Industry -->
-            <div class="industry" data-group="automotive">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-car"></i></span>
-                    <h3>Automotive Industry</h3>
-                    <span class="badge">4 clients</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/amoll-pvt-ltd.svg" alt="Amoll (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Amoll (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/ar-molly-pvt-ltd.svg" alt="AR Molly (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>AR Molly (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/ar-global-service-center-pvt-ltd.svg" alt="AR Global Service Center (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>AR Global Service Center (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/bluetech-holding-pvt-ltd.svg" alt="Bluetech Holding (Pvt) Ltd" loading="lazy"></div><div class="client-info"><h4>Bluetech Holding (Pvt) Ltd</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Pet Care Industry -->
-            <div class="industry" data-group="pet-care">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-paw"></i></span>
-                    <h3>Pet Care Industry</h3>
-                    <span class="badge">1 client</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/ceylon-american-bully-kennel-club.svg" alt="Ceylon American Bully Kennel Club" loading="lazy"></div><div class="client-info"><h4>Ceylon American Bully Kennel Club</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Healthcare & Hospital Industry -->
-            <div class="industry" data-group="healthcare">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-hospital-o"></i></span>
-                    <h3>Healthcare &amp; Hospital Industry</h3>
-                    <span class="badge">2 clients</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/arya-hospitals-pvt-ltd.png" alt="ARYA Hospitals" loading="lazy"></div><div class="client-info"><h4>ARYA Hospitals (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/slim-pharmaceuticals-pvt-ltd.png" alt="SLIM Pharmaceuticals" loading="lazy"></div><div class="client-info"><h4>SLIM Pharmaceuticals (Pvt) Ltd</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Agencies & Distributors Industry -->
-            <div class="industry" data-group="distributors">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-handshake-o"></i></span>
-                    <h3>Agencies &amp; Distributors Industry</h3>
-                    <span class="badge">3 clients</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/anuradha-distributors-pvt-ltd.png" alt="Anuradha Distributors" loading="lazy"></div><div class="client-info"><h4>Anuradha Distributors (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/master-panels-pvt-ltd.png" alt="Master Panels" loading="lazy"></div><div class="client-info"><h4>Master Panels (Pvt) Ltd</h4></div></div>
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/zenra-echo-products-pvt-ltd.png" alt="Zenra Echo Products" loading="lazy"></div><div class="client-info"><h4>Zenra Echo Products (Pvt) Ltd</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Advertising & Promotions Industry -->
-            <div class="industry" data-group="advertising">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-bullhorn"></i></span>
-                    <h3>Advertising &amp; Promotions Industry</h3>
-                    <span class="badge">1 client</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/savanah-outdoor-pvt-ltd.png" alt="SAVANAH Outdoor" loading="lazy"></div><div class="client-info"><h4>SAVANAH Outdoor (Pvt) Ltd</h4></div></div>
-                </div>
-            </div>
-
-            <!-- Shipping & Maritime Industry -->
-            <div class="industry" data-group="shipping">
-                <div class="industry-head reveal">
-                    <span class="icon"><i class="fa fa-ship"></i></span>
-                    
-                    <h3>Shipping &amp; Maritime Industry</h3>
-                    <span class="badge">1 client</span>
-                </div>
-                <div class="clients-grid">
-                    <div class="client-card"><div class="client-logo"><img src="images/clients/north-port-logistics-pvt-ltd.png" alt="North Port Logistics" loading="lazy"></div><div class="client-info"><h4>North Port Logistics (Pvt) Ltd</h4></div></div>
-                </div>
-            </div>
 
             <!-- CTA -->
             <div class="cta-reveal reveal"><div class="page-cta">
@@ -861,7 +689,7 @@
         <div class="container">
             <div>
                 <div class="footer-brand">
-                    <img src="images/ABC.png" alt="ABC Logo">
+                    <img src="images/uploads/ABC.png" alt="ABC Logo">
                     <div>Alex<span>BC</span></div>
                 </div>
                 <p style="margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.6); max-width: 300px;">
@@ -899,11 +727,11 @@
             <div class="footer-bottom">
                 <span>© 2026 Alex Business Consultancy (Pvt) Ltd. All Rights Reserved.</span>
                 <div class="footer-social">
-                    <a href="#"><i class="fa fa-facebook"></i></a>
-                    <a href="#"><i class="fa fa-twitter"></i></a>
-                    <a href="#"><i class="fa fa-linkedin"></i></a>
-                    <a href="#"><i class="fa fa-instagram"></i></a>
-                    <a href="#"><i class="fa fa-youtube-play"></i></a>
+<a href="<?= alex_site_h($socialLinks['facebook']) ?>" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a>
+<a href="<?= alex_site_h($socialLinks['twitter']) ?>" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a>
+<a href="<?= alex_site_h($socialLinks['linkedin']) ?>" target="_blank" rel="noopener"><i class="fa fa-linkedin"></i></a>
+<a href="<?= alex_site_h($socialLinks['instagram']) ?>" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a>
+<a href="<?= alex_site_h($socialLinks['youtube']) ?>" target="_blank" rel="noopener"><i class="fa fa-youtube-play"></i></a>
                 </div>
             </div>
         </div>

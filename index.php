@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/site-db.php';
 // index.php - Alex Business Consultancy (Pvt) Ltd
 // Edit the details below once; they are reused across the page.
 $site = [
@@ -10,7 +11,7 @@ $site = [
     'phone_raw' => '+94768036368',
     'wa'        => '94768036368',
     'city'      => 'Colombo, Sri Lanka',
-    'logo'      => 'images/Logo/Alexbc Logo.png',
+    'logo'      => 'images/uploads/Logo/Alexbc Logo.png',
     'social'    => [
         'facebook-f'  => '#',
         'x-twitter'   => '#',
@@ -43,7 +44,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
     <meta property="og:title" content="Alex Business Consultancy | Business Consultancy &amp; Ceylon Tea">
     <meta property="og:description" content="Finance, strategy and growth consultancy, together with pure Ceylon tea, from Colombo, Sri Lanka.">
     <meta property="og:url" content="<?= e($site['url']) ?>/">
-    <meta property="og:image" content="<?= e($site['url']) ?>/images/Logo/Alexbc%20Logo.png">
+    <meta property="og:image" content="<?= e($site['url']) ?>/images/uploads/Logo/Alexbc%20Logo.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="<?= e($site['logo']) ?>">
@@ -64,7 +65,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
       "name": "<?= e($site['name']) ?>",
       "alternateName": "AlexBC",
       "url": "<?= e($site['url']) ?>",
-      "logo": "<?= e($site['url']) ?>/images/Logo/Alexbc%20Logo.png",
+      "logo": "<?= e($site['url']) ?>/images/uploads/Logo/Alexbc%20Logo.png",
       "email": "<?= e($site['email']) ?>",
       "telephone": "<?= e($site['phone_raw']) ?>",
       "address": { "@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK" }
@@ -478,7 +479,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
             transition: opacity .5s ease, visibility .5s ease;
         }
         .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
+        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/uploads/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
         .loader-text { margin-top: 18px; color: #fff; font-weight: 600; letter-spacing: .04em; }
         @keyframes logoFloat { 50% { transform: translateY(-8px) scale(1.04); } }
 

@@ -1,114 +1,32 @@
 <?php
 // commodities.php - Online shop (inquiry only, no payment) - Alex Business Consultancy (Pvt) Ltd
-// =====================================================================
-// 1. SITE DETAILS
-// =====================================================================
-$site = [
-    'name'      => 'Alex Business Consultancy (Pvt) Ltd',
-    'url'       => 'https://www.alexbc.lk',
-    'email'     => 'info@alexbc.lk',      // inquiries are sent to this address
-    'phone'     => '076 803 6368',
-    'phone_raw' => '0768036368',
-    'wa'        => '94768036368',
-    'city'      => 'Colombo, Sri Lanka',
-    'logo'      => 'images/Logo/Alexbc Logo.png',
-    'social'    => [
-        'facebook-f'  => '#',
-        'x-twitter'   => '#',
-        'linkedin-in' => '#',
-        'instagram'   => '#',
-        'youtube'     => '#',
-    ],
-];
-
-// =====================================================================
-// 2. PRODUCTS - edit here
-//    id     : short unique code, never use the same one twice
-//    cat    : tea, cakes or gifts          type : small filter group inside the category
-//    img    : square photo, or '' to show the icon
-//    packs  : size => price in rupees, for example ['50g' => 160, '100g' => 320]
-//             one price only: ['' => 1250]     no price yet: [] (shows "Price on request")
-//    points : short selling points shown in the quick view
-//    sample : true shows a "Sample" label. Remove it once the item is real.
-// =====================================================================
-$showSamples = true;   // false hides every sample item
-
-// Phone lines: tea has its own number, everything else uses the main number
-$lines = [
-    'tea'  => ['label' => 'Tea',         'phone' => '070 758 8621',  'raw' => '0707588621',     'wa' => '0707588621'],
-    'main' => ['label' => 'Other items', 'phone' => $site['phone'],     'raw' => $site['phone_raw'], 'wa' => $site['wa']],
-];
-
-$categories = [
-    'tea'   => ['line' => 'tea',  'name' => 'Tea', 'icon' => 'fa-mug-hot', 'text' => 'Pure Ceylon tea in packets and tea bags', 'img' => 'images/commodities/alex-bop-tea-packet_2000.png'],
-    'cakes' => ['line' => 'main', 'name' => 'Cakes & Savoury Items', 'icon' => 'fa-cake-candles', 'text' => 'For tea time, parties and office events', 'img' => ''],
-    'gifts' => ['line' => 'main', 'name' => 'Gifts & Ornaments', 'icon' => 'fa-gift', 'text' => 'Keepsakes and gifts for every occasion', 'img' => ''],
-];
-
-$products = [
-    // ---------- TEA ----------
-    ['id' => 'BOP-PACKET', 'cat' => 'tea', 'type' => 'BOP', 'name' => 'BOP Tea Packet', 'full' => 'Broken Orange Pekoe', 'label' => 'Loose leaf, low grown',
-     'img' => 'images/commodities/alex-bop-tea-packet_2000.png', 'icon' => 'fa-leaf',
-     'packs' => ['50g' => 160, '100g' => 320, '250g' => 800],
-     'text' => 'A strong, full-bodied Ceylon black tea with a rich colour and bold flavour. The perfect everyday cup.',
-     'points' => ['Strong & full-bodied', 'Rich, deep coloured cup', 'Pure Ceylon low grown tea']],
-    ['id' => 'BOP-BAGS', 'cat' => 'tea', 'type' => 'BOP', 'name' => 'BOP Tea Bags', 'full' => 'Broken Orange Pekoe', 'label' => 'Individually sealed bags',
-     'img' => 'images/commodities/alex-bop-tea-bags_2000.png', 'icon' => 'fa-leaf',
-     'packs' => ['25 bags' => 350, '75 bags' => 1100],
-     'text' => 'Strong Ceylon BOP in convenient, individually sealed tea bags. A perfect cup anytime, anywhere.',
-     'points' => ['Individually sealed for freshness', 'Strong & full-bodied', 'Ready in minutes']],
-    ['id' => 'BOPF-PACKET', 'cat' => 'tea', 'type' => 'BOPF', 'name' => 'BOPF Tea Packet', 'full' => 'Broken Orange Pekoe Fannings', 'label' => 'Loose leaf, low grown',
-     'img' => 'images/commodities/alex-bopf-tea-packet_2000.png', 'icon' => 'fa-leaf',
-     'packs' => ['50g' => 120, '100g' => 240, '250g' => 600],
-     'text' => 'Finely graded Ceylon tea that brews fast into a bright, brisk and flavourful cup. Lovely with milk.',
-     'points' => ['Quick brewing', 'Bright & brisk flavour', 'Perfect for milk tea']],
-    ['id' => 'BOPF-BAGS', 'cat' => 'tea', 'type' => 'BOPF', 'name' => 'BOPF Tea Bags', 'full' => 'Broken Orange Pekoe Fannings', 'label' => 'Individually sealed bags',
-     'img' => 'images/commodities/alex-bopf-tea-bags_2000.png', 'icon' => 'fa-leaf',
-     'packs' => ['25 bags' => 300, '75 bags' => 900],
-     'text' => 'Bright, brisk BOPF in convenient, individually sealed tea bags. Quick to brew, full of flavour.',
-     'points' => ['Individually sealed for freshness', 'Quick brewing', 'Bright & brisk flavour']],
-    ['id' => 'GREEN-PACKET', 'cat' => 'tea', 'type' => 'Green', 'name' => 'Green Tea Packet', 'full' => 'Pure Ceylon Green Tea', 'label' => 'Loose leaf, naturally grown',
-     'img' => 'images/commodities/alex-green-tea-packet_2000.png', 'icon' => 'fa-seedling',
-     'packs' => ['50g' => 120, '100g' => 240, '250g' => 600],
-     'text' => 'Light, fresh and naturally grown. A clean, refreshing cup full of natural goodness.',
-     'points' => ['Light & refreshing', 'Naturally grown leaf', 'Rich in natural antioxidants']],
-    ['id' => 'GREEN-BAGS', 'cat' => 'tea', 'type' => 'Green', 'name' => 'Green Tea Bags', 'full' => 'Pure Ceylon Green Tea', 'label' => 'Individually sealed bags',
-     'img' => 'images/commodities/alex-green-tea-bags_2000.png', 'icon' => 'fa-seedling',
-     'packs' => ['25 bags' => 300, '75 bags' => 900],
-     'text' => 'Light, refreshing green tea in convenient tea bags. A clean, natural cup in minutes.',
-     'points' => ['Light & refreshing', 'Individually sealed', 'Naturally grown leaf']],
-    ['id' => 'CHAI-PACKET', 'cat' => 'tea', 'type' => 'Chai', 'name' => 'Chai Tea Packet', 'full' => 'Spiced Ceylon Tea', 'label' => 'Loose leaf, spiced blend',
-     'img' => 'images/commodities/alex-chai-tea-packet_2000.png', 'icon' => 'fa-mug-hot',
-     'packs' => ['50g' => 160, '100g' => 320, '250g' => 800],
-     'text' => 'Bold Ceylon tea with warming spice notes. Brew it with milk for a comforting, aromatic cup.',
-     'points' => ['Warming spice aroma', 'Bold & comforting', 'Best enjoyed with milk']],
-    ['id' => 'CHAI-BAGS', 'cat' => 'tea', 'type' => 'Chai', 'name' => 'Chai Tea Bags', 'full' => 'Spiced Ceylon Tea', 'label' => 'Individually sealed bags',
-     'img' => 'images/commodities/alex-chai-tea-bags_2000.png', 'icon' => 'fa-mug-hot',
-     'packs' => ['25 bags' => 350, '75 bags' => 1100],
-     'text' => 'Warming spiced Ceylon tea in convenient tea bags. Just add hot water and milk for a cosy cup.',
-     'points' => ['Warming spice aroma', 'Individually sealed', 'Easy, cosy cup anytime']],
-
-    // ---------- CAKES & SAVOURY (samples: replace with your real items) ----------
-    ['id' => 'CAKE-BUTTER',  'cat' => 'cakes', 'type' => 'Cakes',   'name' => 'Butter Cake',     'img' => '', 'icon' => 'fa-cake-candles', 'packs' => [], 'text' => 'Classic butter cake. Tell us the size and date you need.', 'sample' => true],
-    ['id' => 'CAKE-CHOC',    'cat' => 'cakes', 'type' => 'Cakes',   'name' => 'Chocolate Cake',  'img' => '', 'icon' => 'fa-cake-candles', 'packs' => [], 'text' => 'Chocolate cake for birthdays and celebrations. Tell us the size and date you need.', 'sample' => true],
-    ['id' => 'SAV-PASTRY',   'cat' => 'cakes', 'type' => 'Savoury', 'name' => 'Savoury Pastries', 'img' => '', 'icon' => 'fa-cookie-bite', 'packs' => [], 'text' => 'Baked savoury pastries for tea time. Tell us the filling you prefer.', 'sample' => true],
-    ['id' => 'SAV-ROLLS',    'cat' => 'cakes', 'type' => 'Savoury', 'name' => 'Savoury Rolls',    'img' => '', 'icon' => 'fa-utensils', 'packs' => [], 'text' => 'Short eats for parties and office events. Tell us the filling and quantity.', 'sample' => true],
-
-    // ---------- GIFTS & ORNAMENTS (samples: replace with your real items) ----------
-    ['id' => 'GIFT-HAMPER',  'cat' => 'gifts', 'type' => 'Gifts',     'name' => 'Tea Gift Hamper',      'img' => '', 'icon' => 'fa-gift', 'packs' => [], 'text' => 'A selection of our teas packed as a gift.', 'sample' => true],
-    ['id' => 'GIFT-BOX',     'cat' => 'gifts', 'type' => 'Gifts',     'name' => 'Corporate Gift Box',   'img' => '', 'icon' => 'fa-box-open', 'packs' => [], 'text' => 'Gift boxes for clients and staff. Tell us your quantity and budget.', 'sample' => true],
-    ['id' => 'ORN-WOOD',     'cat' => 'gifts', 'type' => 'Ornaments', 'name' => 'Wooden Ornament',      'img' => '', 'icon' => 'fa-tree', 'packs' => [], 'text' => 'A decorative wooden piece for the home or office.', 'sample' => true],
-    ['id' => 'ORN-BRASS',    'cat' => 'gifts', 'type' => 'Ornaments', 'name' => 'Brass Ornament',       'img' => '', 'icon' => 'fa-award', 'packs' => [], 'text' => 'A decorative brass piece for the home or office.', 'sample' => true],
-];
-if (!$showSamples) {
-    $products = array_values(array_filter($products, function ($p) { return empty($p['sample']); }));
+require_once __DIR__ . '/site-db.php';
+// All public shop content is loaded from the configured database.
+$db = alex_site_db();
+if (!$db) { http_response_code(503); exit('Shop database is unavailable.'); }
+try {
+    $settings = $db->query('SELECT setting_key,setting_value FROM site_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
+    $site = ['name'=>$settings['site_name']??'', 'url'=>$settings['site_url']??'', 'email'=>$settings['contact_email']??'', 'phone'=>$settings['contact_phone']??'', 'phone_raw'=>preg_replace('/\\D+/','',$settings['contact_phone']??''), 'wa'=>$settings['whatsapp_number']??'', 'city'=>$settings['city']??'', 'logo'=>$settings['site_logo']??'', 'social'=>['facebook-f'=>alex_site_social('social_facebook'),'x-twitter'=>alex_site_social('social_x'),'linkedin-in'=>alex_site_social('social_linkedin'),'instagram'=>alex_site_social('social_instagram'),'youtube'=>alex_site_social('social_youtube')]];
+    $lines = ['tea'=>['label'=>'Tea','phone'=>$settings['tea_contact_phone']??'', 'raw'=>$settings['tea_contact_phone_raw']??'', 'wa'=>$settings['tea_whatsapp_number']??''], 'main'=>['label'=>'Other items','phone'=>$site['phone'],'raw'=>$site['phone_raw'],'wa'=>$site['wa']]];
+    $showSamples = ($settings['show_sample_products']??'1') !== '0';
+    $categories = [];
+    foreach ($db->query('SELECT * FROM categories WHERE is_active=1 ORDER BY sort_order,id')->fetchAll() as $c) {
+        $categories[$c['slug']] = ['line'=>$c['phone_line'],'name'=>$c['name'],'icon'=>$c['icon'] ?: 'fa-box','text'=>$c['description'] ?: '', 'img'=>$c['image'] ?: ''];
+    }
+    $products = [];
+    $productRows = $db->query('SELECT p.*,c.slug AS category_slug FROM products p INNER JOIN categories c ON c.id=p.category_id WHERE p.is_active=1 AND c.is_active=1 ORDER BY p.sort_order,p.id')->fetchAll();
+    foreach ($productRows as $p) {
+        $products[] = ['id'=>$p['sku'],'cat'=>$p['category_slug'],'type'=>$p['type'] ?: '', 'name'=>$p['name'], 'full'=>$p['full_name'] ?: '', 'label'=>$p['label'] ?: ($p['type'] ?: ''), 'img'=>$p['image'] ?: '', 'icon'=>$p['icon'] ?: 'fa-box', 'packs'=>json_decode($p['packs_json'],true) ?: [], 'text'=>$p['description'] ?: $p['short_description'], 'points'=>json_decode($p['points_json'],true) ?: [], 'sample'=>(bool)$p['is_sample']];
+    }
+} catch (Throwable $e) {
+    error_log('AlexBC shop database load failed: '.$e->getMessage());
+    http_response_code(503); exit('Shop data is unavailable. Check the database configuration and import admin/schema.sql.');
 }
-
+if (!$showSamples) $products = array_values(array_filter($products, function ($p) { return empty($p['sample']); }));
 foreach ($products as $i => $p) {
-    $products[$i] += ['full' => '', 'label' => $p['type'], 'points' => [], 'sample' => false];
-    if (!$p['packs']) $products[$i]['packs'] = ['' => null];
+    $products[$i] += ['full'=>'','label'=>$p['type'],'points'=>[],'sample'=>false];
+    if (!$p['packs']) $products[$i]['packs'] = [''=>null];
 }
-
 // =====================================================================
 // 3. SENDING AN INQUIRY AND SAVING STAR RATINGS (called by the cart on this page)
 // =====================================================================
@@ -180,17 +98,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
     $name    = clean($_POST['name'] ?? '', 80);
     $phone   = clean($_POST['phone'] ?? '', 30);
-    $email   = clean($_POST['email'] ?? '', 120);
+    $email   = clean($_POST['email'] ?? '', 190);
     $place   = clean($_POST['place'] ?? '', 120);
     $message = clean($_POST['message'] ?? '', 1500, true);
     $errors  = [];
     if ($name === '') $errors['name'] = 'Please enter your name.';
     if (strlen(preg_replace('/\D/', '', $phone)) < 7) $errors['phone'] = 'Please enter a valid phone number.';
-    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please check the email address.';
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please enter a valid email address so you can track the order.';
 
     // Names and prices come from the list above, never from the visitor's browser
     $byId = array_column($products, null, 'id');
-    $rows = []; $total = 0; $unpriced = false;
+    $rows = []; $orderItems = []; $total = 0; $unpriced = false;
     $cart = json_decode(is_string($_POST['cart'] ?? null) ? $_POST['cart'] : '', true);
     foreach (is_array($cart) ? array_slice($cart, 0, 100) : [] as $line) {
         $id  = is_array($line) && is_string($line['id'] ?? null) ? $line['id'] : '';
@@ -198,6 +116,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $size = is_array($line) && is_string($line['size'] ?? null) ? $line['size'] : '';
         if (!isset($byId[$id]) || !$qty || !array_key_exists($size, $byId[$id]['packs']) || isset($rows["$id|$size"])) continue;
         $p = $byId[$id]; $price = $p['packs'][$size];
+        $orderItems[] = ['sku'=>$id,'name'=>$p['name'],'size'=>$size,'quantity'=>$qty,'unit_price'=>$price];
         $rows["$id|$size"] = '  ' . $qty . ' x ' . $p['name'] . ($size !== '' ? " $size" : '') . " [$id]" . ($p['sample'] ? ' (SAMPLE ITEM)' : '')
             . ($price !== null ? ' @ ' . rupees($price) . ' = ' . rupees($price * $qty) : ' - price on request');
         if ($price !== null) $total += $price * $qty; else $unpriced = true;
@@ -207,6 +126,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (tooMany('inq', 600, 5)) reply(429, ['ok' => false, 'error' => 'You have sent several inquiries already. Please wait a few minutes, or send this one on WhatsApp.']);
 
     $ref  = 'ALX-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+    // Save a durable order/inquiry before attempting email delivery. Cart prices above
+    // are recalculated from the server-side catalogue, never trusted from the browser.
+    if ($db = alex_site_db()) {
+        try {
+            $q = $db->prepare("INSERT INTO orders(reference,customer_name,email,phone,address,items_json,total,customer_note,ip_hash) VALUES(?,?,?,?,?,?,?,?,?)");
+            $q->execute([$ref,$name,$email,$phone,$place,json_encode($orderItems,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),$total,$message,hash('sha256',($_SERVER['REMOTE_ADDR']??'').'|'.($_SERVER['HTTP_USER_AGENT']??''))]);
+        } catch (Throwable $e) { error_log('AlexBC order save failed: '.$e->getMessage()); reply(500,['ok'=>false,'error'=>'Your request could not be recorded. Please try again or contact us by phone.']); }
+    }
     $body = "New product inquiry $ref\n\nPRODUCTS\n" . implode("\n", $rows) . "\n"
         . ($total ? "\n  Estimated total: " . rupees($total) . ($unpriced ? ' (items without a price are not included)' : '') . "\n" : '')
         . "\nCUSTOMER\n  Name: $name\n  Phone: $phone\n  Email: " . ($email ?: '-') . "\n  Company / city: " . ($place ?: '-') . "\n"
@@ -214,7 +141,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $headers = 'From: AlexBC Shop <' . $site['email'] . ">\r\n" . ($email !== '' ? "Reply-To: $email\r\n" : '')
         . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
     $sent = @mail($site['email'], "Product inquiry $ref", chunk_split(base64_encode($body)), $headers);
-    if (!$sent) reply(500, ['ok' => false, 'error' => 'Sorry, the inquiry could not be sent. Please use the WhatsApp button, or call us: tea ' . $lines['tea']['phone'] . ', other items ' . $lines['main']['phone'] . '.']);
+    if (!$sent && !alex_site_db()) reply(500, ['ok' => false, 'error' => 'Sorry, the inquiry could not be sent. Please use the WhatsApp button, or call us: tea ' . $lines['tea']['phone'] . ', other items ' . $lines['main']['phone'] . '.']);
     reply(200, ['ok' => true, 'ref' => $ref]);
 }
 
@@ -256,7 +183,7 @@ $shopJson = json_encode([
     <meta property="og:title" content="Shop Ceylon Tea, Cakes &amp; Gifts | AlexBC">
     <meta property="og:description" content="Add products to your cart and send us an inquiry.">
     <meta property="og:url" content="<?= e($pageUrl) ?>">
-    <meta property="og:image" content="<?= e($site['url']) ?>/images/Logo/Alexbc%20Logo.png">
+    <meta property="og:image" content="<?= e($site['url']) ?>/images/uploads/Logo/Alexbc%20Logo.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="<?= e($site['logo']) ?>">
@@ -543,7 +470,7 @@ $shopJson = json_encode([
             transition: opacity .5s ease, visibility .5s ease;
         }
         .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
+        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/uploads/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
         .loader-text { margin-top: 18px; color: #fff; font-weight: 600; letter-spacing: .04em; }
         @keyframes logoFloat { 50% { transform: translateY(-8px) scale(1.04); } }
 
@@ -1012,6 +939,7 @@ $shopJson = json_encode([
                 <li><a href="commodities.php" class="active" aria-current="page">Commodities</a></li>
                 <li><a href="our-team.php">Our Team</a></li>
                 <li><a href="our-clients.php">Clients</a></li>
+                <li><a href="track-order.php">Track Orders</a></li>
                 <li><a href="contact.php">Contact</a></li>
                 <li><a href="contact.php" class="btn btn-primary nav-cta">Get started <i class="fa-solid fa-arrow-right"></i></a></li>
             </ul>
@@ -1241,7 +1169,7 @@ $shopJson = json_encode([
             <ul class="summary" id="formSummary"></ul>
             <div class="field"><label for="fName">Full name</label><input id="fName" name="name" maxlength="80" autocomplete="name" aria-describedby="eName"><span class="err" id="eName" data-err="name"></span></div>
             <div class="field"><label for="fPhone">Phone or WhatsApp number</label><input id="fPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" aria-describedby="ePhone"><span class="err" id="ePhone" data-err="phone"></span></div>
-            <div class="field"><label for="fEmail">Email <span>(optional)</span></label><input id="fEmail" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="eEmail"><span class="err" id="eEmail" data-err="email"></span></div>
+            <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="190" autocomplete="email" required aria-describedby="eEmail"><span class="err" id="eEmail" data-err="email"></span></div>
             <div class="field"><label for="fPlace">Company or city <span>(optional)</span></label><input id="fPlace" name="place" maxlength="120"></div>
             <div class="field"><label for="fMsg">Message <span>(optional)</span></label><textarea id="fMsg" name="message" maxlength="1500" placeholder="Delivery address, date or special requests"></textarea></div>
             <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -1642,7 +1570,7 @@ $shopJson = json_encode([
         var er = {}, f = form.elements;
         if (!f.name.value.trim()) er.name = 'Please enter your name.';
         if (f.phone.value.replace(/\D/g, '').length < 7) er.phone = 'Please enter a valid phone number.';
-        if (f.email.value.trim() && !/^\S+@\S+\.\S+$/.test(f.email.value.trim())) er.email = 'Please check the email address.';
+        if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) er.email = 'Please enter a valid email address so you can track the order.';
         $('#formErr').textContent = cart.length ? '' : 'Your cart is empty. Please add at least one product.';
         return showErrors(er) && cart.length > 0;
     }

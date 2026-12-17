@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/site-db.php';
+$teamDb = alex_site_db();
+if (!$teamDb) { http_response_code(503); exit('Team data is temporarily unavailable.'); }
 // our-team.php - Alex Business Consultancy (Pvt) Ltd
 // Edit the details below once; they are reused across the page.
 $site = [
@@ -769,12 +772,27 @@ $pageUrl = $site['url'] . '/our-team.php';
 
 <!-- ============ MEET OUR EXPERTS ============ -->
 <?php
-$team = [
-    ['name' => 'Charith B Premarathna', 'img' => 'charith.png', 'role' => 'Business Finance Consultant', 'qual' => 'HNDA, MAAT &middot; Higher National Diploma in Accountancy', 'phone' => '+94 70 177 4467', 'tel' => '+94701774467', 'email' => 'charith@alexbc.lk'],
-    ['name' => 'Prathiba Perera', 'img' => 'prathiba-perera.png', 'role' => 'Finance Executive', 'qual' => 'MSc Applied Finance (USJ)<br>CIMA - Passed Finalist<br>B.M. (Hons) in Accounting and Finance', 'phone' => '+94 74 443 9188', 'tel' => '+94744439188', 'email' => 'prathiba@alexbc.lk'],
-    ['name' => 'Thilakasiri Liyanage', 'img' => 'thilakasiri.png', 'role' => 'Consultant', 'qual' => 'B.Com.Sp(Int.Trade) UoJ, CA-Intermediate', 'phone' => '+94 71 520 2153', 'tel' => '+94715202153', 'email' => 'thilak@alexbc.lk'],
-    ['name' => 'Akila Perera', 'img' => 'akila.png', 'role' => 'Consultant', 'qual' => 'BCom Sp (Marketing) UsJ, CA-Intermediate', 'phone' => '+94 71 689 9409', 'tel' => '+94716899409', 'email' => 'akila@alexbc.lk'],
-];
+$teamRows = $teamDb->query("SELECT name,role,bio,image,phone,email FROM team_members WHERE is_active=1 AND LOWER(TRIM(name))<>LOWER('Pradeep Alexander') ORDER BY sort_order,id")->fetchAll();
+function team_image_src($path) {
+    $path = trim(str_replace('\\', '/', (string)$path));
+    if ($path === '') return '';
+    if (preg_match('~^https?://~i', $path)) return $path;
+    $path = ltrim($path, '/');
+    if (str_starts_with($path, 'images/uploads/') || str_starts_with($path, 'images/consultants/')) return $path;
+    return 'images/consultants/' . basename($path);
+}
+$team = array_map(function ($member) {
+    $phone = trim((string)($member['phone'] ?? ''));
+    return [
+        'name' => (string)$member['name'],
+        'img' => team_image_src($member['image'] ?? ''),
+        'role' => (string)($member['role'] ?? ''),
+        'qual' => nl2br(e($member['bio'] ?? '')),
+        'phone' => $phone,
+        'tel' => preg_replace('/[^+0-9]/', '', $phone),
+        'email' => (string)($member['email'] ?? ''),
+    ];
+}, $teamRows);
 ?>
 <section class="experts-section" id="experts" data-n="02" data-t="Meet Our Experts">
     <div class="container">
@@ -782,11 +800,12 @@ $team = [
             <span class="eyebrow">Our Consultancy Team</span>
             <h2>Meet Our <em>Experts</em></h2>
         </div>
+        <?php if (!$team): ?><p class="section-head">There are no active team members to display.</p><?php endif; ?>
         <div class="team-grid">
             <?php foreach ($team as $m): ?>
             <article class="team-card reveal">
                 <div class="card-side">
-                    <div class="avatar"><img src="images/consultants/<?= e($m['img']) ?>" alt="<?= e($m['name']) ?>" width="150" height="150" loading="lazy"></div>
+                    <div class="avatar"><?php if ($m['img'] !== ''): ?><img src="<?= e($m['img']) ?>" alt="<?= e($m['name']) ?>" width="150" height="150" loading="lazy"><?php endif; ?></div>
                 </div>
                 <div class="card-body">
                 <h3><?= e($m['name']) ?></h3>

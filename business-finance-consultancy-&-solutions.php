@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/site-db.php';
 // business-finance-consultancy-&-solutions.php - Alex Business Consultancy (Pvt) Ltd
 // Edit the details below once; they are reused across the page.
 $site = [
@@ -9,7 +10,7 @@ $site = [
     'phone_raw' => '+94768036368',
     'wa'        => '94768036368',
     'city'      => 'Colombo, Sri Lanka',
-    'logo'      => 'images/Logo/Alexbc Logo.png',
+    'logo'      => 'images/uploads/Logo/Alexbc Logo.png',
     'social'    => [
         'facebook-f'  => '#',
         'x-twitter'   => '#',
@@ -41,7 +42,7 @@ $pageUrl = $site['url'] . '/business-finance-consultancy-%26-solutions.php';
     <meta property="og:title" content="Business Finance Consultancy &amp; Solutions | AlexBC">
     <meta property="og:description" content="Financial reporting, planning, corporate finance, internal audit and tax compliance support from Alex Business Consultancy, Colombo.">
     <meta property="og:url" content="<?= e($pageUrl) ?>">
-    <meta property="og:image" content="<?= e($site['url']) ?>/images/Logo/Alexbc%20Logo.png">
+    <meta property="og:image" content="<?= e($site['url']) ?>/images/uploads/Logo/Alexbc%20Logo.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="<?= e($site['logo']) ?>">
@@ -325,7 +326,7 @@ $pageUrl = $site['url'] . '/business-finance-consultancy-%26-solutions.php';
             transition: opacity .5s ease, visibility .5s ease;
         }
         .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
+        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/uploads/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
         .loader-text { margin-top: 18px; color: #fff; font-weight: 600; letter-spacing: .04em; }
         @keyframes logoFloat { 50% { transform: translateY(-8px) scale(1.04); } }
 
@@ -735,7 +736,7 @@ $pageUrl = $site['url'] . '/business-finance-consultancy-%26-solutions.php';
                     <p>With extensive experience across key areas of business, AleX_BC excels in pinpointing financial opportunities and delivering actionable insights.</p>
                 </div>
                 <div class="story-img">
-                    <img src="https://images.pexels.com/photos/7580824/pexels-photo-7580824.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=800" data-fallback="images/service/finance.png" alt="Business Finance Consultancy - South Asian business consultants reviewing financial documents" width="1000" height="800">
+                    <img src="https://images.pexels.com/photos/7580824/pexels-photo-7580824.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=800" data-fallback="images/uploads/service/finance.png" alt="Business Finance Consultancy - South Asian business consultants reviewing financial documents" width="1000" height="800">
                 </div>
             </div>
 
@@ -748,7 +749,7 @@ $pageUrl = $site['url'] . '/business-finance-consultancy-%26-solutions.php';
                     <p>Our expertise covers the seven key areas of operations management, each critical to organizational success. We develop sophisticated platforms with enhanced efficiency to ensure smooth operations across all levels.</p>
                 </div>
                 <div class="story-img">
-                    <img src="https://images.pexels.com/photos/7581110/pexels-photo-7581110.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=800" data-fallback="images/service/operational.png" alt="Operational Consultancy - South Asian team reviewing project progress at a planning board" loading="lazy" width="1000" height="800">
+                    <img src="https://images.pexels.com/photos/7581110/pexels-photo-7581110.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=800" data-fallback="images/uploads/service/operational.png" alt="Operational Consultancy - South Asian team reviewing project progress at a planning board" loading="lazy" width="1000" height="800">
                 </div>
             </div>
 
@@ -761,7 +762,7 @@ $pageUrl = $site['url'] . '/business-finance-consultancy-%26-solutions.php';
                     <p>As an education consultant, your expertise in learning, teaching, and assessment enables you to contribute meaningfully in various areas. You may help design and develop curricula, implement innovative strategies to improve education programs or collaborate with organizations and learners to identify and meet specialized needs.</p>
                 </div>
                 <div class="story-img">
-                    <img src="https://images.pexels.com/photos/34397466/pexels-photo-34397466.jpeg?auto=compress&cs=tinysrgb&w=1000" data-fallback="images/service/campus.png" style="object-position: center 35%;" alt="Educational Consultancy - Sri Lankan graduates in sarees holding their diplomas" loading="lazy" width="1000" height="800">
+                    <img src="https://images.pexels.com/photos/34397466/pexels-photo-34397466.jpeg?auto=compress&cs=tinysrgb&w=1000" data-fallback="images/uploads/service/campus.png" style="object-position: center 35%;" alt="Educational Consultancy - Sri Lankan graduates in sarees holding their diplomas" loading="lazy" width="1000" height="800">
                 </div>
             </div>
         </div>
