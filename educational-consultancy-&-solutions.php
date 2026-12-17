@@ -146,12 +146,55 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         .section-head h2 em { font-family: var(--display); font-style: italic; font-weight: 600; color: var(--secondary); }
         .section-head p { color: var(--muted); font-size: 17px; }
 
-        /* Section loading: same fade + zoom as the banner slides */
-        .reveal {
-            opacity: 0; transform: scale(1.06);
-            transition: opacity 1.2s ease-in-out var(--d, 0s), transform 1.4s cubic-bezier(.22,1,.36,1) var(--d, 0s);
-        }
-        .reveal.is-visible { opacity: 1; transform: none; }
+        /* =========================================================
+           SECTION LOADING ANIMATIONS (a different one for each section)
+           Hero   : headline lines slide up (see "hero entrance")
+           Intro  : card floats up, photo opens diagonally, text slides in from the left
+           Offer  : boxes turn over like the pages of a book, ticks pop in
+           CTA    : banner sweeps across from the left, text and buttons follow
+           Footer : columns come into focus from a blur
+           --d is the start delay, set by the script
+           ========================================================= */
+        .reveal { --ease: cubic-bezier(.22,1,.36,1); }
+
+        /* 01 Intro */
+        .intro-card.reveal { opacity: 0; transform: translateY(90px); transition: opacity .7s ease var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
+        .intro-card.reveal.is-visible { opacity: 1; transform: none; }
+        .intro-card .story-img { clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path 1.5s cubic-bezier(.65,0,.2,1) calc(var(--d, 0s) + .35s); }
+        .intro-card.is-visible .story-img { clip-path: polygon(0 0, 200% 0, 0 200%); }
+        .intro-card.done .story-img { clip-path: none; }
+        .intro-text > * { opacity: 0; transform: translateX(-50px); transition: opacity .8s ease, transform 1s var(--ease); transition-delay: calc(var(--d, 0s) + .35s + var(--n, 0) * .12s); }
+        .intro-text > :nth-child(2) { --n: 1; } .intro-text > :nth-child(3) { --n: 2; } .intro-text > :nth-child(4) { --n: 3; } .intro-text > :nth-child(5) { --n: 4; }
+        .intro-text > .heading-border { transform: scaleX(0); transform-origin: 0 50%; }
+        .intro-card.is-visible .intro-text > * { opacity: 1; transform: none; }
+
+        /* 02 What we offer */
+        .offer-head.reveal > * { clip-path: inset(0 100% -20% 0); transition: clip-path 1.1s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .offer-head.reveal > h2 { transition-delay: calc(var(--d, 0s) + .15s); }
+        .offer-head.is-visible > * { clip-path: inset(0 -5% -20% 0); }
+        .toggle-item.reveal { transform-origin: 50% 0; }
+        .toggle-item.reveal:not(.is-visible) { opacity: 0; transform: perspective(700px) rotateX(-75deg); }
+        .toggle-item.reveal .icon { transition: transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + .45s); }
+        .toggle-item.reveal:not(.is-visible) .icon { transform: scale(0); }
+
+        /* 03 Call to action */
+        .cta-reveal .page-cta { clip-path: inset(0 100% 0 0 round 36px); transition: clip-path 1.3s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .cta-reveal.is-visible .page-cta { clip-path: inset(-110px -110px -110px -110px round 36px); }
+        .cta-reveal .page-cta h2, .cta-reveal .page-cta p, .cta-reveal .cta-actions .btn { opacity: 0; transform: translateY(34px); }
+        .cta-reveal:not(.done) .page-cta h2, .cta-reveal:not(.done) .page-cta p, .cta-reveal:not(.done) .cta-actions .btn { transition: opacity .7s ease, transform .9s cubic-bezier(.34,1.4,.64,1); transition-delay: calc(var(--d, 0s) + .7s); }
+        .cta-reveal:not(.done) .page-cta p { transition-delay: calc(var(--d, 0s) + .82s); }
+        .cta-reveal:not(.done) .cta-actions .btn { transition-delay: calc(var(--d, 0s) + .94s); }
+        .cta-reveal:not(.done) .cta-actions .btn + .btn { transition-delay: calc(var(--d, 0s) + 1.06s); }
+        .cta-reveal.is-visible .page-cta h2, .cta-reveal.is-visible .page-cta p, .cta-reveal.is-visible .cta-actions .btn { opacity: 1; transform: none; }
+        .cta-reveal.done .cta-actions .btn-light:hover { transform: translateY(-2px); }
+
+        /* 04 Footer */
+        .footer .reveal { opacity: 0; filter: blur(14px); transition: opacity 1.1s ease var(--d, 0s), filter 1.2s ease var(--d, 0s); }
+        .footer .reveal.is-visible { opacity: 1; filter: blur(0); }
+        .footer-bottom.reveal { border-top-color: transparent; position: relative; }
+        .footer-bottom.reveal::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: rgba(255,255,255,.14); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s var(--ease) var(--d, 0s); }
+        .footer-bottom.is-visible::before { transform: none; }
+
         /* =========================================================
            SCROLL PROGRESS
            ========================================================= */
@@ -316,22 +359,29 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         .site-header.scrolled .brand img { height: 38px; }
 
         /* =========================================================
-           FULL-SCREEN SECTIONS THAT CROSS-FADE LIKE THE BANNER (desktop)
+           FULL-SCREEN SECTIONS, EACH WITH ITS OWN TRANSITION (desktop)
            ========================================================= */
         body.fp { overflow: hidden; height: 100vh; }
         .fp .fp-slide {
             position: fixed; inset: 0; z-index: 1;
             overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none;
             display: flex; flex-direction: column; padding-top: 62px; background: var(--bg);
-            opacity: 0; visibility: hidden; transform: scale(1.06);
-            transition: opacity 1.2s ease-in-out, transform 1.4s cubic-bezier(.22,1,.36,1), visibility 0s 1.2s;
+            visibility: hidden;
         }
         .fp .fp-slide::-webkit-scrollbar { display: none; }
-        .fp .fp-slide.active {
-            opacity: 1; visibility: visible; transform: none; z-index: 3;
-            transition: opacity 1.2s ease-in-out, transform 1.4s cubic-bezier(.22,1,.36,1), visibility 0s;
-        }
-        .fp .fp-slide.leaving { z-index: 2; }
+        .fp .fp-slide.active { visibility: visible; z-index: 3; }
+        .fp .fp-slide.leaving { visibility: visible; z-index: 2; } /* stays underneath while the next one opens */
+        .fp .fp-slide.entering { animation: 1.2s cubic-bezier(.77,0,.18,1) backwards; }
+        .fp .fp-first.entering { animation-name: inZoom; }
+        .fp .fp-intro.entering { animation-name: inRise; }
+        .fp .fp-white.entering { animation-name: inDoors; }
+        .fp .fp-cta.entering   { animation-name: inCurtain; }
+        .fp .fp-dark.entering  { animation-name: inDiagonal; }
+        @keyframes inZoom     { from { opacity: 0; transform: scale(1.08); } }
+        @keyframes inRise     { from { transform: translateY(100%); } }
+        @keyframes inDoors    { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes inCurtain  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes inDiagonal { from { clip-path: polygon(0 100%, 0 100%, 0 100%); } to { clip-path: polygon(0 -100%, 200% 100%, 0 100%); } }
         .fp .fp-slide > :first-child { margin-top: auto; }
         .fp .fp-slide > :last-child { margin-bottom: auto; }
         .fp .fp-slide.fp-first { padding-top: var(--chrome, 112px); }
@@ -439,7 +489,7 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         }
         .toggle-item:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(13,179,164,.32); }
         .toggle-item .icon { flex: 0 0 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 15px; background: var(--grad); }
-        .toggle-item.reveal:not(.done) { transition: opacity 1.2s ease-in-out var(--d, 0s), transform 1.4s cubic-bezier(.22,1,.36,1) var(--d, 0s), box-shadow .3s, border-color .3s; }
+        .toggle-item.reveal:not(.done) { transition: opacity .6s ease var(--d, 0s), transform 1.2s cubic-bezier(.2,1.2,.35,1) var(--d, 0s), box-shadow .3s, border-color .3s; }
         details.toggle-item { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
         details.toggle-item summary {
             display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; list-style: none;
@@ -491,9 +541,13 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         }
         @media (max-width: 992px) {
             :root { --header-h: 66px; }
-            .menu-toggle { display: grid; place-items: center; }
+            /* toggle sits in the right corner */
+            .site-header .container { justify-content: flex-start; gap: 0; }
+            .menu-toggle { display: grid; place-items: center; margin: 0 -8px 0 auto; flex: 0 0 44px; }
+            /* menu opens directly below the header and fills the rest of the screen */
             .nav {
-                position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+                position: absolute; top: 100%; left: 0; right: 0;
+                height: calc(100vh - var(--menu-top, 106px)); height: calc(100dvh - var(--menu-top, 106px));
                 flex-direction: column; align-items: stretch; gap: 2px;
                 background: #fff; padding: 16px 20px 40px; overflow-y: auto;
                 opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; visibility: hidden;
@@ -506,7 +560,9 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
             .has-dropdown:hover .chev { transform: none; }
             .has-dropdown.open .chev { transform: rotate(180deg); }
             .nav-cta { margin: 14px 0 0; justify-content: center !important; color: #fff !important; }
-            body.nav-open { overflow: hidden; }
+            html.nav-lock { overflow: hidden; }
+            body.nav-open .wa-float, body.nav-open .to-top, body.nav-open .hud { opacity: 0; visibility: hidden; }
+            .nav > li { flex: 0 0 auto; }
 
             .page-hero .container { grid-template-columns: 1fr; padding-top: 60px; }
             .page-hero-badge { display: none; }
@@ -538,7 +594,7 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         @media (max-width: 480px) { .container { padding: 0 18px; } }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-            .reveal, .hero-fade, .page-hero h1 .hl > span { opacity: 1 !important; transform: none !important; }
+            .reveal, .reveal *, .hero-fade, .page-hero h1 .hl > span { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
             .story-img img, .page-hero-bg { transform: none; }
         }
         .nav > li > button.active { color: var(--secondary); background: rgba(13,179,164,.09); }
@@ -805,8 +861,8 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
 
 <!-- ============ CALL TO ACTION ============ -->
 <section class="cta-section" id="get-started" data-n="03" data-t="Let's Talk">
-    <div class="container">
-        <div class="page-cta reveal">
+    <div class="container cta-reveal reveal">
+        <div class="page-cta">
             <div>
                 <h2>Let's talk about your education plans</h2>
                 <p><?= e($site['name']) ?> &middot; <?= e($site['phone']) ?> &middot; <?= e($site['email']) ?></p>
@@ -901,7 +957,7 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         [$('.footer')]
     ].map(function (group, i) {
         var d = document.createElement('div');
-        d.className = 'fp-slide' + (i === 0 ? ' fp-first active' : '') + (i === 1 || i === 3 ? ' fp-soft' : '') + (i === 2 ? ' fp-white' : '') + (i === 4 ? ' fp-dark' : '');
+        d.className = 'fp-slide' + (i === 0 ? ' fp-first active' : '') + (i === 1 ? ' fp-soft fp-intro' : '') + (i === 3 ? ' fp-soft fp-cta' : '') + (i === 2 ? ' fp-white' : '') + (i === 4 ? ' fp-dark' : '');
         group.forEach(function (el) { d.appendChild(el); });
         mainEl.appendChild(d);
         return d;
@@ -950,7 +1006,10 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
 
     /* ---------- Mobile nav & dropdown ---------- */
     var nav = $('#mainNav'), toggle = $('#menuToggle');
+    function measureMenu() { body.style.setProperty('--menu-top', Math.round($('#siteHeader').getBoundingClientRect().bottom) + 'px'); }
     function setNav(open) {
+        if (open) measureMenu();
+        document.documentElement.classList.toggle('nav-lock', open);
         nav.classList.toggle('open', open);
         body.classList.toggle('nav-open', open);
         toggle.setAttribute('aria-expanded', open);
@@ -984,9 +1043,9 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
     });
     $('#toTop').addEventListener('click', function () { if (fpOn) { goTo(0, -1); return; } scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
 
-    /* ---------- Section loading: same fade + zoom as the banner ---------- */
+    /* ---------- Section loading: each section has its own animation (see CSS) ---------- */
     $$('.footer-grid > div, .footer-bottom').forEach(function (el) { el.classList.add('reveal'); });
-    function markDone(el, delay) { setTimeout(function () { el.classList.add('done'); }, (delay + 1.5) * 1000); }
+    function markDone(el, delay) { setTimeout(function () { el.classList.add('done'); }, (delay + 2.1) * 1000); }
     function show(el, delay) {
         el.style.setProperty('--d', delay.toFixed(2) + 's');
         el.classList.add('is-visible'); markDone(el, delay);
@@ -1011,8 +1070,8 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         chapter = el.dataset.n; hudN.textContent = el.dataset.n; hudT.textContent = el.dataset.t;
     }
 
-    /* ---------- Full-screen sections that cross-fade like the banner (desktop) ---------- */
-    var fpOn = false, idx = 0, locked = false, needPause = false, lastWheel = 0, acc = 0, lockTimer;
+    /* ---------- Full-screen sections, each with its own transition (desktop) ---------- */
+    var fpOn = false, idx = 0, locked = false, needPause = false, lastWheel = 0, acc = 0, lockTimer, leaveTimer;
     var topBar = $('.top-bar');
     function wantFP() { return innerWidth > 992 && innerHeight >= 600 && !reduceMotion; }
     function measureChrome() {
@@ -1023,7 +1082,7 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
     function activateSlide(slide) {
         if (!revealStarted) return;
         $$('.reveal', slide).filter(function (el) { return !el.classList.contains('is-visible') && el.offsetParent !== null; })
-            .forEach(function (el, k) { show(el, 0.3 + k * 0.12); });
+            .forEach(function (el, k) { show(el, 0.55 + k * 0.12); });
     }
     function lock(ms) {
         locked = true; needPause = true; clearTimeout(lockTimer);
@@ -1034,10 +1093,12 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
         if (i === idx) return;
         dir = dir || (i > idx ? 1 : -1);
         var prev = fpSlides[idx], next = fpSlides[i];
+        clearTimeout(leaveTimer);
+        fpSlides.forEach(function (s) { s.classList.remove('leaving', 'entering'); });
         prev.classList.remove('active'); prev.classList.add('leaving');
-        setTimeout(function () { prev.classList.remove('leaving'); }, 1300);
         next.scrollTop = dir > 0 ? 0 : next.scrollHeight;
-        next.classList.add('active');
+        next.classList.add('active', 'entering');
+        leaveTimer = setTimeout(function () { prev.classList.remove('leaving'); next.classList.remove('entering'); }, 1250);
         idx = i;
         activateSlide(next);
         lock(1300); sched();
@@ -1126,7 +1187,7 @@ $pageUrl = $site['url'] . '/educational-consultancy-%26-solutions.php';
     }
     function sched() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
     addEventListener('scroll', sched, { passive: true });
-    addEventListener('resize', function () { setFP(wantFP()); if (fpOn) measureChrome(); sched(); if (innerWidth > 992) setNav(false); });
+    addEventListener('resize', function () { setFP(wantFP()); if (fpOn) measureChrome(); sched(); if (innerWidth > 992) setNav(false); else if (nav.classList.contains('open')) measureMenu(); });
     addEventListener('load', sched);
     setFP(wantFP()); frame();
 

@@ -1,1221 +1,1690 @@
 <?php
-// commodities.php - Alex Business Consultancy
+// commodities.php - Online shop (inquiry only, no payment) - Alex Business Consultancy (Pvt) Ltd
+// =====================================================================
+// 1. SITE DETAILS
+// =====================================================================
+$site = [
+    'name'      => 'Alex Business Consultancy (Pvt) Ltd',
+    'url'       => 'https://www.alexbc.lk',
+    'email'     => 'info@alexbc.lk',      // inquiries are sent to this address
+    'phone'     => '+94 76 803 6368',
+    'phone_raw' => '+94768036368',
+    'wa'        => '94768036368',
+    'city'      => 'Colombo, Sri Lanka',
+    'logo'      => 'images/Logo/Alexbc Logo.png',
+    'social'    => [
+        'facebook-f'  => '#',
+        'x-twitter'   => '#',
+        'linkedin-in' => '#',
+        'instagram'   => '#',
+        'youtube'     => '#',
+    ],
+];
+
+// =====================================================================
+// 2. PRODUCTS - edit here
+//    id     : short unique code, never use the same one twice
+//    cat    : tea, cakes or gifts          type : small filter group inside the category
+//    img    : square photo, or '' to show the icon
+//    packs  : size => price in rupees, for example ['50g' => 160, '100g' => 320]
+//             one price only: ['' => 1250]     no price yet: [] (shows "Price on request")
+//    points : short selling points shown in the quick view
+//    sample : true shows a "Sample" label. Remove it once the item is real.
+// =====================================================================
+$showSamples = true;   // false hides every sample item
+
+$categories = [
+    'tea'   => ['name' => 'Tea', 'icon' => 'fa-mug-hot', 'text' => 'Pure Ceylon tea in packets and tea bags', 'img' => 'images/commodities/alex-bop-tea-packet_2000.png'],
+    'cakes' => ['name' => 'Cakes & Savoury Items', 'icon' => 'fa-cake-candles', 'text' => 'For tea time, parties and office events', 'img' => ''],
+    'gifts' => ['name' => 'Gifts & Ornaments', 'icon' => 'fa-gift', 'text' => 'Keepsakes and gifts for every occasion', 'img' => ''],
+];
+
+$products = [
+    // ---------- TEA ----------
+    ['id' => 'BOP-PACKET', 'cat' => 'tea', 'type' => 'BOP', 'name' => 'BOP Tea Packet', 'full' => 'Broken Orange Pekoe', 'label' => 'Loose leaf, low grown',
+     'img' => 'images/commodities/alex-bop-tea-packet_2000.png', 'icon' => 'fa-leaf',
+     'packs' => ['50g' => 160, '100g' => 320, '250g' => 800],
+     'text' => 'A strong, full-bodied Ceylon black tea with a rich colour and bold flavour. The perfect everyday cup.',
+     'points' => ['Strong & full-bodied', 'Rich, deep coloured cup', 'Pure Ceylon low grown tea']],
+    ['id' => 'BOP-BAGS', 'cat' => 'tea', 'type' => 'BOP', 'name' => 'BOP Tea Bags', 'full' => 'Broken Orange Pekoe', 'label' => 'Individually sealed bags',
+     'img' => 'images/commodities/alex-bop-tea-bags_2000.png', 'icon' => 'fa-leaf',
+     'packs' => ['25 bags' => 350, '75 bags' => 1100],
+     'text' => 'Strong Ceylon BOP in convenient, individually sealed tea bags. A perfect cup anytime, anywhere.',
+     'points' => ['Individually sealed for freshness', 'Strong & full-bodied', 'Ready in minutes']],
+    ['id' => 'BOPF-PACKET', 'cat' => 'tea', 'type' => 'BOPF', 'name' => 'BOPF Tea Packet', 'full' => 'Broken Orange Pekoe Fannings', 'label' => 'Loose leaf, low grown',
+     'img' => 'images/commodities/alex-bopf-tea-packet_2000.png', 'icon' => 'fa-leaf',
+     'packs' => ['50g' => 120, '100g' => 240, '250g' => 600],
+     'text' => 'Finely graded Ceylon tea that brews fast into a bright, brisk and flavourful cup. Lovely with milk.',
+     'points' => ['Quick brewing', 'Bright & brisk flavour', 'Perfect for milk tea']],
+    ['id' => 'BOPF-BAGS', 'cat' => 'tea', 'type' => 'BOPF', 'name' => 'BOPF Tea Bags', 'full' => 'Broken Orange Pekoe Fannings', 'label' => 'Individually sealed bags',
+     'img' => 'images/commodities/alex-bopf-tea-bags_2000.png', 'icon' => 'fa-leaf',
+     'packs' => ['25 bags' => 300, '75 bags' => 900],
+     'text' => 'Bright, brisk BOPF in convenient, individually sealed tea bags. Quick to brew, full of flavour.',
+     'points' => ['Individually sealed for freshness', 'Quick brewing', 'Bright & brisk flavour']],
+    ['id' => 'GREEN-PACKET', 'cat' => 'tea', 'type' => 'Green', 'name' => 'Green Tea Packet', 'full' => 'Pure Ceylon Green Tea', 'label' => 'Loose leaf, naturally grown',
+     'img' => 'images/commodities/alex-green-tea-packet_2000.png', 'icon' => 'fa-seedling',
+     'packs' => ['50g' => 120, '100g' => 240, '250g' => 600],
+     'text' => 'Light, fresh and naturally grown. A clean, refreshing cup full of natural goodness.',
+     'points' => ['Light & refreshing', 'Naturally grown leaf', 'Rich in natural antioxidants']],
+    ['id' => 'GREEN-BAGS', 'cat' => 'tea', 'type' => 'Green', 'name' => 'Green Tea Bags', 'full' => 'Pure Ceylon Green Tea', 'label' => 'Individually sealed bags',
+     'img' => 'images/commodities/alex-green-tea-bags_2000.png', 'icon' => 'fa-seedling',
+     'packs' => ['25 bags' => 300, '75 bags' => 900],
+     'text' => 'Light, refreshing green tea in convenient tea bags. A clean, natural cup in minutes.',
+     'points' => ['Light & refreshing', 'Individually sealed', 'Naturally grown leaf']],
+    ['id' => 'CHAI-PACKET', 'cat' => 'tea', 'type' => 'Chai', 'name' => 'Chai Tea Packet', 'full' => 'Spiced Ceylon Tea', 'label' => 'Loose leaf, spiced blend',
+     'img' => 'images/commodities/alex-chai-tea-packet_2000.png', 'icon' => 'fa-mug-hot',
+     'packs' => ['50g' => 160, '100g' => 320, '250g' => 800],
+     'text' => 'Bold Ceylon tea with warming spice notes. Brew it with milk for a comforting, aromatic cup.',
+     'points' => ['Warming spice aroma', 'Bold & comforting', 'Best enjoyed with milk']],
+    ['id' => 'CHAI-BAGS', 'cat' => 'tea', 'type' => 'Chai', 'name' => 'Chai Tea Bags', 'full' => 'Spiced Ceylon Tea', 'label' => 'Individually sealed bags',
+     'img' => 'images/commodities/alex-chai-tea-bags_2000.png', 'icon' => 'fa-mug-hot',
+     'packs' => ['25 bags' => 350, '75 bags' => 1100],
+     'text' => 'Warming spiced Ceylon tea in convenient tea bags. Just add hot water and milk for a cosy cup.',
+     'points' => ['Warming spice aroma', 'Individually sealed', 'Easy, cosy cup anytime']],
+
+    // ---------- CAKES & SAVOURY (samples: replace with your real items) ----------
+    ['id' => 'CAKE-BUTTER',  'cat' => 'cakes', 'type' => 'Cakes',   'name' => 'Butter Cake',     'img' => '', 'icon' => 'fa-cake-candles', 'packs' => [], 'text' => 'Classic butter cake. Tell us the size and date you need.', 'sample' => true],
+    ['id' => 'CAKE-CHOC',    'cat' => 'cakes', 'type' => 'Cakes',   'name' => 'Chocolate Cake',  'img' => '', 'icon' => 'fa-cake-candles', 'packs' => [], 'text' => 'Chocolate cake for birthdays and celebrations. Tell us the size and date you need.', 'sample' => true],
+    ['id' => 'SAV-PASTRY',   'cat' => 'cakes', 'type' => 'Savoury', 'name' => 'Savoury Pastries', 'img' => '', 'icon' => 'fa-cookie-bite', 'packs' => [], 'text' => 'Baked savoury pastries for tea time. Tell us the filling you prefer.', 'sample' => true],
+    ['id' => 'SAV-ROLLS',    'cat' => 'cakes', 'type' => 'Savoury', 'name' => 'Savoury Rolls',    'img' => '', 'icon' => 'fa-utensils', 'packs' => [], 'text' => 'Short eats for parties and office events. Tell us the filling and quantity.', 'sample' => true],
+
+    // ---------- GIFTS & ORNAMENTS (samples: replace with your real items) ----------
+    ['id' => 'GIFT-HAMPER',  'cat' => 'gifts', 'type' => 'Gifts',     'name' => 'Tea Gift Hamper',      'img' => '', 'icon' => 'fa-gift', 'packs' => [], 'text' => 'A selection of our teas packed as a gift.', 'sample' => true],
+    ['id' => 'GIFT-BOX',     'cat' => 'gifts', 'type' => 'Gifts',     'name' => 'Corporate Gift Box',   'img' => '', 'icon' => 'fa-box-open', 'packs' => [], 'text' => 'Gift boxes for clients and staff. Tell us your quantity and budget.', 'sample' => true],
+    ['id' => 'ORN-WOOD',     'cat' => 'gifts', 'type' => 'Ornaments', 'name' => 'Wooden Ornament',      'img' => '', 'icon' => 'fa-tree', 'packs' => [], 'text' => 'A decorative wooden piece for the home or office.', 'sample' => true],
+    ['id' => 'ORN-BRASS',    'cat' => 'gifts', 'type' => 'Ornaments', 'name' => 'Brass Ornament',       'img' => '', 'icon' => 'fa-award', 'packs' => [], 'text' => 'A decorative brass piece for the home or office.', 'sample' => true],
+];
+if (!$showSamples) {
+    $products = array_values(array_filter($products, function ($p) { return empty($p['sample']); }));
+}
+
+foreach ($products as $i => $p) {
+    $products[$i] += ['full' => '', 'label' => $p['type'], 'points' => [], 'sample' => false];
+    if (!$p['packs']) $products[$i]['packs'] = ['' => null];
+}
+
+// =====================================================================
+// 3. SENDING AN INQUIRY AND SAVING STAR RATINGS (called by the cart on this page)
+// =====================================================================
+function rupees($n) { return 'Rs ' . number_format($n, fmod($n, 1) ? 2 : 0); }
+function clean($v, $max, $lines = false) {
+    $v = is_string($v) ? $v : '';
+    if (!preg_match('//u', $v)) $v = '';                                   // reject broken text
+    $v = preg_replace($lines ? '/[^\P{C}\n]/u' : '/\p{C}+/u', $lines ? '' : ' ', str_replace("\r\n", "\n", $v));
+    return trim(preg_match('/^.{0,' . $max . '}/us', $v, $m) ? $m[0] : '');
+}
+function reply($code, $data) {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data);
+    exit;
+}
+function tooMany($what, $seconds, $limit) {                                // stops one visitor sending too many
+    $file = sys_get_temp_dir() . '/alexbc_' . $what . '_' . hash('sha256', __DIR__ . ($_SERVER['REMOTE_ADDR'] ?? ''));
+    $times = array_filter(explode(',', (string) @file_get_contents($file)), function ($t) use ($seconds) { return (int) $t > time() - $seconds; });
+    if (count($times) >= $limit) return true;
+    $times[] = time();
+    @file_put_contents($file, implode(',', $times), LOCK_EX);
+    return false;
+}
+// Ratings are real votes from visitors, kept in shop-ratings.php next to this page (created by itself).
+// Each visitor has one vote per product; voting again changes it. Delete that file to start again.
+$ratingsFile = __DIR__ . '/shop-ratings.php';
+$guard = "<?php exit; ?>\n";                                              // keeps the file private
+function readRatings($file, $guard) {
+    $raw = (string) @file_get_contents($file);
+    $data = json_decode(substr($raw, strlen($guard)), true);
+    return is_array($data) ? $data : [];
+}
+function ratingOf($ratings, $id) {
+    $v = $ratings[$id] ?? [];
+    return ['avg' => $v ? round(array_sum($v) / count($v), 1) : 0, 'count' => count($v)];
+}
+function saveRating($file, $guard, $id, $stars) {
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return null;
+    flock($fh, LOCK_EX);
+    $data = json_decode(substr((string) stream_get_contents($fh), strlen($guard)), true);
+    if (!is_array($data)) $data = [];
+    $who = substr(hash('sha256', __DIR__ . ($_SERVER['REMOTE_ADDR'] ?? '') . ($_SERVER['HTTP_USER_AGENT'] ?? '')), 0, 20);
+    $data[$id][$who] = $stars;
+    $out = $guard . json_encode($data);
+    rewind($fh); ftruncate($fh, 0);
+    $ok = fwrite($fh, $out) === strlen($out);
+    fflush($fh); flock($fh, LOCK_UN); fclose($fh);
+    return $ok ? ratingOf($data, $id) : null;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $origin = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
+    $host   = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '');
+    if ($origin && strcasecmp($origin, $host) !== 0) reply(403, ['ok' => false, 'error' => 'Please send the inquiry from our website.']);
+    if (!empty($_POST['website'])) reply(200, ['ok' => true, 'ref' => 'ALX']);   // hidden field: only robots fill it in
+
+    if (($_POST['action'] ?? '') === 'rate') {
+        $id = clean($_POST['id'] ?? '', 40);
+        $stars = filter_var($_POST['stars'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 5]]);
+        $real = array_column(array_filter($products, function ($p) { return !$p['sample']; }), 'id');
+        if (!$stars || !in_array($id, $real, true)) reply(422, ['ok' => false, 'error' => 'Please choose 1 to 5 stars.']);
+        if (tooMany('rate', 3600, 30)) reply(429, ['ok' => false, 'error' => 'Too many ratings. Please try again later.']);
+        $r = saveRating($ratingsFile, $guard, $id, $stars);
+        if (!$r) reply(500, ['ok' => false, 'error' => 'Sorry, your rating could not be saved.']);
+        reply(200, ['ok' => true] + $r);
+    }
+
+    $name    = clean($_POST['name'] ?? '', 80);
+    $phone   = clean($_POST['phone'] ?? '', 30);
+    $email   = clean($_POST['email'] ?? '', 120);
+    $place   = clean($_POST['place'] ?? '', 120);
+    $message = clean($_POST['message'] ?? '', 1500, true);
+    $errors  = [];
+    if ($name === '') $errors['name'] = 'Please enter your name.';
+    if (strlen(preg_replace('/\D/', '', $phone)) < 7) $errors['phone'] = 'Please enter a valid phone number.';
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please check the email address.';
+
+    // Names and prices come from the list above, never from the visitor's browser
+    $byId = array_column($products, null, 'id');
+    $rows = []; $total = 0; $unpriced = false;
+    $cart = json_decode(is_string($_POST['cart'] ?? null) ? $_POST['cart'] : '', true);
+    foreach (is_array($cart) ? array_slice($cart, 0, 100) : [] as $line) {
+        $id  = is_array($line) && is_string($line['id'] ?? null) ? $line['id'] : '';
+        $qty = is_array($line) && is_numeric($line['qty'] ?? null) ? max(1, min(9999, (int) $line['qty'])) : 0;
+        $size = is_array($line) && is_string($line['size'] ?? null) ? $line['size'] : '';
+        if (!isset($byId[$id]) || !$qty || !array_key_exists($size, $byId[$id]['packs']) || isset($rows["$id|$size"])) continue;
+        $p = $byId[$id]; $price = $p['packs'][$size];
+        $rows["$id|$size"] = '  ' . $qty . ' x ' . $p['name'] . ($size !== '' ? " $size" : '') . " [$id]" . ($p['sample'] ? ' (SAMPLE ITEM)' : '')
+            . ($price !== null ? ' @ ' . rupees($price) . ' = ' . rupees($price * $qty) : ' - price on request');
+        if ($price !== null) $total += $price * $qty; else $unpriced = true;
+    }
+    if (!$rows) $errors['cart'] = 'Your cart is empty. Please add at least one product.';
+    if ($errors) reply(422, ['ok' => false, 'errors' => $errors, 'error' => reset($errors)]);
+    if (tooMany('inq', 600, 5)) reply(429, ['ok' => false, 'error' => 'You have sent several inquiries already. Please wait a few minutes, or send this one on WhatsApp.']);
+
+    $ref  = 'ALX-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+    $body = "New product inquiry $ref\n\nPRODUCTS\n" . implode("\n", $rows) . "\n"
+        . ($total ? "\n  Estimated total: " . rupees($total) . ($unpriced ? ' (items without a price are not included)' : '') . "\n" : '')
+        . "\nCUSTOMER\n  Name: $name\n  Phone: $phone\n  Email: " . ($email ?: '-') . "\n  Company / city: " . ($place ?: '-') . "\n"
+        . "\nMESSAGE\n" . ($message ?: '-') . "\n\nSent from " . $site['url'] . "/commodities.php\n";
+    $headers = 'From: AlexBC Shop <' . $site['email'] . ">\r\n" . ($email !== '' ? "Reply-To: $email\r\n" : '')
+        . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
+    $sent = @mail($site['email'], "Product inquiry $ref", chunk_split(base64_encode($body)), $headers);
+    if (!$sent) reply(500, ['ok' => false, 'error' => 'Sorry, the inquiry could not be sent. Please use the WhatsApp button, or call ' . $site['phone'] . '.']);
+    reply(200, ['ok' => true, 'ref' => $ref]);
+}
+
+// =====================================================================
+// 4. THE PAGE
+// =====================================================================
+$year = date('Y');
+function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
+function priceText($n) { return $n === null ? 'Price on request' : rupees($n); }
+$ratings = readRatings($ratingsFile, $guard);
+$waText  = rawurlencode('Hi, I would like to know more about your products.');
+$pageUrl = $site['url'] . '/commodities.php';
+$counts  = array_count_values(array_column($products, 'cat'));
+$shopJson = json_encode([
+    'products' => array_map(function ($p) use ($categories, $ratings) {
+        $packs = [];
+        foreach ($p['packs'] as $size => $price) $packs[] = ['size' => (string) $size, 'price' => $price];
+        return ['id' => $p['id'], 'name' => $p['name'], 'full' => $p['full'], 'label' => $p['label'], 'img' => $p['img'], 'icon' => $p['icon'], 'packs' => $packs, 'text' => $p['text'],
+                'points' => $p['points'], 'cat' => $categories[$p['cat']]['name'], 'type' => $p['type'], 'sample' => $p['sample'], 'rating' => ratingOf($ratings, $p['id'])];
+    }, $products),
+    'wa' => $site['wa'],
+], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="title" content="Alex Business Consultancy - Commodities">
-    <meta name="description" content="Explore our range of commodities at Alex Business Consultancy. High-quality products at competitive prices to meet your business needs.">
-    <meta name="keywords" content="Alex business consultancy, commodities, products, business solutions, sri lanka commodities, ABC commodities, business finance solutions, sri lanka business, consultancy">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop Ceylon Tea, Cakes &amp; Gifts | Alex Business Consultancy</title>
+    <meta name="description" content="Browse Ceylon tea, cakes and savoury items, gifts and ornaments from Alex Business Consultancy. Add products to your cart and send us an inquiry.">
+    <meta name="keywords" content="Ceylon tea, BOP tea, BOPF tea, chai tea, green tea, cakes, savoury, gifts, ornaments, Alex Business Consultancy, AlexBC, Sri Lanka">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-    <meta name="revisit-after" content="1 days">
-    <meta name="author" content="alex">
-    <meta http-equiv="cache-control" content="no-cache">
-    <meta http-equiv="expires" content="0">
-    <meta http-equiv="pragma" content="no-cache">
-    <title>Commodities - Alex Business Consultancy</title>
+    <meta name="author" content="Alex Business Consultancy">
+    <meta name="theme-color" content="#04418C">
+    <link rel="canonical" href="<?= e($pageUrl) ?>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e($site['name']) ?>">
+    <meta property="og:title" content="Shop Ceylon Tea, Cakes &amp; Gifts | AlexBC">
+    <meta property="og:description" content="Add products to your cart and send us an inquiry.">
+    <meta property="og:url" content="<?= e($pageUrl) ?>">
+    <meta property="og:image" content="<?= e($site['url']) ?>/images/Logo/Alexbc%20Logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="<?= e($site['logo']) ?>">
+    <link rel="apple-touch-icon" href="<?= e($site['logo']) ?>">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="shortcut icon" href="images/Logo/Alexbc Logo.png">
-    <style>
-        /* ----- RESET & BASE ----- */
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body#page-top {
-            font-family: 'Poppins', sans-serif;
-            background: #f5f9fe;
-            color: #1e293b;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        a { transition: .3s ease; text-decoration: none; }
-        img { max-width: 100%; display: block; }
+    <link rel="preconnect" href="https://images.pexels.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 
+    <style>
+        /* =========================================================
+           TOKENS
+           ========================================================= */
         :root {
-            --abc-primary: #0DB3A4;
-            --abc-secondary: #04418C;
-            --abc-deep: #071C33;
-            --abc-accent: #4fd1c5;
-            --abc-gold: #f7b733;
-            /* Sri Lankan accents: flag maroon & saffron, temple gold, tea green */
-            --lk-maroon: #8D153A;
-            --lk-saffron: #EB7400;
-            --lk-gold: #E8A317;
-            --lk-tea: #00534E;
-            --lk-sand: #FBF6EC;
-            --lk-stripe: linear-gradient(90deg, var(--lk-saffron) 0 18%, var(--lk-tea) 18% 34%, var(--lk-gold) 34% 50%, var(--lk-maroon) 50% 100%);
-            /* Kandyan diamond lattice, used as a faint background texture */
-            --lk-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E8A317' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M28 4 52 28 28 52 4 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
-            --abc-white: #ffffff;
-            --abc-muted: #64748b;
-            --abc-soft: #f6f9fc;
-            --abc-border: rgba(15,23,42,.10);
-            --abc-shadow: 0 24px 70px rgba(2, 10, 34, .14);
-            --abc-radius: 24px;
+            --primary: #0DB3A4;
+            --primary-600: #0a9a8d;
+            --secondary: #04418C;
+            --deep: #071C33;
+            --deep-2: #0b2744;
+            --accent: #4fd1c5;
+            --tea: #1f5f3a;
+            --tea-soft: #e8f3ea;
+            --gold: #d9a441;
+            --sand: #fbf7ef;
+            --ink: #0f1f33;
+            --text: #334155;
+            --muted: #64748b;
+            --line: rgba(15, 31, 51, .09);
+            --bg: #f6f9fc;
+            --white: #fff;
+            --grad: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow-sm: 0 4px 14px rgba(7, 28, 51, .06);
+            --shadow: 0 18px 50px rgba(7, 28, 51, .10);
+            --shadow-lg: 0 30px 80px rgba(7, 28, 51, .18);
+            --r-sm: 12px;
+            --r: 20px;
+            --r-lg: 28px;
+            --container: 1280px;
+            --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --display: 'Fraunces', Georgia, serif;
+            --header-h: 72px;
         }
-        /* ----- PRELOADER ----- */
+
+        /* =========================================================
+           BASE
+           ========================================================= */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+        html, body { overflow-x: clip; }
+        body {
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; text-decoration: none; transition: color .2s, background .2s, transform .2s, box-shadow .2s; }
+        ul { list-style: none; }
+        button { font: inherit; cursor: pointer; border: 0; background: none; }
+        h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -.02em; }
+        .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: 16px; top: -60px; z-index: 100000;
+            background: var(--deep); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700;
+        }
+        .skip-link:focus { top: 12px; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+        /* =========================================================
+           BUTTONS & SHARED
+           ========================================================= */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px;
+            border: 1.5px solid transparent; white-space: nowrap;
+        }
+        .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 14px 30px rgba(13, 179, 164, .28); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(13, 179, 164, .35); }
+        .btn-ghost { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.35); backdrop-filter: blur(10px); }
+        .btn-ghost:hover { background: #fff; color: var(--secondary); }
+        .btn-light { background: #fff; color: var(--secondary); }
+        .btn-light:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .btn-tea { background: var(--tea); color: #fff; }
+        .btn-tea:hover { background: #174a2d; transform: translateY(-2px); }
+        .btn-outline { border-color: var(--line); color: var(--ink); background: #fff; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--primary);
+        }
+        .eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+        .section { padding: 110px 0; }
+        .section-head { max-width: 720px; margin: 0 auto 56px; text-align: center; }
+        .section-head h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; margin: 12px 0 14px; }
+        .section-head h2 em { font-family: var(--display); font-style: italic; font-weight: 600; color: var(--secondary); }
+        .section-head p { color: var(--muted); font-size: 17px; }
+
+        /* =========================================================
+           SECTION LOADING ANIMATIONS (a different one for each section)
+           Hero   : headline lines slide up (see "hero entrance")
+           Categories: tiles flip up, pictures pop
+           Products: tea rises like steam, cakes puff up, gifts open like a box
+           Order  : steps arrive one by one
+           CTA    : banner sweeps across from the left, text and buttons follow
+           Footer : columns come into focus from a blur
+           --d is the start delay, set by the script
+           ========================================================= */
+        .reveal { --ease: cubic-bezier(.22,1,.36,1); }
+
+        /* 01 Categories: tiles flip up one after another, pictures pop */
+        .cat-tile.reveal:not(.is-visible) { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(-50deg); }
+        .cat-tile.reveal:not(.done) { transition: opacity .6s ease var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
+        .cat-tile .cat-pic { transition: transform .8s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + .35s); }
+        .cat-tile.reveal:not(.is-visible) .cat-pic { transform: scale(0) rotate(-40deg); }
+
+        /* 02 Products: headings slide in; every category has its own card entrance */
+        .group-head.reveal { opacity: 0; transform: translateX(-60px); transition: opacity .7s ease var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
+        .group-head.reveal.is-visible { opacity: 1; transform: none; }
+        .card.reveal:not(.done) { transition: opacity .7s ease var(--d, 0s), transform 1.1s cubic-bezier(.2,1.15,.35,1) var(--d, 0s), filter .9s ease var(--d, 0s); }
+        .group-tea .card.reveal:not(.is-visible)   { opacity: 0; transform: translateY(70px); filter: blur(14px); }              /* Tea: rises like steam */
+        .group-cakes .card.reveal:not(.is-visible) { opacity: 0; transform: translateY(30px) scale(.6); }                        /* Cakes: puffs up like baking */
+        .group-gifts .card.reveal:not(.is-visible) { opacity: 0; transform: perspective(900px) rotateY(80deg); transform-origin: 0 50%; } /* Gifts: opens like a box lid */
+        .card.swap { animation: swap .45s cubic-bezier(.22,1,.36,1) backwards; }
+        @keyframes swap { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+
+        /* 03 How it works: heading opens from the centre, steps arrive in order from the left */
+        .how .section-head > * { clip-path: inset(0 50% -20% 50%); transition: clip-path 1.1s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .how .section-head.is-visible > * { clip-path: inset(0 -5% -20% -5%); }
+        .steps li.reveal { opacity: 0; transform: translateX(-90px); transition: opacity .7s ease calc(var(--d, 0s) * 1.6), transform 1.1s var(--ease) calc(var(--d, 0s) * 1.6); }
+        .steps li.reveal.is-visible { opacity: 1; transform: none; }
+
+        /* 04 Call to action */
+        .cta-reveal .page-cta { clip-path: inset(0 100% 0 0 round 36px); transition: clip-path 1.3s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .cta-reveal.is-visible .page-cta { clip-path: inset(-110px -110px -110px -110px round 36px); }
+        .cta-reveal .page-cta h2, .cta-reveal .page-cta p, .cta-reveal .cta-actions .btn { opacity: 0; transform: translateY(34px); }
+        .cta-reveal:not(.done) .page-cta h2, .cta-reveal:not(.done) .page-cta p, .cta-reveal:not(.done) .cta-actions .btn { transition: opacity .7s ease, transform .9s cubic-bezier(.34,1.4,.64,1); transition-delay: calc(var(--d, 0s) + .7s); }
+        .cta-reveal:not(.done) .page-cta p { transition-delay: calc(var(--d, 0s) + .82s); }
+        .cta-reveal:not(.done) .cta-actions .btn { transition-delay: calc(var(--d, 0s) + .94s); }
+        .cta-reveal:not(.done) .cta-actions .btn + .btn { transition-delay: calc(var(--d, 0s) + 1.06s); }
+        .cta-reveal.is-visible .page-cta h2, .cta-reveal.is-visible .page-cta p, .cta-reveal.is-visible .cta-actions .btn { opacity: 1; transform: none; }
+        .cta-reveal.done .cta-actions .btn-light:hover { transform: translateY(-2px); }
+
+        /* 05 Footer */
+        .footer .reveal { opacity: 0; filter: blur(14px); transition: opacity 1.1s ease var(--d, 0s), filter 1.2s ease var(--d, 0s); }
+        .footer .reveal.is-visible { opacity: 1; filter: blur(0); }
+        .footer-bottom.reveal { border-top-color: transparent; position: relative; }
+        .footer-bottom.reveal::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: rgba(255,255,255,.14); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s var(--ease) var(--d, 0s); }
+        .footer-bottom.is-visible::before { transform: none; }
+
+        /* =========================================================
+           SCROLL PROGRESS
+           ========================================================= */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+            transform-origin: 0 50%; transform: scaleX(0);
+            background: var(--grad); z-index: 100001;
+        }
+
+        /* =========================================================
+           TOP BAR
+           ========================================================= */
+        .top-bar { background: var(--deep); color: rgba(255,255,255,.72); font-size: 13px; }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; flex-wrap: wrap; }
+        .top-bar .info { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+        .top-bar .info a, .top-bar .info span { display: inline-flex; align-items: center; gap: 8px; }
+        .top-bar .info i { color: var(--accent); font-size: 12px; }
+        .top-bar a:hover { color: #fff; }
+        .social { display: flex; gap: 6px; }
+        .social a {
+            width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+            color: rgba(255,255,255,.65); font-size: 13px;
+        }
+        .social a:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,.88);
+            backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
+            border-bottom: 1px solid transparent;
+            transition: box-shadow .3s, border-color .3s;
+        }
+        .site-header.scrolled { box-shadow: 0 10px 30px rgba(7,28,51,.07); border-color: var(--line); }
+        .site-header .container { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 20px; }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; color: var(--deep); letter-spacing: -.02em; }
+        .brand img { height: 44px; width: auto; border-radius: 10px; }
+        .brand b { color: var(--primary); font-weight: 800; }
+        .brand small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1; margin-top: 3px; }
+
+        .nav { display: flex; align-items: center; gap: 4px; }
+        .nav > li { position: relative; }
+        .nav > li > a, .nav > li > button {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 14px; border-radius: 999px;
+            font-size: 14px; font-weight: 600; color: var(--ink);
+        }
+        .nav > li > a:hover, .nav > li > button:hover, .nav > li > a.active { color: var(--secondary); background: rgba(13,179,164,.09); }
+        .nav .chev { font-size: 10px; transition: transform .25s; }
+        .dropdown {
+            position: absolute; top: calc(100% + 8px); left: 0; min-width: 320px;
+            background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+            box-shadow: var(--shadow-lg); padding: 10px;
+            opacity: 0; visibility: hidden; transform: translateY(8px); transition: .22s ease;
+        }
+        .dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+        .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown, .has-dropdown.open .dropdown { opacity: 1; visibility: visible; transform: none; }
+        .has-dropdown:hover .chev, .has-dropdown.open .chev { transform: rotate(180deg); }
+        .dropdown a { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; }
+        .dropdown a:hover { background: var(--bg); }
+        .dropdown .ico { flex: 0 0 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(13,179,164,.1); color: var(--primary); }
+        .dropdown strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.3; }
+        .dropdown span { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+        .nav-cta { margin-left: 8px; padding: 11px 20px !important; font-size: 14px !important; }
+        .nav > li > a.nav-cta, .nav > li > a.nav-cta:hover { color: #fff; background: var(--grad); }
+        .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 12px; font-size: 20px; color: var(--deep); }
+        .menu-toggle:hover { background: var(--bg); }
+
+        /* =========================================================
+           TICKER
+           ========================================================= */
+        .ticker { background: var(--grad); color: #fff; overflow: hidden; padding: 14px 0; }
+        .ticker-track { display: flex; width: max-content; animation: ticker 36s linear infinite; }
+        .ticker:hover .ticker-track { animation-play-state: paused; }
+        .ticker-item { display: flex; align-items: center; gap: 12px; padding: 0 34px; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+        .ticker-item i { color: #ffe08a; }
+        @keyframes ticker { to { transform: translateX(-50%); } }
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+        .footer { background: var(--deep); color: rgba(255,255,255,.65); padding-top: 76px; font-size: 14.5px; position: relative; }
+        .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 50px; }
+        .footer .brand { color: #fff; }
+        .footer .brand small { color: rgba(255,255,255,.5); }
+        .footer-about { margin: 18px 0 22px; max-width: 340px; }
+        .footer h4 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a:hover { color: #fff; padding-left: 4px; }
+        .footer-contact li { display: flex; gap: 12px; align-items: flex-start; }
+        .footer-contact i { color: var(--accent); margin-top: 5px; width: 16px; }
+        .footer .social a { width: 38px; height: 38px; background: rgba(255,255,255,.06); }
+        .footer .social a:hover { background: var(--primary); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+        .footer-bottom a { text-decoration: underline; text-underline-offset: 3px; }
+        .footer-bottom a:hover { color: #fff; }
+
+        /* =========================================================
+           FLOATING: WHATSAPP, BACK TO TOP, COOKIE
+           ========================================================= */
+        .wa-float {
+            position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+            display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 14px;
+            border-radius: 999px; background: #25D366; color: #fff; font-weight: 700; font-size: 15px;
+            box-shadow: 0 14px 34px rgba(37,211,102,.4);
+        }
+        .wa-float i { font-size: 26px; }
+        .wa-float:hover { transform: translateY(-3px); background: #1ebe5b; }
+        .wa-float::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37,211,102,.55); animation: waPing 2.4s infinite; }
+        @keyframes waPing { 70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+        .to-top {
+            position: fixed; right: 24px; bottom: 92px; z-index: 9998; width: 46px; height: 46px; border-radius: 50%;
+            background: #fff; color: var(--secondary); box-shadow: var(--shadow); display: grid; place-items: center;
+            opacity: 0; visibility: hidden; transform: translateY(10px); transition: .3s;
+        }
+        .to-top.show { opacity: 1; visibility: visible; transform: none; }
+        .to-top:hover { background: var(--secondary); color: #fff; }
+
+
+        /* =========================================================
+           PRELOADER
+           ========================================================= */
         .preloader {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at 25% 20%, rgba(79,209,197,.35), transparent 30%), linear-gradient(135deg, var(--abc-secondary), var(--abc-primary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            z-index: 99999;
-            transition: opacity .55s ease, visibility .55s ease;
+            position: fixed; inset: 0; z-index: 100002; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 25% 20%, rgba(79,209,197,.35), transparent 35%), var(--grad);
+            transition: opacity .5s ease, visibility .5s ease;
         }
         .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-logo {
-            width: 106px;
-            height: 106px;
-            background: #fff url('images/Logo/Alexbc Logo.png') no-repeat center/78%;
-            border-radius: 28px;
-            box-shadow: 0 20px 55px rgba(0,0,0,.25);
-            animation: logoFloat 1.7s ease-in-out infinite;
-        }
+        .loader-logo { width: 100px; height: 100px; border-radius: 26px; background: #fff url('images/Logo/Alexbc Logo.png') no-repeat center/76%; box-shadow: 0 20px 55px rgba(0,0,0,.25); animation: logoFloat 1.6s ease-in-out infinite; }
         .loader-text { margin-top: 18px; color: #fff; font-weight: 600; letter-spacing: .04em; }
-        @keyframes logoFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.04); } }
+        @keyframes logoFloat { 50% { transform: translateY(-8px) scale(1.04); } }
 
-        /* ----- SCROLL PROGRESS BAR ----- */
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--abc-primary), var(--abc-secondary));
-            z-index: 99998;
-            transition: width 0.08s ease-out;
-            box-shadow: 0 0 16px rgba(13,179,164,0.4);
-            border-radius: 0 2px 2px 0;
-        }
+        /* Custom cursor (mouse only) */
+        .c-dot, .c-ring { position: fixed; top: 0; left: 0; z-index: 100003; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; }
+        body.has-cursor .c-dot, body.has-cursor .c-ring { opacity: 1; }
+        body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+        .c-dot { width: 7px; height: 7px; background: var(--primary); }
+        .c-ring { width: 38px; height: 38px; border: 1.5px solid rgba(13,179,164,.55); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; transition: width .35s cubic-bezier(.16,.84,.44,1), height .35s cubic-bezier(.16,.84,.44,1), background .35s, border-color .35s; }
+        .c-ring span { opacity: 0; transition: opacity .2s; white-space: nowrap; }
+        .c-ring.big { width: 88px; height: 88px; background: var(--primary); border-color: var(--primary); }
+        .c-ring.big span { opacity: 1; }
 
-        /* ----- TICKER ----- */
-        .abc-ticker {
-            width: 100%;
-            height: 44px;
-            overflow: hidden;
-            position: relative;
-            background: linear-gradient(90deg, var(--abc-secondary), var(--abc-primary), var(--abc-secondary));
-            box-shadow: 0 8px 28px rgba(4,65,140,.18);
-            display: flex;
-            align-items: center;
-        }
-        .abc-ticker-track {
-            display: flex;
-            width: max-content;
-            animation: tickerMove 30s linear infinite;
-        }
-        .abc-ticker-item {
-            color: #fff;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            padding: 0 30px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .abc-ticker-item i { color: #ffe08a; }
-        .lk-stripe { height: 4px; width: 100%; background: var(--lk-stripe); }
-        @keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        /* ----- TOP BAR ----- */
-        .top-bar {
-            width: 100%;
-            background: var(--abc-deep);
-            color: rgba(255,255,255,0.75);
-            font-size: 13px;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        .top-bar .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 28px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px 16px;
-        }
-        .top-bar .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px 20px;
-        }
-        .top-bar .contact-info a {
-            color: rgba(255,255,255,0.7);
-            font-size: 12px;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .top-bar .contact-info a:hover { color: #fff; }
-        .top-bar .social-links {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .top-bar .social-links a {
-            color: rgba(255,255,255,0.6);
-            font-size: 15px;
-            transition: 0.2s;
-        }
-        .top-bar .social-links a:hover { color: var(--abc-primary); }
-        .top-bar .divider {
-            color: rgba(255,255,255,0.15);
-            font-size: 14px;
-        }
+        /* Header shrinks on scroll */
+        .site-header .container { transition: height .35s ease; }
+        .site-header.scrolled .container { height: 62px; }
+        .site-header .brand img { transition: height .35s ease; }
+        .site-header.scrolled .brand img { height: 38px; }
 
-        @media (max-width: 768px) {
-            .top-bar .container {
-                flex-direction: column;
-                align-items: center;
-                padding: 4px 16px;
-                gap: 2px;
-            }
-            .top-bar .contact-info {
-                justify-content: center;
-                gap: 6px 14px;
-                flex-wrap: wrap;
-                width: 100%;
-            }
-            .top-bar .contact-info .address-text {
-                width: 100%;
-                text-align: center;
-                margin-top: 2px;
-                font-size: 11px;
-            }
-            .top-bar .social-links {
-                margin-top: 2px;
-            }
-            .top-bar .divider {
-                display: none;
-            }
-            .top-bar .contact-info a {
-                font-size: 11px;
-            }
+        /* =========================================================
+           PAGE HERO
+           ========================================================= */
+        .page-hero { position: relative; overflow: hidden; isolation: isolate; color: #fff; background: var(--deep); display: flex; flex-direction: column; justify-content: center; min-height: min(80vh, 720px); }
+        .page-hero-bg {
+            position: absolute; inset: 0; z-index: -2;
+            background: url('https://images.pexels.com/photos/7580849/pexels-photo-7580849.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1920&h=1080') center 40% / cover no-repeat;
+            transform: scale(1.12); transition: transform 7s ease-out;
         }
-        @media (max-width: 480px) {
-            .top-bar .contact-info {
-                gap: 4px 10px;
-            }
-            .top-bar .contact-info a {
-                font-size: 10px;
-            }
-            .top-bar .contact-info .address-text {
-                font-size: 10px;
-            }
+        body.ready .page-hero-bg { transform: scale(1); }
+        .page-hero::after {
+            content: ''; position: absolute; inset: 0; z-index: -1;
+            background:
+                linear-gradient(100deg, rgba(7,28,51,.95) 0%, rgba(7,28,51,.82) 40%, rgba(4,65,140,.5) 72%, rgba(13,179,164,.18) 100%),
+                linear-gradient(to top, rgba(7,28,51,.55), transparent 45%);
         }
-
-        /* ----- HEADER ----- */
-        .navbar-compact {
-            background: rgba(255,255,255,0.96);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(13,179,164,0.10);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-            width: 100%;
+        .page-hero .container { display: grid; grid-template-columns: 1.4fr .8fr; gap: 48px; align-items: center; padding-top: 80px; padding-bottom: 130px; }
+        .hero-chip {
+            display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px;
+            border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+            font-size: 13px; font-weight: 600; backdrop-filter: blur(10px);
         }
-        .navbar-compact .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        .navbar-compact .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 800;
-            font-size: 1.25rem;
-            letter-spacing: -0.02em;
-            color: var(--abc-deep);
-        }
-        .navbar-compact .brand img {
-            height: 42px;
-            width: auto;
-            border-radius: 8px;
-        }
-        .navbar-compact .brand span { color: var(--abc-primary); }
-
-        .navbar-compact .nav-links {
-            display: flex;
-            gap: 2px;
-            align-items: center;
-            flex-wrap: wrap;
-            list-style: none;
-        }
-        .navbar-compact .nav-links > li {
-            position: relative;
-            list-style: none;
-        }
-        .navbar-compact .nav-links > li > a {
-            padding: 0.4rem 0.9rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #1f2a44;
-            border-radius: 40px;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-        }
-        .navbar-compact .nav-links > li > a:hover {
-            background: rgba(13,179,164,0.08);
-            color: var(--abc-secondary);
-        }
-        .navbar-compact .nav-links > li > a i.fa-angle-down {
-            font-size: 11px;
-            opacity: 0.6;
-            transition: 0.3s;
-        }
-        .navbar-compact .nav-links > li:hover > a i.fa-angle-down {
-            transform: rotate(180deg);
-        }
-
-        .navbar-compact .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            min-width: 260px;
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-            border: 1px solid rgba(0,0,0,0.04);
-            padding: 10px 0;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(8px);
-            transition: all 0.25s ease;
-            z-index: 1000;
-            list-style: none;
-        }
-        .navbar-compact .nav-links > li:hover .dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        .navbar-compact .dropdown-menu li a {
-            display: block;
-            padding: 8px 20px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: #2d3a5e;
-            transition: 0.2s;
-            border-left: 3px solid transparent;
-        }
-        .navbar-compact .dropdown-menu li a:hover {
-            background: rgba(13,179,164,0.05);
-            color: var(--abc-primary);
-            border-left-color: var(--abc-primary);
-        }
-
-        .navbar-compact .btn-outline {
-            border: 1.5px solid var(--abc-primary);
-            color: var(--abc-primary);
-            padding: 0.35rem 1.4rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            transition: 0.2s;
-            background: transparent;
-            margin-left: 4px;
-        }
-        .navbar-compact .btn-outline:hover {
-            background: var(--abc-primary);
-            color: #fff;
-        }
-        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--abc-deep); }
-
-        /* ----- MOBILE NAV - FIXED DROPDOWN ----- */
-        @media (max-width: 992px) {
-            .navbar-compact .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                padding: 12px 0;
-                gap: 2px;
-                background: #fff;
-                border-radius: 16px;
-                box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-                margin-top: 8px;
-            }
-            .navbar-compact .nav-links.open { display: flex; }
-            .hamburger { display: block; }
-            .navbar-compact .container { flex-wrap: wrap; }
-
-            .navbar-compact .dropdown-menu {
-                position: static;
-                box-shadow: none;
-                border: none;
-                padding-left: 16px;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                display: none;
-                background: transparent;
-                width: 100%;
-            }
-            .navbar-compact .nav-links > li:hover .dropdown-menu { display: none; }
-            .navbar-compact .nav-links > li.active-dropdown .dropdown-menu { display: block; }
-            .navbar-compact .nav-links > li > a {
-                padding: 0.5rem 0.8rem;
-                width: 100%;
-                justify-content: space-between;
-            }
-            .navbar-compact .dropdown-menu li a {
-                padding: 6px 16px 6px 30px;
-                border-left: 3px solid transparent;
-            }
-            .navbar-compact .dropdown-menu li a:hover {
-                border-left-color: var(--abc-primary);
-            }
-            .navbar-compact .btn-outline {
-                margin-left: 0;
-                width: 100%;
-                text-align: center;
-                margin-top: 4px;
-            }
-            .navbar-compact .nav-links > li > a.dropdown-toggle {
-                pointer-events: auto;
-            }
-        }
-        .abc-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 16px;
-            border: 1px solid rgba(255,255,255,.18);
-            background: rgba(255,255,255,.10);
-            backdrop-filter: blur(12px);
-            border-radius: 999px;
-            color: #e9fffb;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            animation: fadeUp .8s ease both;
-        }
-        /* ----- FOOTER ----- */
-        .abc-footer {
-            width: 100%;
-            border-top: 5px solid transparent;
-            border-image: var(--lk-stripe) 1;
-            background: var(--abc-deep);
-            color: rgba(255,255,255,0.7);
-            padding: 2.5rem 28px 1.5rem;
-            font-size: 0.9rem;
-        }
-        .abc-footer .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 30px;
-        }
-        .abc-footer .footer-brand {
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .abc-footer .footer-brand img {
-            height: 36px;
-            width: auto;
-            border-radius: 6px;
-        }
-        .abc-footer .footer-brand span { color: var(--abc-primary); }
-        .abc-footer h5 {
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-        }
-        .abc-footer ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .abc-footer ul li { margin-bottom: 6px; }
-        .abc-footer ul li a {
-            color: rgba(255,255,255,0.6);
-            transition: 0.2s;
-            font-size: 0.85rem;
-        }
-        .abc-footer ul li a:hover { color: #fff; }
-        .abc-footer .footer-contact p {
-            margin: 4px 0;
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.6);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .abc-footer .footer-contact i { width: 18px; color: var(--abc-primary); }
-        .abc-footer .footer-bottom {
-            grid-column: 1 / -1;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding-top: 20px;
-            margin-top: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 0.8rem;
-        }
-        .abc-footer .footer-social a {
-            color: rgba(255,255,255,0.5);
-            font-size: 1.1rem;
-            margin-left: 14px;
-            transition: 0.2s;
-        }
-        .abc-footer .footer-social a:hover { color: var(--abc-primary); }
-        .abc-footer .footer-credit { width: 100%; font-size: 0.72rem; color: rgba(255,255,255,0.4); }
-        .abc-footer .footer-credit a { color: rgba(255,255,255,0.55); text-decoration: underline; }
-        @media (max-width: 992px) {
-            .abc-footer .container { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .abc-footer .container { grid-template-columns: 1fr; gap: 20px; }
-            .abc-footer { padding: 2rem 16px 1.2rem; }
-            .abc-footer .footer-bottom { flex-direction: column; text-align: center; }
-        }
-        /* ----- WHATSAPP ----- */
-        [wa-tooltip] { position: relative; }
-        [wa-tooltip]:hover::before {
-            content: attr(wa-tooltip);
-            position: absolute;
-            right: 0;
-            bottom: calc(100% + 12px);
-            min-width: 190px;
-            background: var(--abc-deep);
-            color: #fff;
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 13px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,.2);
-        }
-        .abc-wa {
-            cursor: pointer;
-            min-height: 54px;
-            width: auto;
-            padding: 8px 16px 8px 10px;
-            position: fixed !important;
-            color: #fff;
-            bottom: 20px;
-            right: 20px;
-            display: flex;
-            font-size: 15px;
-            font-weight: 800;
-            align-items: center;
-            gap: 8px;
-            z-index: 9999 !important;
-            background: linear-gradient(135deg, #25D366, var(--abc-secondary));
-            box-shadow: 0 18px 45px rgba(4,65,140,.25);
-            border-radius: 100px;
-            animation: waPulse 2.5s ease infinite;
-            text-decoration: none;
-        }
-        .abc-wa:hover { color: #fff; transform: translateY(-3px); }
-        @keyframes waPulse { 0%,100% { box-shadow: 0 18px 45px rgba(4,65,140,.25); transform: scale(1); } 50% { box-shadow: 0 22px 55px rgba(37,211,102,.35); transform: scale(1.04); } }
-
-        /* ----- REVEAL ----- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ----- PAGE HERO (tea pluckers on a Sri Lankan estate) ----- */
-        .page-hero {
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            padding: 96px 28px 120px;
-            background-color: var(--abc-deep);
-            background-image:
-                linear-gradient(110deg, rgba(7,28,51,.92) 0%, rgba(4,65,140,.78) 48%, rgba(13,179,164,.28) 100%),
-                linear-gradient(0deg, rgba(141,21,58,.35), transparent 45%),
-                url('https://images.pexels.com/photos/8654439/pexels-photo-8654439.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1920&h=900');
-            background-size: cover;
-            background-position: center 40%;
-        }
-        .page-hero .container {
-            position: relative;
-            z-index: 2;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .page-hero h1 {
-            color: #fff;
-            font-size: clamp(34px, 5vw, 64px);
-            line-height: 1.05;
-            font-weight: 800;
-            letter-spacing: -.04em;
-            margin: 0 0 14px;
-            max-width: 820px;
-            animation: fadeUp .8s ease .12s both;
-        }
-        .page-hero h1 span {
-            background: linear-gradient(90deg, #66fff0, #fff, #ffc94d);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .page-hero .page-hero-text {
-            color: rgba(255,255,255,.86);
-            font-size: 17px;
-            line-height: 1.8;
-            max-width: 680px;
-            margin: 0 0 24px;
-            animation: fadeUp .8s ease .22s both;
-        }
+        .hero-chip span { background: var(--grad); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+        .page-hero h1 { color: #fff; font-size: clamp(36px, 5.2vw, 68px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; margin: 22px 0 18px; }
+        .page-hero h1 em { font-family: var(--display); font-style: italic; font-weight: 600; letter-spacing: -.01em; background: linear-gradient(90deg, #7ff6ea, #e9fffc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .page-hero-text { font-size: 18px; color: rgba(255,255,255,.82); max-width: 640px; margin-bottom: 28px; }
         .breadcrumb {
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: rgba(255,255,255,.10);
-            border: 1px solid rgba(255,255,255,.18);
-            backdrop-filter: blur(12px);
-            color: rgba(255,255,255,.65);
-            font-size: 13px;
-            font-weight: 600;
-            animation: fadeUp .8s ease .32s both;
+            display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px);
+            font-size: 13px; font-weight: 600; color: rgba(255,255,255,.65);
         }
-        .breadcrumb a { color: rgba(255,255,255,.85); }
-        .breadcrumb a:hover { color: #ffd36b; }
-        .breadcrumb .sep { color: var(--lk-gold); font-size: 10px; }
+        .breadcrumb a { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.88); }
+        .breadcrumb a:hover { color: var(--accent); }
+        .breadcrumb .sep { font-size: 9px; color: var(--accent); }
         .breadcrumb .current { color: #fff; }
         .page-hero-badge {
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 210px;
-            border-radius: 36px;
-            background: rgba(255,255,255,.12);
-            border: 1px solid rgba(255,255,255,.20);
-            backdrop-filter: blur(16px);
-            box-shadow: var(--abc-shadow);
-            text-align: center;
-            color: #fff;
-            padding: 26px 22px;
+            justify-self: end; width: 250px; padding: 32px 26px; text-align: center; border-radius: 32px;
+            background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow-lg);
         }
-        .page-hero-badge i { font-size: 36px; color: #ffd36b; margin-bottom: 10px; }
-        .page-hero-badge strong { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
-        .page-hero-badge span { font-size: 13px; opacity: .88; line-height: 1.5; display: block; }
-        @keyframes fadeUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+        .page-hero-badge .ico { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; display: grid; place-items: center; background: var(--grad); font-size: 22px; }
+        .page-hero-badge strong { display: block; font-size: 22px; line-height: 1.2; color: #fff; margin-bottom: 6px; }
+        .page-hero-badge span { display: block; font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.5; }
 
-        /* ----- COMMODITIES SECTION ----- */
-        .commodities-section {
-            width: 100%;
-            padding: 0 28px 90px;
-            background: linear-gradient(180deg, #fbf8f1 0%, #eef7f4 100%);
-        }
-        .commodities-section .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 3;
-        }
-        .commodities-panel {
-            position: relative;
-            overflow: hidden;
-            margin-top: -64px;
-            background: #fff;
-            border-radius: 32px;
-            padding: 48px 44px 52px;
-            border: 1px solid rgba(15,23,42,.08);
-            box-shadow: var(--abc-shadow);
-        }
-        .commodities-panel:after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            height: 5px;
-            background: var(--lk-stripe);
-        }
-        .abc-section-title { text-align: center; margin-bottom: 20px; }
-        .abc-section-title .abc-small {
-            display: inline-block;
-            color: var(--lk-maroon);
-            font-size: 13px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: .16em;
-            margin-bottom: 8px;
-        }
-        .abc-section-title h2 {
-            font-size: clamp(30px, 4vw, 48px);
-            font-weight: 800;
-            letter-spacing: -.03em;
-            color: var(--abc-deep);
-            margin: 0;
-        }
-        .abc-title-line {
-            position: relative;
-            width: 120px;
-            height: 4px;
-            border-radius: 99px;
-            background: linear-gradient(90deg, var(--abc-primary) 0 40%, transparent 40% 60%, var(--abc-secondary) 60% 100%);
-            margin: 16px auto 0;
-        }
-        .abc-title-line::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 12px;
-            height: 12px;
-            background: var(--lk-gold);
-            border: 2px solid var(--lk-maroon);
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
+        /* hero entrance: line-by-line headline, then the rest */
+        .page-hero h1 .hl { display: block; overflow: hidden; padding: 0 .12em .08em 0; }
+        .page-hero h1 .hl > span { display: block; transform: translateY(112%); transition: transform 1.1s cubic-bezier(.19,1,.22,1); }
+        .page-hero h1 .hl:nth-child(2) > span { transition-delay: .12s; }
+        body.ready .page-hero h1 .hl > span { transform: none; }
+        .hero-fade { opacity: 0; transform: translateY(16px); transition: opacity .9s cubic-bezier(.16,.84,.44,1), transform .9s cubic-bezier(.16,.84,.44,1); }
+        .hero-fade.d0 { transition-delay: .05s; } .hero-fade.d1 { transition-delay: .6s; } .hero-fade.d2 { transition-delay: .75s; } .hero-fade.d3 { transition-delay: .9s; }
+        body.ready .hero-fade { opacity: 1; transform: none; }
 
-        .category-title {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin: 44px 0 20px;
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -.02em;
-            color: var(--abc-deep);
-        }
-        .category-title i {
-            width: 44px;
-            height: 44px;
-            flex-shrink: 0;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 18px;
-            background: linear-gradient(135deg, #2f9e57, var(--lk-tea));
-            box-shadow: 0 12px 24px rgba(0,83,78,.22);
-        }
-        .category-title i.fa-archive { background: linear-gradient(135deg, var(--lk-gold), var(--lk-maroon)); box-shadow: 0 12px 24px rgba(141,21,58,.2); }
-        .category-title:after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            border-radius: 2px;
-            background: linear-gradient(90deg, rgba(13,179,164,.25), transparent);
-        }
 
-        .commodities-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-        .commodity-card {
-            position: relative;
-            overflow: hidden;
-            background: #f8fbff;
-            border-radius: 24px;
-            padding: 16px 16px 20px;
-            text-align: center;
-            border: 1px solid var(--abc-border);
-            transition: transform .38s ease, box-shadow .38s ease, border-color .38s ease, background .38s ease;
-        }
-        .commodity-card:hover {
-            background: #fff;
-            transform: translateY(-8px);
-            box-shadow: 0 22px 50px rgba(4,65,140,.12);
-            border-color: rgba(13,179,164,.30);
-        }
-        .commodity-card .product-image {
-            width: 100%;
-            height: 190px;
-            border-radius: 18px;
-            overflow: hidden;
-            margin: 0 auto 14px;
-            background: #fff;
-        }
-        .commodity-card .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 8px;
-            transition: transform .6s ease;
-        }
-        .commodity-card:hover .product-image img { transform: scale(1.05); }
-        .commodity-card h4 { font-size: 17px; font-weight: 800; color: var(--abc-deep); margin-bottom: 4px; }
-        .commodity-card .product-code {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .08em;
-            color: var(--lk-maroon);
-            background: var(--lk-sand);
-            border: 1px solid rgba(232,163,23,.45);
-            border-radius: 999px;
-            padding: 3px 12px;
-            margin-bottom: 8px;
-        }
-        .stars { display: flex; justify-content: center; gap: 3px; margin: 2px 0 0; }
-        .stars .fa-star, .stars .fa-star-half-o { color: var(--lk-gold); font-size: 14px; }
-        .stars .fa-star-o { color: #d1d5db; font-size: 14px; }
-        .rating-text { font-size: 12px; color: var(--abc-muted); margin-left: 4px; }
-        .commodity-card .price { font-size: 15px; font-weight: 600; color: var(--abc-primary); margin-top: 4px; }
-
-        /* ----- CTA ----- */
+        /* =========================================================
+           CALL TO ACTION
+           ========================================================= */
+        .cta-section { padding: 0 0 110px; background: #fff; }
         .page-cta {
-            margin-top: 50px;
-            border-radius: 28px;
-            padding: 34px 32px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px 32px;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(120deg, var(--abc-secondary), var(--abc-primary) 70%, var(--lk-tea));
-            box-shadow: 0 18px 50px rgba(4,65,140,.14);
+            position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px 40px;
+            padding: 60px 64px; border-radius: 36px; color: #fff; box-shadow: var(--shadow-lg);
+            background: linear-gradient(120deg, var(--secondary), var(--primary));
         }
-        .page-cta:before {
-            content: '';
-            position: absolute;
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            right: -100px;
-            top: -90px;
-            background: rgba(255,255,255,.16);
-        }
-        .page-cta > * { position: relative; z-index: 2; }
-        .page-cta h3 { font-size: 24px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.02em; }
-        .page-cta p { margin: 0; color: rgba(255,255,255,.9); font-size: 15px; }
+        .page-cta::before { content: ''; position: absolute; width: 320px; height: 320px; border-radius: 50%; right: -100px; top: -140px; background: rgba(255,255,255,.12); }
+        .page-cta > * { position: relative; }
+        .page-cta h2 { color: #fff; font-size: clamp(28px, 3vw, 42px); font-weight: 800; margin-bottom: 10px; }
+        .page-cta p { color: rgba(255,255,255,.88); font-size: 17px; }
         .page-cta .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-        .abc-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            border-radius: 999px;
-            padding: 12px 24px;
-            font-size: 14px;
-            font-weight: 700;
-            border: 1px solid transparent;
-            box-shadow: 0 16px 38px rgba(0,0,0,.18);
-        }
-        .abc-btn-white { background: #fff; color: var(--abc-secondary); }
-        .abc-btn-white:hover { color: var(--abc-secondary); transform: translateY(-3px); }
-        .abc-btn-outline { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.4); color: #fff; }
-        .abc-btn-outline:hover { background: #fff; color: var(--abc-secondary); transform: translateY(-3px); }
 
-        @media (max-width: 1100px) { .page-hero-badge { display: none; } }
-        @media (max-width: 1200px) { .commodities-grid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 992px) { .commodities-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 768px) {
-            .page-hero { padding: 60px 16px 100px; }
-            .page-hero .page-hero-text { font-size: 15px; }
-            .commodities-section { padding: 0 16px 60px; }
-            .commodities-panel { padding: 34px 14px 36px; border-radius: 24px; }
-            .commodities-grid { gap: 12px; }
-            .commodity-card { padding: 10px 10px 14px; border-radius: 18px; }
-            .commodity-card .product-image { height: 130px; border-radius: 14px; }
-            .commodity-card h4 { font-size: 14px; }
-            .category-title { font-size: 18px; margin-top: 34px; }
-            .category-title i { width: 38px; height: 38px; font-size: 16px; }
-            .abc-wa .button-text { display: none; }
-            .abc-wa { padding: 8px; }
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+        @media (max-width: 1100px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
         }
-        @media (max-width: 480px) {
-            .commodity-card .product-image { height: 110px; }
-            .commodity-card h4 { font-size: 13px; }
-            .stars .fa-star { font-size: 12px; }
+        @media (max-width: 992px) {
+            :root { --header-h: 66px; }
+            /* toggle sits in the right corner */
+            .site-header .container { justify-content: flex-start; gap: 0; }
+            .menu-toggle { display: grid; place-items: center; margin: 0 -8px 0 auto; flex: 0 0 44px; }
+            /* menu opens directly below the header and fills the rest of the screen */
+            .nav {
+                position: absolute; top: 100%; left: 0; right: 0;
+                height: calc(100vh - var(--menu-top, 106px)); height: calc(100dvh - var(--menu-top, 106px));
+                flex-direction: column; align-items: stretch; gap: 2px;
+                background: #fff; padding: 16px 20px 40px; overflow-y: auto;
+                opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; visibility: hidden;
+            }
+            .nav.open { opacity: 1; transform: none; visibility: visible; }
+            .nav > li > a, .nav > li > button { width: 100%; justify-content: space-between; padding: 14px 16px; font-size: 16px; border-radius: 14px; }
+            .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 8px 8px; min-width: 0; display: none; }
+            .has-dropdown:hover .dropdown { display: none; }
+            .has-dropdown.open .dropdown { display: block; }
+            .has-dropdown:hover .chev { transform: none; }
+            .has-dropdown.open .chev { transform: rotate(180deg); }
+            .nav-cta { margin: 14px 0 0; justify-content: center !important; color: #fff !important; }
+            html.nav-lock { overflow: hidden; }
+            body.nav-open .wa-float, body.nav-open .to-top { opacity: 0; visibility: hidden; }
+            .nav > li { flex: 0 0 auto; }
+
+            .page-hero .container { grid-template-columns: 1fr; padding-top: 60px; }
+            .page-hero-badge { display: none; }
+        }
+        @media (max-width: 768px) {
+            .top-bar .container { justify-content: center; padding-top: 6px; padding-bottom: 6px; }
+            .top-bar .info { justify-content: center; gap: 6px 16px; font-size: 12px; }
+            .top-bar .info .loc, .top-bar .social { display: none; }
+            .page-hero { min-height: auto; }
+            .page-hero .container { padding-bottom: 110px; }
+            .page-hero-text { font-size: 16px; }
+            .cta-section { padding-bottom: 80px; }
+            .page-cta { padding: 36px 26px; border-radius: 28px; }
+            .page-cta .cta-actions, .page-cta .btn { width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { justify-content: center; text-align: center; }
+            .wa-float { padding: 14px; }
+            .wa-float .label { display: none; }
+            .to-top { bottom: 86px; right: 26px; }
+        }
+        @media (max-width: 480px) { .container { padding: 0 18px; } }
+        /* =========================================================
+           SHOP: hero, categories
+           ========================================================= */
+        .page-hero { min-height: min(62vh, 560px); }
+        /* banner photo: tea set, cakes and flowers (Pexels 31333909) */
+        .page-hero-bg { background: var(--deep) url('https://images.pexels.com/photos/31333909/pexels-photo-31333909.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=2400&h=1125') 0 70% / 125% auto no-repeat; }
+        .page-hero::after { background: linear-gradient(95deg, rgba(7,28,51,.95) 0%, rgba(7,28,51,.8) 36%, rgba(7,28,51,.2) 66%, rgba(7,28,51,.05) 100%), linear-gradient(to top, rgba(7,28,51,.45), transparent 35%); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .cats { position: relative; z-index: 3; margin: -70px 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        .cat-tile { display: flex; align-items: center; gap: 18px; width: 100%; padding: 18px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); transition: transform .3s, border-color .3s; }
+        .cat-tile:hover { transform: translateY(-5px); border-color: rgba(13,179,164,.4); }
+        .cat-pic { position: relative; flex: 0 0 92px; width: 92px; height: 92px; border-radius: 20px; overflow: hidden; display: grid; place-items: center; color: #fff; font-size: 32px; background: var(--grad); }
+        .cat-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+        .cat-tile strong { display: block; color: var(--ink); font-size: 18px; line-height: 1.25; }
+        .cat-tile span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+        .cat-tile small { display: inline-flex; gap: 7px; align-items: center; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--secondary); }
+
+        /* =========================================================
+           SHOP: search and filters (stays under the header)
+           ========================================================= */
+        .shop { padding: 0 0 40px; background: linear-gradient(180deg, #f5f9fe 0%, #eef7f4 100%); scroll-margin-top: 40px; }
+        .shop-bar { position: sticky; top: 72px; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 14px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+        .tabs { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 14px; font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s; }
+        .tab:hover { background: rgba(13,179,164,.09); }
+        .tab[aria-pressed="true"] { background: var(--secondary); color: #fff; }
+        .tab small { font-size: 12px; opacity: .7; }
+        .search { position: relative; flex: 0 1 260px; }
+        .search i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+        .search input { width: 100%; padding: 11px 14px 11px 40px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); font: inherit; font-size: 15px; color: var(--ink); }
+        .types { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .types:empty { margin: 0; }
+        .type { padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--text); }
+        .type[aria-pressed="true"] { border-color: var(--primary); background: rgba(13,179,164,.1); color: var(--secondary); }
+
+        /* =========================================================
+           SHOP: products
+           ========================================================= */
+        .group { padding: 22px 0 46px; }
+        .group[hidden], .card[hidden], .type[hidden] { display: none; }
+        .group-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .group-head i { flex: 0 0 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-size: 19px; background: var(--grad); }
+        .group-head h2 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; }
+        .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+        .card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow .3s, border-color .3s; }
+        .card:hover { box-shadow: var(--shadow); border-color: rgba(13,179,164,.35); }
+        .pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(145deg, #e9f6f4, #e6eef8); color: var(--secondary); }
+        .pic > i { font-size: clamp(38px, 5vw, 64px); opacity: .5; }
+        .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; transition: transform .5s ease; }
+        .card:hover .pic img { transform: scale(1.05); }
+        .quick { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 12px); padding: 9px 18px; border-radius: 999px; background: rgba(7,28,51,.88); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; transition: .25s; }
+        .card:hover .quick, .pic:focus-visible .quick { opacity: 1; transform: translate(-50%, 0); }
+        .sample { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 4px 11px; border-radius: 999px; background: #fff3d6; color: #7a5200; font-size: 12px; font-weight: 700; }
+        .card-body { flex: 1; display: flex; flex-direction: column; padding: 16px 18px 18px; }
+        .card .kind { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+        .card h3 { font-size: 17px; font-weight: 800; margin: 3px 0 6px; line-height: 1.3; }
+        .price { font-size: 22px; font-weight: 800; color: var(--tone, var(--secondary)); line-height: 1.2; margin-bottom: 14px; }
+        .price.ask { font-size: 14.5px; font-weight: 700; }
+        .buy { margin-top: auto; }
+        /* colours follow the tea packs */
+        .card, .qv { --tone: #04418C; --tint: #eaf1fa; }
+        [data-tone="bop"]   { --tone: #14295c; --tint: #e7edf8; }
+        [data-tone="bopf"]  { --tone: #0b5a56; --tint: #e2f3f0; }
+        [data-tone="green"] { --tone: #1c6130; --tint: #e7f4e2; }
+        [data-tone="chai"]  { --tone: #6b3a17; --tint: #f8ecdf; }
+        .card { border-top: 4px solid var(--tone); }
+        .packs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .packs:empty, .rate-line[hidden] { display: none; }
+        .pack { flex: 1 0 auto; min-height: 36px; padding: 6px 9px; border-radius: 10px; border: 1.5px solid rgba(15,31,51,.16); background: #fff; font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s; }
+        .pack:hover { background: var(--tint); }
+        .pack[aria-pressed="true"] { background: var(--tone); border-color: var(--tone); color: #fff; }
+        .rate-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: left; }
+        .stars { --r: 0; font-family: Arial, sans-serif; font-size: 18px; line-height: 1; letter-spacing: 1px; background: linear-gradient(90deg, #e09a12 calc(var(--r) * 20%), #cfd6df calc(var(--r) * 20%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        button.rate-line:hover { color: var(--secondary); text-decoration: underline; }
+        .add { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 14px; background: var(--tone, var(--secondary)); color: #fff; font-size: 14.5px; font-weight: 700; transition: background .2s; }
+        .add:hover { background: var(--deep); }
+        .stepper { display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-radius: 14px; border: 1.5px solid var(--primary); background: rgba(13,179,164,.07); overflow: hidden; }
+        .stepper button { flex: 0 0 44px; height: 43px; color: var(--secondary); font-size: 14px; }
+        .stepper button:hover { background: rgba(13,179,164,.16); }
+        .stepper input { flex: 1; width: 100%; min-width: 0; border: 0; background: none; text-align: center; font: inherit; font-size: 16px; font-weight: 800; color: var(--ink); -moz-appearance: textfield; appearance: textfield; }
+        .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .none { padding: 60px 20px 80px; text-align: center; }
+        .none h3 { font-size: 22px; margin-bottom: 8px; }
+        .none .btn { margin-top: 18px; }
+        .soon { grid-column: 1 / -1; padding: 40px 24px; border-radius: 24px; border: 1.5px dashed rgba(4,65,140,.25); text-align: center; background: rgba(255,255,255,.6); }
+
+        /* =========================================================
+           HOW IT WORKS
+           ========================================================= */
+        .how { padding: 90px 0; background: #fff; }
+        .how .section-head { margin-bottom: 44px; }
+        .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; counter-reset: s; }
+        .steps li { counter-increment: s; padding: 28px; border-radius: var(--r-lg); background: var(--bg); }
+        .steps li::before { content: counter(s); display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 16px; border-radius: 50%; background: var(--secondary); color: #fff; font-weight: 800; }
+        .steps strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+        .cta-section { padding-top: 0; }
+
+        /* =========================================================
+           CART BUTTON, CART PANEL, QUICK VIEW
+           ========================================================= */
+        .cart-btn { order: 3; position: relative; flex: 0 0 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 18px; color: var(--secondary); background: rgba(13,179,164,.1); }
+        .cart-btn:hover { background: rgba(13,179,164,.2); }
+        .cart-count { position: absolute; right: -5px; top: -5px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: #c8372d; color: #fff; font-size: 12px; font-weight: 800; line-height: 1; border: 2px solid #fff; box-sizing: content-box; height: 18px; min-width: 10px; }
+        .cart-count[hidden] { display: none; }
+        .cart-btn.bump { animation: bump .45s ease; }
+        @keyframes bump { 40% { transform: scale(1.22) rotate(-8deg); } }
+
+        dialog { border: 0; color: var(--text); background: #fff; max-width: none; max-height: none; }
+        dialog::backdrop { background: rgba(7,28,51,.55); animation: fadeIn .25s ease; }
+        body.has-cursor dialog, body.has-cursor dialog * { cursor: auto; }
+        body.has-cursor dialog a, body.has-cursor dialog button { cursor: pointer; }
+        html.lock { overflow: hidden; }
+        html.lock .wa-float { display: none; }
+        @keyframes fadeIn { from { opacity: 0; } }
+        .x { flex: 0 0 44px; height: 44px; border-radius: 12px; font-size: 19px; color: var(--deep); }
+        .x:hover { background: var(--bg); }
+
+        .cart { position: fixed; inset: 0 0 0 auto; width: min(460px, 100vw); height: 100vh; height: 100dvh; overflow: hidden; animation: slideIn .38s cubic-bezier(.22,1,.36,1); }
+        .cart[open] { display: flex; flex-direction: column; }
+        @keyframes slideIn { from { transform: translateX(100%); } }
+        .cart-head { display: flex; align-items: center; gap: 8px; padding: 14px 14px 14px 22px; border-bottom: 1px solid var(--line); }
+        .cart-head h2 { flex: 1; font-size: 21px; font-weight: 800; }
+        .view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        .view[hidden] { display: none; }
+        .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px; }
+        .cart-foot { padding: 16px 22px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+        .cart-foot .btn { width: 100%; }
+        .cart-foot .btn + .btn { margin-top: 10px; }
+        .total { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; color: var(--ink); }
+        .note { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-bottom: 14px; }
+        .line { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .line .pic { grid-row: span 2; width: 76px; border-radius: 16px; }
+        .line .pic > i { font-size: 26px; }
+        .line h3 { font-size: 15px; font-weight: 700; line-height: 1.3; }
+        .line p { font-size: 13px; color: var(--muted); }
+        .line .stepper { width: 138px; min-height: 40px; }
+        .line .stepper button { flex-basis: 40px; height: 38px; }
+        .bin { width: 40px; height: 40px; margin-top: -6px; border-radius: 10px; color: var(--muted); }
+        .bin:hover { background: #fdeceb; color: #b42318; }
+        .empty { padding: 60px 10px; text-align: center; }
+        .empty i { font-size: 44px; color: var(--primary); margin-bottom: 16px; }
+        .empty h3 { font-size: 19px; margin-bottom: 6px; }
+        .empty .btn { margin-top: 20px; }
+
+        .field { margin-bottom: 15px; }
+        .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+        .field label span { font-weight: 500; color: var(--muted); }
+        .field input, .field textarea { width: 100%; padding: 12px 14px; border: 1.5px solid rgba(15,31,51,.18); border-radius: 12px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+        .field textarea { min-height: 92px; resize: vertical; }
+        .field input:focus, .field textarea:focus { outline: 3px solid rgba(13,179,164,.25); outline-offset: 0; border-color: var(--primary); }
+        .field [aria-invalid="true"] { border-color: #b42318; }
+        .err { display: block; margin-top: 5px; font-size: 13.5px; font-weight: 600; color: #b42318; }
+        .form-err { margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #fdeceb; color: #8f1d14; font-size: 14.5px; font-weight: 600; }
+        .err:empty, .form-err:empty { display: none; }
+        .hp { position: absolute; left: -9999px; }
+        .summary { margin-bottom: 18px; padding: 14px 16px; border-radius: 14px; background: var(--bg); font-size: 14px; }
+        .summary li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+        .btn-wa { background: #0f7a3d; color: #fff; }
+        .btn-wa:hover { background: #0b6231; }
+        .btn[disabled] { opacity: .6; cursor: progress; }
+        .done-view { text-align: center; padding-top: 50px !important; }
+        .done-view > i { font-size: 62px; color: var(--primary); margin-bottom: 18px; animation: popIn .6s cubic-bezier(.34,1.56,.64,1); }
+        .done-view h3 { font-size: 24px; margin-bottom: 10px; }
+        .done-view .ref { display: inline-block; margin: 18px 0 24px; padding: 10px 20px; border-radius: 12px; background: var(--bg); font-weight: 800; color: var(--ink); }
+        @keyframes popIn { from { transform: scale(0) rotate(-90deg); } }
+
+        .qv { position: fixed; inset: 0; margin: auto; width: min(1000px, calc(100vw - 32px)); height: fit-content; max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 28px; animation: zoomIn .35s cubic-bezier(.22,1,.36,1); }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(.9); } }
+        .qv-in { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+        .qv .x { position: absolute; right: 12px; top: 12px; z-index: 2; width: 44px; background: rgba(255,255,255,.9); }
+        .qv-body { display: flex; flex-direction: column; padding: 56px 34px 34px; }
+        .qv-body h2 { font-size: 28px; font-weight: 800; margin: 6px 0 8px; }
+        .qv-body p { margin-bottom: 14px; }
+        .points { margin-bottom: 18px; }
+        .points li { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+        .points i { flex: 0 0 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--tone); color: #fff; font-size: 11px; }
+        .qv .pack { flex: 0 0 auto; padding: 8px 16px; min-height: 42px; }
+        .qv .price { font-size: 28px; }
+        .qv .price.ask { font-size: 17px; }
+        .rate-box { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+        .rate-box[hidden] { display: none; }
+        .rate-box strong { display: block; color: var(--ink); }
+        .rate-stars { display: flex; margin: 4px 0 2px -8px; }
+        .rate-stars button { width: 44px; height: 44px; font-size: 23px; color: #cfd6df; transition: color .15s, transform .15s; }
+        .rate-stars button.on { color: #e09a12; }
+        .rate-stars button:hover { transform: scale(1.15); }
+        .qv-body .code { font-size: 13.5px; color: var(--muted); }
+
+        .toast { position: fixed; left: 50%; bottom: 26px; z-index: 9999; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 20px; border-radius: 16px; background: var(--deep); color: #fff; font-size: 14.5px; font-weight: 600; box-shadow: var(--shadow-lg); transform: translate(-50%, 90px); opacity: 0; visibility: hidden; transition: .35s cubic-bezier(.22,1,.36,1); max-width: calc(100vw - 32px); }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+        .toast button { padding: 8px 14px; border-radius: 10px; background: var(--accent); color: var(--deep); font-weight: 800; white-space: nowrap; }
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+        @media (max-width: 1140px) and (min-width: 993px) { .nav > li > a, .nav > li > button { padding: 10px 9px; } .site-header .container { gap: 12px; } }
+        @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cat-tile { flex-direction: column; align-items: flex-start; } }
+        @media (max-width: 992px) {
+            .cart-btn { order: 0; margin-left: auto; }
+            .site-header .menu-toggle { margin-left: 6px; }
+            .shop-bar { top: 70px; flex-wrap: wrap; }
+            .tabs { flex: 1 0 100%; }
+            .search { flex: 1; }
+        }
+        @media (max-width: 768px) {
+            .page-hero .container { padding-bottom: 100px; }
+            .cats { grid-template-columns: 1fr; gap: 12px; }
+            .cat-tile { flex-direction: row; align-items: center; padding: 12px; gap: 14px; border-radius: 20px; }
+            .cat-pic { flex-basis: 76px; width: 76px; height: 76px; border-radius: 16px; font-size: 26px; }
+            .cat-tile small { margin-top: 4px; }
+            .cats { margin-bottom: 28px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .card { border-radius: 18px; }
+            .card-body { padding: 12px; }
+            .card h3 { font-size: 15px; }
+            .card .price { font-size: 19px; margin-bottom: 10px; }
+            .card .price.ask { font-size: 13.5px; }
+            .card .pack { padding: 5px 6px; font-size: 12.5px; }
+            .stars { font-size: 16px; }
+            .quick { display: none; }
+            .sample { left: 8px; top: 8px; }
+            .group { padding-bottom: 30px; }
+            .steps { grid-template-columns: 1fr; gap: 12px; }
+            .how { padding: 64px 0; }
+            .qv-in { grid-template-columns: 1fr; }
+            .qv-body { padding: 22px; }
+            .toast { bottom: 90px; width: max-content; }
+        }
+        @media (max-width: 360px) { .add { font-size: 13.5px; gap: 6px; } .stepper button { flex-basis: 38px; } }
+        @media (min-width: 993px) { .site-header nav { margin-left: auto; } }
+        /* short phones: the whole form scrolls, so the buttons do not cover the fields */
+        @media (max-height: 700px) { #viewForm:not([hidden]) { display: block; overflow-y: auto; } #viewForm .scroll { overflow: visible; } }
+        @media (max-width: 992px) {
+            .page-hero-bg { background-size: cover; background-position: 58% 50%; }
+            .page-hero::after { background: linear-gradient(100deg, rgba(7,28,51,.9) 0%, rgba(7,28,51,.72) 60%, rgba(7,28,51,.45) 100%); }
         }
         @media (prefers-reduced-motion: reduce) {
-            *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal, .reveal *, .hero-fade, .page-hero h1 .hl > span { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
         }
+        .nav > li > button.active { color: var(--secondary); background: rgba(13,179,164,.09); }
+        .dropdown a[aria-current="page"] { background: var(--bg); }
+        .dropdown a[aria-current="page"] strong { color: var(--secondary); }
+        .footer-bottom .credit { width: 100%; font-size: 12px; color: rgba(255,255,255,.4); }
+        .footer-bottom .credit a { color: rgba(255,255,255,.55); }
     </style>
 </head>
-<body id="page-top">
+<body>
 
-<!-- PRELOADER -->
-<div class="preloader" id="preloader">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
     <div class="loader-logo"></div>
     <div class="loader-text">Loading AlexBC...</div>
 </div>
 
-<!-- SCROLL PROGRESS BAR -->
-<div id="scroll-progress"></div>
+<!-- Cursor -->
+<div class="c-dot" id="cDot" aria-hidden="true"></div>
+<div class="c-ring" id="cRing" aria-hidden="true"><span>View ↗</span></div>
+<div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- TOP BAR -->
+<!-- ============ TOP BAR ============ -->
 <div class="top-bar">
     <div class="container">
-        <div class="contact-info">
-            <a href="mailto:info@alexbc.lk"><i class="fa fa-envelope"></i> info@alexbc.lk</a>
-            <span class="divider">|</span>
-            <a href="tel:+94768036368"><i class="fa fa-phone"></i> +94 76 803 6368</a>
-            <span class="divider">|</span>
-            <span class="address-text"><i class="fa fa-map-marker"></i> Colombo, Sri Lanka</span>
+        <div class="info">
+            <a href="mailto:<?= e($site['email']) ?>"><i class="fa-solid fa-envelope"></i> <?= e($site['email']) ?></a>
+            <a href="tel:<?= e($site['phone_raw']) ?>"><i class="fa-solid fa-phone"></i> <?= e($site['phone']) ?></a>
+            <span class="loc"><i class="fa-solid fa-location-dot"></i> <?= e($site['city']) ?></span>
         </div>
-        <div class="social-links">
-            <a href="#"><i class="fa fa-facebook"></i></a>
-            <a href="#"><i class="fa fa-twitter"></i></a>
-            <a href="#"><i class="fa fa-linkedin"></i></a>
-            <a href="#"><i class="fa fa-instagram"></i></a>
-            <a href="#"><i class="fa fa-youtube-play"></i></a>
+        <div class="social" aria-label="Social media">
+            <?php foreach ($site['social'] as $icon => $link): ?>
+                <a href="<?= e($link) ?>" aria-label="<?= e(ucfirst(explode('-', $icon)[0])) ?>" target="_blank" rel="noopener"><i class="fa-brands fa-<?= e($icon) ?>"></i></a>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>
 
-<!-- HEADER -->
-<header class="navbar-compact">
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
     <div class="container">
-        <a href="index.php" class="brand" style="text-decoration:none;">
-            <img src="images/Logo/Alexbc Logo.png" alt="ABC Logo">
-            Alex<span>BC</span>
+        <a href="index.php" class="brand" aria-label="AlexBC home">
+            <img src="<?= e($site['logo']) ?>" alt="ABC Logo" width="44" height="44">
+            <div>Alex<b>BC</b></div>
         </a>
-        <div class="hamburger" onclick="toggleMobileNav()">
-            <i class="fa fa-bars"></i>
-        </div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.php">HOME</a></li>
-            <li class="has-dropdown">
-                <a href="#" class="dropdown-toggle" onclick="toggleDropdown(event, this)">CONSULTANCY <i class="fa fa-angle-down"></i></a>
-                <ul class="dropdown-menu">
-                    <li><a href="business-finance-consultancy-&-solutions.php">Business Finance Consultancy &amp; Solutions</a></li>
-                    <li><a href="administrative-&-operational-consultancy-&-solutions.php">Administrative &amp; Operational Consultancy &amp; Solutions</a></li>
-                    <li><a href="educational-consultancy-&-solutions.php">Educational Consultancy &amp; Solutions</a></li>
-                </ul>
-            </li>
-            <li><a href="commodities.php">COMMODITIES</a></li>
-            <li><a href="our-team.php">OUR TEAM</a></li>
-            <li><a href="our-clients.php">CLIENTS</a></li>
-            <li><a href="contact.php">CONTACT</a></li>
-            <li><a href="contact.php" class="btn-outline">Get started</a></li>
-        </ul>
+
+        <button type="button" class="cart-btn" id="cartBtn" aria-label="Open cart"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount" hidden>0</span></button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav aria-label="Main">
+            <ul class="nav" id="mainNav">
+                <li><a href="index.php">Home</a></li>
+                <li class="has-dropdown">
+                    <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Consultancy <i class="fa-solid fa-chevron-down chev"></i></button>
+                    <div class="dropdown">
+                        <a href="business-finance-consultancy-&amp;-solutions.php">
+                            <div class="ico"><i class="fa-solid fa-chart-line"></i></div>
+                            <div><strong>Business Finance Consultancy &amp; Solutions</strong></div>
+                        </a>
+                        <a href="administrative-&amp;-operational-consultancy-&amp;-solutions.php">
+                            <div class="ico"><i class="fa-solid fa-gears"></i></div>
+                            <div><strong>Administrative &amp; Operational Consultancy &amp; Solutions</strong></div>
+                        </a>
+                        <a href="educational-consultancy-&amp;-solutions.php">
+                            <div class="ico"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div><strong>Educational Consultancy &amp; Solutions</strong></div>
+                        </a>
+                    </div>
+                </li>
+                <li><a href="commodities.php" class="active" aria-current="page">Commodities</a></li>
+                <li><a href="our-team.php">Our Team</a></li>
+                <li><a href="our-clients.php">Clients</a></li>
+                <li><a href="contact.php">Contact</a></li>
+                <li><a href="contact.php" class="btn btn-primary nav-cta">Get started <i class="fa-solid fa-arrow-right"></i></a></li>
+            </ul>
+        </nav>
     </div>
 </header>
 
-<!-- TICKER -->
-<div class="abc-ticker" aria-label="Alex Business Consultancy highlights">
-    <div class="abc-ticker-track">
-        <div class="abc-ticker-item"><i class="fa fa-line-chart"></i> We Empower Startups: From Concept to Reality</div>
-        <div class="abc-ticker-item"><i class="fa fa-cogs"></i> We Support Optimizing Business Operations</div>
-        <div class="abc-ticker-item"><i class="fa fa-rocket"></i> We Add Value with Strategic Growth Solutions</div>
-        <div class="abc-ticker-item"><i class="fa fa-briefcase"></i> Customized Consultancy for Business Transformation</div>
-        <div class="abc-ticker-item"><i class="fa fa-line-chart"></i> We Empower Startups: From Concept to Reality</div>
-        <div class="abc-ticker-item"><i class="fa fa-cogs"></i> We Support Optimizing Business Operations</div>
-        <div class="abc-ticker-item"><i class="fa fa-rocket"></i> We Add Value with Strategic Growth Solutions</div>
-        <div class="abc-ticker-item"><i class="fa fa-briefcase"></i> Customized Consultancy for Business Transformation</div>
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Alex Business Consultancy highlights">
+    <div class="ticker-track">
+        <?php
+        $ticker = [
+            ['fa-chart-line', 'We Empower Startups: From Concept to Reality'],
+            ['fa-gears', 'We Support Optimizing Business Operations'],
+            ['fa-rocket', 'We Add Value with Strategic Growth Solutions'],
+            ['fa-briefcase', 'Customized Consultancy for Business Transformation'],
+        ];
+        for ($i = 0; $i < 2; $i++):
+            foreach ($ticker as $t): ?>
+                <div class="ticker-item"<?= $i ? ' aria-hidden="true"' : '' ?>><i class="fa-solid <?= $t[0] ?>"></i> <?= e($t[1]) ?></div>
+        <?php endforeach; endfor; ?>
     </div>
 </div>
 
-<!-- PAGE HERO -->
+<main id="main">
+
+<!-- ============ PAGE HERO ============ -->
 <section class="page-hero" id="home">
+    <div class="page-hero-bg" aria-hidden="true"></div>
     <div class="container">
-        <div class="abc-eyebrow"><i class="fa fa-leaf"></i> Pure Ceylon Tea</div>
-        <h1>Our <span>Commodities</span></h1>
-        <p class="page-hero-text">Premium quality products from Sri Lanka</p>
-        <div class="breadcrumb">
-            <a href="index.php"><i class="fa fa-home"></i> Home</a>
-            <span class="sep"><i class="fa fa-diamond"></i></span>
-            <span class="current">Commodities</span>
-        </div>
-        <div class="page-hero-badge">
-            <i class="fa fa-leaf"></i>
-            <strong>Ceylon Tea</strong>
-            <span>BOP and BOPF grades in loose and packet formats</span>
+        <div>
+            <nav class="breadcrumb hero-fade d0" aria-label="Breadcrumb">
+                <a href="index.php"><i class="fa-solid fa-house"></i> Home</a>
+                <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="current" aria-current="page">Commodities</span>
+            </nav>
+            <h1><span class="hl"><span>Ceylon tea, cakes</span></span><span class="hl"><span><em>&amp; thoughtful gifts</em></span></span></h1>
+            <p class="page-hero-text hero-fade d1">Add what you like to your cart and send us an inquiry. We will confirm availability and delivery with you. No online payment is needed.</p>
+            <div class="hero-actions hero-fade d2">
+                <a href="#shop" class="btn btn-primary">Browse Products <i class="fa-solid fa-arrow-down"></i></a>
+                <a href="#how" class="btn btn-ghost">How It Works</a>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- COMMODITIES SECTION -->
-<section class="commodities-section" id="commodities">
+<section class="shop" id="shop">
     <div class="container">
-        <div class="commodities-panel">
-            <div class="abc-section-title reveal">
-                <span class="abc-small">Our Products</span>
-                <h2>Premium Tea Commodities</h2>
-                <div class="abc-title-line"></div>
-            </div>
 
-            <!-- BOP (Broken Orange Pekoe) -->
-            <div class="category-title reveal"><i class="fa fa-leaf"></i> BOP (Broken Orange Pekoe)</div>
-            <div class="commodities-grid reveal">
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-bop-tea-packet_2000.png" alt="Alex BOP Tea Packet" loading="lazy"></div>
-                    <h4>BOP Tea Packet</h4>
-                    <div class="product-code">BOP-PACKET</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+        <!-- ============ CATEGORIES ============ -->
+        <div class="cats">
+            <?php foreach ($categories as $key => $c): ?>
+            <button type="button" class="cat-tile reveal" data-go="<?= e($key) ?>">
+                <div class="cat-pic"><i class="fa-solid <?= e($c['icon']) ?>"></i><?php if ($c['img']): ?><img src="<?= e($c['img']) ?>" alt="" width="92" height="92"><?php endif; ?></div>
+                <div>
+                    <strong><?= e($c['name']) ?></strong>
+                    <span><?= e($c['text']) ?></span>
+                    <small>Shop now <i class="fa-solid fa-arrow-right"></i></small>
                 </div>
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-bop-tea-bags_2000.png" alt="Alex BOP Tea Bags" loading="lazy"></div>
-                    <h4>BOP Tea Bags</h4>
-                    <div class="product-code">BOP-BAGS</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-            </div>
-
-            <!-- BOPF (Broken Orange Pekoe Fannings) -->
-            <div class="category-title reveal"><i class="fa fa-leaf"></i> BOPF (Broken Orange Pekoe Fannings)</div>
-            <div class="commodities-grid reveal">
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-bopf-tea-packet_2000.png" alt="Alex BOPF Tea Packet" loading="lazy"></div>
-                    <h4>BOPF Tea Packet</h4>
-                    <div class="product-code">BOPF-PACKET</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-bopf-tea-bags_2000.png" alt="Alex BOPF Tea Bags" loading="lazy"></div>
-                    <h4>BOPF Tea Bags</h4>
-                    <div class="product-code">BOPF-BAGS</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-            </div>
-
-            <!-- Chai Tea -->
-            <div class="category-title reveal"><i class="fa fa-coffee"></i> Chai Tea</div>
-            <div class="commodities-grid reveal">
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-chai-tea-packet_2000.png" alt="Alex Chai Tea Packet" loading="lazy"></div>
-                    <h4>Chai Tea Packet</h4>
-                    <div class="product-code">CHAI-PACKET</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-chai-tea-bags_2000.png" alt="Alex Chai Tea Bags" loading="lazy"></div>
-                    <h4>Chai Tea Bags</h4>
-                    <div class="product-code">CHAI-BAGS</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-            </div>
-
-            <!-- Green Tea -->
-            <div class="category-title reveal"><i class="fa fa-leaf"></i> Green Tea</div>
-            <div class="commodities-grid reveal">
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-green-tea-packet_2000.png" alt="Alex Green Tea Packet" loading="lazy"></div>
-                    <h4>Green Tea Packet</h4>
-                    <div class="product-code">GREEN-PACKET</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-                <div class="commodity-card">
-                    <div class="product-image"><img src="images/commodities/alex-green-tea-bags_2000.png" alt="Alex Green Tea Bags" loading="lazy"></div>
-                    <h4>Green Tea Bags</h4>
-                    <div class="product-code">GREEN-BAGS</div>
-                    <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
-                </div>
-            </div>
+            </button>
+            <?php endforeach; ?>
         </div>
 
-        <!-- CTA -->
-        <div class="page-cta reveal">
+        <!-- ============ SEARCH & FILTERS ============ -->
+        <div class="shop-bar" id="shopBar">
+            <div class="tabs" role="group" aria-label="Product categories">
+                <button type="button" class="tab" data-cat="all" aria-pressed="true">All <small><?= count($products) ?></small></button>
+                <?php foreach ($categories as $key => $c): ?>
+                <button type="button" class="tab" data-cat="<?= e($key) ?>" aria-pressed="false"><i class="fa-solid <?= e($c['icon']) ?>"></i> <?= e($c['name']) ?> <small><?= $counts[$key] ?? 0 ?></small></button>
+                <?php endforeach; ?>
+            </div>
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <label class="sr-only" for="q">Search products</label>
+                <input type="search" id="q" placeholder="Search products" autocomplete="off">
+            </div>
+        </div>
+        <div class="types" id="types" role="group" aria-label="Product type"></div>
+        <p class="sr-only" id="found" aria-live="polite"></p>
+
+        <!-- ============ PRODUCTS ============ -->
+        <?php foreach ($categories as $key => $c): ?>
+        <div class="group group-<?= e($key) ?>" data-group="<?= e($key) ?>">
+            <div class="group-head reveal"><i class="fa-solid <?= e($c['icon']) ?>"></i><h2><?= e($c['name']) ?></h2></div>
+            <div class="grid">
+                <?php foreach ($products as $p): if ($p['cat'] !== $key) continue; ?>
+                <article class="card reveal" data-id="<?= e($p['id']) ?>" data-type="<?= e($p['type']) ?>" data-tone="<?= e(strtolower($p['type'])) ?>">
+                    <?php if (!empty($p['sample'])): ?><span class="sample">Sample</span><?php endif; ?>
+                    <button type="button" class="pic" data-view="<?= e($p['id']) ?>" aria-label="View <?= e($p['name']) ?>">
+                        <i class="fa-solid <?= e($p['icon']) ?>"></i>
+                        <?php if ($p['img']): ?><img src="<?= e($p['img']) ?>" alt="<?= e($p['name']) ?>" loading="lazy" width="600" height="600"><?php endif; ?>
+                        <span class="quick">Quick view</span>
+                    </button>
+                    <div class="card-body">
+                        <div class="kind"><?= e($p['full'] ?: $p['type']) ?></div>
+                        <h3><?= e($p['name']) ?></h3>
+                        <?php if (!$p['sample']): ?><button type="button" class="rate-line" data-rating="<?= e($p['id']) ?>" data-view="<?= e($p['id']) ?>"></button><?php endif; ?>
+                        <div class="packs" data-packs="<?= e($p['id']) ?>"></div>
+                        <div class="price" data-price="<?= e($p['id']) ?>"><?= e(priceText(reset($p['packs']))) ?></div>
+                        <div class="buy" data-buy="<?= e($p['id']) ?>"></div>
+                    </div>
+                </article>
+                <?php endforeach; ?>
+                <?php if (empty($counts[$key])): ?>
+                <div class="soon"><h3>New items are on the way</h3><p>Looking for something now? <a href="contact.php" style="color:var(--secondary);font-weight:700;text-decoration:underline">Tell us what you need</a>.</p></div>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php endforeach; ?>
+        <div class="none" id="none" hidden>
+            <h3>No products found</h3>
+            <p>Try another word, or look through all products.</p>
+            <button type="button" class="btn btn-outline" id="resetFilters">Show All Products</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how">
+    <div class="container">
+        <div class="section-head reveal"><h2>How to <em>order</em></h2></div>
+        <ol class="steps" style="list-style:none">
+            <li class="reveal"><strong>Fill your cart</strong>Choose your products, pick a pack size and set the quantity.</li>
+            <li class="reveal"><strong>Send your inquiry</strong>Add your name and phone number, then send it by email or WhatsApp.</li>
+            <li class="reveal"><strong>We confirm with you</strong>We contact you to confirm the total, availability and delivery.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============ CALL TO ACTION ============ -->
+<section class="cta-section" id="get-started">
+    <div class="container cta-reveal reveal">
+        <div class="page-cta">
             <div>
-                <h3>Interested in our tea products?</h3>
-                <p>Alex Business Consultancy (Pvt) Ltd &middot; +94 76 803 6368 &middot; info@alexbc.lk</p>
+                <h2>Need a bulk or custom order?</h2>
+                <p>Talk to us about quantities, packaging and gift sets.</p>
             </div>
             <div class="cta-actions">
-                <a href="contact.php" class="abc-btn abc-btn-white">Contact Us <i class="fa fa-arrow-right"></i></a>
-                <a href="tel:+94768036368" class="abc-btn abc-btn-outline"><i class="fa fa-phone"></i> Call Us</a>
+                <a href="contact.php" class="btn btn-light">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="tel:<?= e($site['phone_raw']) ?>" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> Call Us</a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="abc-footer" id="contact">
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
     <div class="container">
-        <div>
-            <div class="footer-brand">
-                <img src="images/Logo/Alexbc Logo.png" alt="ABC Logo">
-                Alex<span>BC</span>
+        <div class="footer-grid">
+            <div>
+                <a href="index.php" class="brand">
+                    <img src="<?= e($site['logo']) ?>" alt="ABC Logo" width="40" height="40">
+                    <div>Alex<b>BC</b></div>
+                </a>
+                <p class="footer-about"><?= e($site['name']) ?> provides integrated business finance consulting, strategy, operations, digital transformation, and sustainability solutions.</p>
             </div>
-            <p style="margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.6); max-width: 300px;">
-                Alex Business Consultancy (Pvt) Ltd provides integrated business finance consulting, strategy, operations, digital transformation, and sustainability solutions.
-            </p>
-        </div>
-        <div>
-            <h5>Quick Links</h5>
-            <ul>
-                <li><a href="index.php">Home</a></li>
-                <li><a href="#commodities">Commodities</a></li>
-                <li><a href="index.php#comp-offer">Services</a></li>
-                <li><a href="contact.php">Contact</a></li>
-            </ul>
-        </div>
-        <div>
-            <h5>Our Services</h5>
-            <ul>
-                <li><a href="business-finance-consultancy-&-solutions.php">Consultancy</a></li>
-                <li><a href="commodities.php">Commodities</a></li>
-                <li><a href="#">Cultivations</a></li>
-                <li><a href="#">Cafe</a></li>
-                <li><a href="educational-consultancy-&-solutions.php">Campus</a></li>
-                <li><a href="#">Computers</a></li>
-            </ul>
-        </div>
-        <div>
-            <h5>Contact Info</h5>
-            <div class="footer-contact">
-                <p><i class="fa fa-map-marker"></i> Colombo, Sri Lanka</p>
-                <p><i class="fa fa-phone"></i> <a href="tel:+94768036368" style="color:inherit;">+94 76 803 6368</a></p>
-                <p><i class="fa fa-envelope"></i> <a href="mailto:info@alexbc.lk" style="color:inherit;">info@alexbc.lk</a></p>
-                <p><i class="fa fa-globe"></i> <a href="https://www.alexbc.lk" style="color:inherit;">www.alexbc.lk</a></p>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="our-team.php">Our Team</a></li>
+                    <li><a href="index.php#comp-offer">Services</a></li>
+                    <li><a href="contact.php">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="business-finance-consultancy-&amp;-solutions.php">Consultancy</a></li>
+                    <li><a href="commodities.php">Commodities</a></li>
+                    <li><a href="#">Cultivations</a></li>
+                    <li><a href="#">Cafe</a></li>
+                    <li><a href="educational-consultancy-&amp;-solutions.php">Campus</a></li>
+                    <li><a href="#">Computers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Info</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-location-dot"></i> <?= e($site['city']) ?></li>
+                    <li><i class="fa-solid fa-phone"></i> <a href="tel:<?= e($site['phone_raw']) ?>"><?= e($site['phone']) ?></a></li>
+                    <li><i class="fa-solid fa-envelope"></i> <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li>
+                    <li><i class="fa-solid fa-globe"></i> <a href="<?= e($site['url']) ?>">www.alexbc.lk</a></li>
+                </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Alex Business Consultancy (Pvt) Ltd. All Rights Reserved.</span>
-            <div class="footer-social">
-                <a href="#"><i class="fa fa-facebook"></i></a>
-                <a href="#"><i class="fa fa-twitter"></i></a>
-                <a href="#"><i class="fa fa-linkedin"></i></a>
-                <a href="#"><i class="fa fa-instagram"></i></a>
-                <a href="#"><i class="fa fa-youtube-play"></i></a>
+            <span>© <?= $year ?> <?= e($site['name']) ?>. All Rights Reserved.</span>
+            <div class="social">
+                <?php foreach ($site['social'] as $icon => $link): ?>
+                    <a href="<?= e($link) ?>" aria-label="<?= e(ucfirst(explode('-', $icon)[0])) ?>" target="_blank" rel="noopener"><i class="fa-brands fa-<?= e($icon) ?>"></i></a>
+                <?php endforeach; ?>
             </div>
-            <div class="footer-credit">Photography from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> photographers.</div>
+            <span class="credit">Photography from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> photographers.</span>
         </div>
     </div>
 </footer>
 
-<!-- WHATSAPP -->
-<a class="abc-wa" wa-tooltip="Click here to chat with Us" target="_blank" href="https://wa.me/94768036368?text=Hey,%20Can%20i%20know%20about%20your%20consultancy%20services?" aria-label="Chat with Alex Business Consultancy on WhatsApp">
-    <svg width="36" height="36" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23.8759 4.06939C21.4959 1.68839 18.3316 0.253548 14.9723 0.0320463C11.613 -0.189455 8.28774 0.817483 5.61565 2.86535C2.94357 4.91323 1.10682 7.86244 0.447451 11.1638C-0.21192 14.4652 0.351026 17.8937 2.03146 20.8109L0.0625 28.0004L7.42006 26.0712C9.45505 27.1794 11.7353 27.7601 14.0524 27.7602H14.0583C16.8029 27.7599 19.4859 26.946 21.768 25.4212C24.0502 23.8965 25.829 21.7294 26.8798 19.1939C27.9305 16.6583 28.206 13.8682 27.6713 11.1761C27.1367 8.48406 25.8159 6.01095 23.8759 4.06939Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10.6291 7.98363C10.3723 7.41271 10.1019 7.40123 9.85771 7.39143C9.65779 7.38275 9.42903 7.38331 9.20083 7.38331C8.8562 7.42837 8.54154 7.57602 8.28663 7.81227C7.899 8.17929 7.08655 9.11526 7.08655 10.6711C7.08655 12.3578 8.31519 13.9877 8.48655 14.2164C8.65791 14.4452 10.8581 18.0169 14.3425 19.3908C17.2382 20.5327 17.8276 20.3056 18.4562 20.2485C19.0848 20.1913 20.4843 19.4194 20.7701 18.6189C21.056 17.8183 21.0557 17.1323 20.9701 16.989C20.8844 16.8456 20.6559 16.7605 20.3129 16.5889C19.9699 16.4172 18.2849 15.5879 17.9704 15.4736C17.656 15.3594 17.4275 15.3023 17.199 15.6455C16.9705 15.9888 16.3139 16.7602 16.1137 16.9895C15.9135 17.2189 15.7136 17.2471 15.3709 17.0758C14.3603 16.6729 13.4275 16.0972 12.6143 15.3745C11.8648 14.6818 11.2221 13.8819 10.7072 13.0007C10.5073 12.6579 10.6857 12.472 10.8579 12.3007C11.0119 12.1472 11.2006 11.9005 11.3722 11.7003C11.5129 11.5271 11.6282 11.3346 11.7147 11.1289C11.7603 11.0343 11.7817 10.9299 11.7768 10.825C11.7719 10.7201 11.7409 10.6182 11.6867 10.5283C11.6001 10.3566 10.9337 8.66151 10.6291 7.98363Z" fill="#25D366"/></svg>
-    <span class="button-text">Chat with Us</span>
+<!-- ============ WHATSAPP & BACK TO TOP ============ -->
+<a class="wa-float" href="https://wa.me/<?= e($site['wa']) ?>?text=<?= $waText ?>" target="_blank" rel="noopener" aria-label="Chat with Alex Business Consultancy on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i><span class="label">Chat with Us</span>
 </a>
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-<!-- INLINE JS -->
+<!-- ============ CART PANEL ============ -->
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+    <div class="cart-head">
+        <button type="button" class="x" id="cartBack" aria-label="Back to cart" hidden><i class="fa-solid fa-arrow-left"></i></button>
+        <h2 id="cartTitle" tabindex="-1">Your cart</h2>
+        <button type="button" class="x" data-close aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="view" id="viewCart">
+        <div class="scroll" id="cartLines"></div>
+        <div class="cart-foot" id="cartFoot">
+            <div class="total" id="cartTotal"></div>
+            <p class="note">No payment now. We will confirm the total and delivery with you.</p>
+            <button type="button" class="btn btn-primary" id="toForm">Continue to Inquiry <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <form class="view" id="viewForm" method="post" novalidate hidden>
+        <div class="scroll">
+            <ul class="summary" id="formSummary"></ul>
+            <div class="field"><label for="fName">Full name</label><input id="fName" name="name" maxlength="80" autocomplete="name" aria-describedby="eName"><span class="err" id="eName" data-err="name"></span></div>
+            <div class="field"><label for="fPhone">Phone or WhatsApp number</label><input id="fPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" aria-describedby="ePhone"><span class="err" id="ePhone" data-err="phone"></span></div>
+            <div class="field"><label for="fEmail">Email <span>(optional)</span></label><input id="fEmail" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="eEmail"><span class="err" id="eEmail" data-err="email"></span></div>
+            <div class="field"><label for="fPlace">Company or city <span>(optional)</span></label><input id="fPlace" name="place" maxlength="120"></div>
+            <div class="field"><label for="fMsg">Message <span>(optional)</span></label><textarea id="fMsg" name="message" maxlength="1500" placeholder="Delivery address, date or special requests"></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <div class="cart-foot">
+            <div class="form-err" id="formErr" role="alert"></div>
+            <button type="submit" class="btn btn-primary" id="send">Send Inquiry <i class="fa-solid fa-paper-plane"></i></button>
+            <button type="button" class="btn btn-wa" id="sendWa"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+        </div>
+    </form>
+
+    <div class="view" id="viewDone" hidden>
+        <div class="scroll done-view">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Inquiry sent</h3>
+            <p>Thank you. We will contact you to confirm the total, availability and delivery.</p>
+            <div class="ref">Reference: <span id="doneRef"></span></div><br>
+            <button type="button" class="btn btn-primary" data-close>Continue Shopping</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- ============ QUICK VIEW ============ -->
+<dialog class="qv" id="qv" aria-labelledby="qvName">
+    <button type="button" class="x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="qv-in">
+        <div class="pic" id="qvPic"></div>
+        <div class="qv-body">
+            <div class="code" id="qvKind"></div>
+            <h2 id="qvName"></h2>
+            <div class="rate-line" id="qvRating"></div>
+            <p id="qvText"></p>
+            <ul class="points" id="qvPoints"></ul>
+            <div class="packs" id="qvPacks"></div>
+            <div class="price" id="qvPrice"></div>
+            <div class="buy" id="qvBuy"></div>
+            <div class="rate-box" id="rateBox">
+                <strong id="rateTitle">Have you tried it? Rate this product</strong>
+                <div class="rate-stars" id="rateStars" role="group" aria-labelledby="rateTitle">
+                    <?php for ($i = 1; $i <= 5; $i++): ?><button type="button" data-star="<?= $i ?>" aria-label="<?= $i ?> <?= $i === 1 ? 'star' : 'stars' ?>"><i class="fa-solid fa-star"></i></button><?php endfor; ?>
+                </div>
+                <span id="rateMsg" role="status"></span>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" id="toastCart">View Cart</button></div>
+
+<script type="application/json" id="shopData"><?= $shopJson ?></script>
 <script>
-    (function() {
-        // ----- SCROLL PROGRESS BAR -----
-        var scrollProgress = document.getElementById('scroll-progress');
-        window.addEventListener('scroll', function() {
-            var scrollTop = window.scrollY;
-            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            var scrollPercent = (scrollTop / docHeight) * 100;
-            scrollProgress.style.width = scrollPercent + '%';
-        });
+(function () {
+    'use strict';
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = matchMedia('(pointer: fine)').matches;
+    var body = document.body;
 
-        // ----- PRELOADER -----
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                document.getElementById('preloader').classList.add('hidden');
-            }, 450);
-        });
+    /* ---------- Preloader, then the banner animates in ---------- */
+    var pre = $('#preloader'), started = false;
+    function begin() {
+        if (started) return; started = true;
+        pre.classList.add('hidden');
+        body.classList.add('ready');
+        sched();
+        setTimeout(startReveal, reduceMotion ? 0 : 1300);
+    }
+    addEventListener('load', function () { setTimeout(begin, 300); });
+    setTimeout(begin, 2500);
 
-        // ----- REVEAL ON SCROLL -----
-        var revealItems = document.querySelectorAll('.reveal');
-        var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
+    /* ---------- Custom cursor ---------- */
+    var ring = $('#cRing');
+    if (finePointer && !reduceMotion) {
+        var dot = $('#cDot'), mx = -100, my = -100, rx = -100, ry = -100;
+        body.classList.add('has-cursor');
+        addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; }, { passive: true });
+        (function follow() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(follow); })();
+        document.addEventListener('mouseleave', function () { body.classList.remove('has-cursor'); });
+        document.addEventListener('mouseenter', function () { body.classList.add('has-cursor'); });
+    }
+
+    /* ---------- Mobile nav & dropdown ---------- */
+    var nav = $('#mainNav'), toggle = $('#menuToggle');
+    function measureMenu() { body.style.setProperty('--menu-top', Math.round($('#siteHeader').getBoundingClientRect().bottom) + 'px'); }
+    function setNav(open) {
+        if (open) measureMenu();
+        document.documentElement.classList.toggle('nav-lock', open);
+        nav.classList.toggle('open', open);
+        body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        toggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    }
+    function closeDropdowns() {
+        $$('.has-dropdown.open').forEach(function (d) { d.classList.remove('open'); $('.dropdown-toggle', d).setAttribute('aria-expanded', 'false'); });
+    }
+    toggle.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
+    $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setNav(false); closeDropdowns(); } });
+    $$('.dropdown-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var li = btn.parentElement, open = !li.classList.contains('open');
+            closeDropdowns(); li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+        });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.has-dropdown')) closeDropdowns(); });
+
+    /* ---------- In-page links & back to top ---------- */
+    $$('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var id = a.getAttribute('href'); if (id.length < 2) return;
+            var el = $(id); if (!el) return;
+            e.preventDefault();
+                        scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 70), behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+    });
+    $('#toTop').addEventListener('click', function () { scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+    /* ---------- Section loading: each section has its own animation (see CSS) ---------- */
+    $$('.footer-grid > div, .footer-bottom').forEach(function (el) { el.classList.add('reveal'); });
+    function show(el, delay) {
+        el.style.setProperty('--d', delay.toFixed(2) + 's');
+        el.classList.add('is-visible');
+        setTimeout(function () { el.classList.add('done'); }, (delay + 2.1) * 1000);
+    }
+    var io = new IntersectionObserver(function (entries) {
+        var batch = entries.filter(function (en) { return en.isIntersecting; });
+        batch.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; });
+        batch.forEach(function (en, k) { show(en.target, k * 0.1); io.unobserve(en.target); });
+    }, { threshold: .08 });
+    function startReveal() {
+        $$('.reveal').forEach(function (el) { if (reduceMotion) el.classList.add('is-visible', 'done'); else io.observe(el); });
+    }
+
+    /* ---------- Progress bar, header and back to top ---------- */
+    var header = $('#siteHeader'), progress = $('#scroll-progress'), toTop = $('#toTop'), queued = false;
+    function frame() {
+        queued = false;
+        var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+        header.classList.toggle('scrolled', y > 20);
+        toTop.classList.toggle('show', y > 700);
+    }
+    function sched() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+    addEventListener('scroll', sched, { passive: true });
+    addEventListener('resize', function () { sched(); if (innerWidth > 992) setNav(false); else if (nav.classList.contains('open')) measureMenu(); });
+    frame();
+
+    /* =====================================================================
+       SHOP
+       ===================================================================== */
+    var SHOP = JSON.parse($('#shopData').textContent), byId = {};
+    SHOP.products.forEach(function (p) { byId[p.id] = p; });
+    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function icon(name) { return el('i', 'fa-solid ' + name); }
+    function money(n) { return 'Rs ' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+    function priceText(n) { return n === null ? 'Price on request' : money(n); }
+    var chosen = {};                                                    // pack size picked for each product
+    SHOP.products.forEach(function (p) { chosen[p.id] = p.packs[0].size; });
+    function packOf(id, size) { return byId[id].packs.filter(function (k) { return k.size === size; })[0]; }
+    function priceOf(l) { return packOf(l.id, l.size).price; }
+    function fullName(l) { return byId[l.id].name + (l.size ? ', ' + l.size : ''); }
+    function hideBroken(img) { img.addEventListener('error', function () { img.remove(); }); if (img.complete && !img.naturalWidth && img.loading !== 'lazy') img.remove(); }
+    $$('.pic img, .cat-pic img').forEach(hideBroken);
+    function fillPic(box, p) {
+        box.textContent = ''; box.appendChild(icon(p.icon));
+        if (p.img) { var im = el('img'); im.alt = p.name; hideBroken(im); im.src = p.img; box.appendChild(im); }
+        return box;
+    }
+
+    /* ---------- Cart (remembered in this browser) ---------- */
+    var KEY = 'alexbc_cart_v2', MAX = 9999, cart = [];
+    function qtyOf(v) { v = parseInt(v, 10); return isNaN(v) ? 0 : clamp(v, 0, MAX); }
+    function load() {
+        var raw = [];
+        try { raw = JSON.parse(localStorage.getItem(KEY)) || []; } catch (err) { return; }
+        if (!Array.isArray(raw)) return;
+        var seen = {};
+        cart = raw.filter(function (l) {
+            if (!l || !byId.hasOwnProperty(l.id) || !packOf(l.id, l.size) || seen[keyOf(l)] || !qtyOf(l.qty)) return false;
+            l.qty = qtyOf(l.qty); return (seen[keyOf(l)] = true);
+        });
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (err) { /* private mode: cart lasts until the page closes */ } }
+    function keyOf(l) { return l.id + '|' + l.size; }
+    function lineOf(key) { return cart.filter(function (l) { return keyOf(l) === key; })[0]; }
+    function setQty(key, qty) {
+        qty = qtyOf(qty);
+        var line = lineOf(key), cutAt = key.indexOf('|');
+        if (!qty) cart = cart.filter(function (l) { return keyOf(l) !== key; });
+        else if (line) line.qty = qty;
+        else cart.push({ id: key.slice(0, cutAt), size: key.slice(cutAt + 1), qty: qty });
+        save(); render();
+    }
+
+    /* "Add to Cart" turns into - quantity + once the product is in the cart */
+    function buyControl(box, id) {
+        var key = id + '|' + chosen[id], line = lineOf(key), p = byId[id], state = line ? 'step' : 'add';
+        if (box.dataset.for === key && box.dataset.state === state) {
+            if (line) { var inp = $('input', box); if (document.activeElement !== inp || qtyOf(inp.value)) inp.value = line.qty; }
+            return;
+        }
+        var hadFocus = box.contains(document.activeElement);
+        box.textContent = ''; box.dataset.state = state; box.dataset.for = key;
+        if (!line) {
+            var b = el('button', 'add', 'Add to Cart'); b.type = 'button'; b.setAttribute('aria-label', 'Add ' + p.name + ' to cart');
+            b.insertBefore(icon('fa-cart-plus'), b.firstChild);
+            b.addEventListener('click', function () { setQty(key, 1); added(fullName({ id: id, size: chosen[id] })); });
+            box.appendChild(b);
+        } else box.appendChild(stepper(key));
+        if (hadFocus) { var f = $('button:last-child', box); if (f) f.focus(); }
+    }
+    function stepper(key) {
+        var label = fullName(lineOf(key)), s = el('div', 'stepper'), minus = el('button'), plus = el('button'), n = el('input');
+        minus.type = plus.type = 'button'; minus.appendChild(icon('fa-minus')); plus.appendChild(icon('fa-plus'));
+        minus.setAttribute('aria-label', 'One less ' + label); plus.setAttribute('aria-label', 'One more ' + label);
+        n.type = 'number'; n.min = 0; n.max = MAX; n.inputMode = 'numeric'; n.value = lineOf(key).qty; n.setAttribute('aria-label', 'Quantity of ' + label);
+        minus.addEventListener('click', function () { setQty(key, lineOf(key).qty - 1); });
+        plus.addEventListener('click', function () { setQty(key, lineOf(key).qty + 1); });
+        n.addEventListener('change', function () { setQty(key, n.value); });
+        n.addEventListener('focus', function () { n.select(); });
+        s.appendChild(minus); s.appendChild(n); s.appendChild(plus);
+        return s;
+    }
+
+    /* Pack sizes: the card and the quick view share one choice */
+    function packButtons(box, id) {
+        var p = byId[id];
+        if (box.dataset.for !== id) {
+            box.textContent = ''; box.dataset.for = id;
+            box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Pack size');
+            if (p.packs.length > 1) p.packs.forEach(function (k) {
+                var b = el('button', 'pack', k.size); b.type = 'button'; b.dataset.size = k.size;
+                b.addEventListener('click', function () { chosen[box.dataset.for] = k.size; render(); });
+                box.appendChild(b);
+            });
+        }
+        $$('.pack', box).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.size === chosen[id]); });
+    }
+    function showPrice(box, id) {
+        var n = packOf(id, chosen[id]).price;
+        box.textContent = priceText(n); box.classList.toggle('ask', n === null);
+    }
+
+    /* Star ratings: real votes from visitors */
+    function showRating(box, id) {
+        var r = byId[id].rating, s = el('span', 'stars', '★★★★★');
+        s.style.setProperty('--r', r.avg); s.setAttribute('aria-hidden', 'true');
+        box.textContent = ''; box.appendChild(s);
+        box.appendChild(el('span', '', r.count ? r.avg.toFixed(1) + ' (' + r.count + ')' : 'No ratings yet'));
+        box.setAttribute('aria-label', byId[id].name + ': ' + (r.count ? 'rated ' + r.avg.toFixed(1) + ' out of 5 by ' + r.count + (r.count === 1 ? ' person' : ' people') : 'no ratings yet') + (box.tagName === 'BUTTON' ? '. View and rate' : ''));
+        if (box.tagName !== 'BUTTON') box.setAttribute('role', 'img');
+    }
+    var MYKEY = 'alexbc_my_ratings', mine = {};
+    try { mine = JSON.parse(localStorage.getItem(MYKEY)) || {}; } catch (err) { mine = {}; }
+    var starBtns = $$('#rateStars button');
+    function paintStars(n) { starBtns.forEach(function (b, i) { b.classList.toggle('on', i < n); }); }
+    starBtns.forEach(function (b, i) {
+        b.addEventListener('mouseenter', function () { paintStars(i + 1); });
+        b.addEventListener('mouseleave', function () { paintStars(mine[qvId] || 0); });
+        b.addEventListener('click', function () {
+            var id = qvId, data = new FormData(), msg = $('#rateMsg');
+            data.append('action', 'rate'); data.append('id', id); data.append('stars', i + 1);
+            msg.textContent = 'Saving...';
+            fetch(location.pathname, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res.ok) { msg.textContent = res.error; return; }
+                    byId[id].rating = { avg: res.avg, count: res.count }; mine[id] = i + 1;
+                    try { localStorage.setItem(MYKEY, JSON.stringify(mine)); } catch (err) { /* private mode */ }
+                    $$('[data-rating="' + id + '"]').forEach(function (x) { showRating(x, id); });
+                    if (qvId === id) { showRating($('#qvRating'), id); paintStars(i + 1); msg.textContent = 'Thank you. Your rating is saved.'; }
+                })
+                .catch(function () { msg.textContent = 'Your rating could not be saved. Please check your connection.'; });
+        });
+    });
+    $$('[data-rating]').forEach(function (x) { showRating(x, x.dataset.rating); });
+
+    var cartBtn = $('#cartBtn'), countEl = $('#cartCount'), lines = $('#cartLines'), qvId = null;
+    function render() {
+        var units = cart.reduce(function (a, l) { return a + l.qty; }, 0);
+        countEl.hidden = !units; countEl.textContent = units > 99 ? '99+' : units;
+        cartBtn.setAttribute('aria-label', 'Open cart, ' + units + (units === 1 ? ' item' : ' items'));
+        $$('[data-buy]').forEach(function (box) { buyControl(box, box.dataset.buy); });
+        $$('[data-packs]').forEach(function (box) { packButtons(box, box.dataset.packs); });
+        $$('[data-price]').forEach(function (box) { showPrice(box, box.dataset.price); });
+        if (qvId) { packButtons($('#qvPacks'), qvId); showPrice($('#qvPrice'), qvId); buyControl($('#qvBuy'), qvId); }
+
+        // cart lines: keep existing rows so typing and focus are not lost
+        $$('.line', lines).forEach(function (row) { if (!lineOf(row.dataset.key)) row.remove(); });
+        var empty = $('.empty', lines);
+        if (!cart.length && !empty) {
+            empty = el('div', 'empty'); empty.appendChild(icon('fa-cart-shopping'));
+            empty.appendChild(el('h3', '', 'Your cart is empty')); empty.appendChild(el('p', '', 'Add products to send us an inquiry.'));
+            var go = el('button', 'btn btn-primary', 'Browse Products'); go.type = 'button'; go.addEventListener('click', function () { closeDialog($('#cart')); scrollToShop(); });
+            empty.appendChild(go); lines.appendChild(empty);
+        } else if (cart.length && empty) empty.remove();
+        cart.forEach(function (l) {
+            var p = byId[l.id], key = keyOf(l), price = priceOf(l), row = $$('.line', lines).filter(function (r) { return r.dataset.key === key; })[0];
+            if (!row) {
+                row = el('div', 'line'); row.dataset.key = key;
+                row.appendChild(fillPic(el('div', 'pic'), p));
+                var t = el('div'); t.appendChild(el('h3', '', fullName(l))); t.appendChild(el('p', 'sum')); row.appendChild(t);
+                var bin = el('button', 'bin'); bin.type = 'button'; bin.setAttribute('aria-label', 'Remove ' + fullName(l)); bin.appendChild(icon('fa-trash-can'));
+                bin.addEventListener('click', function () { setQty(key, 0); $('#cartTitle').focus(); }); row.appendChild(bin);
+                row.appendChild(stepper(key)); lines.appendChild(row);
+            } else $('input', row).value = l.qty;
+            $('.sum', row).textContent = price === null ? 'Price on request' : money(price) + ' each · ' + money(price * l.qty);
+        });
+        $('#cartFoot').hidden = !cart.length;
+        var total = cart.reduce(function (a, l) { return a + (priceOf(l) || 0) * l.qty; }, 0);
+        var tot = $('#cartTotal'); tot.textContent = '';
+        tot.appendChild(el('span', '', total ? 'Estimated total' : 'Items')); tot.appendChild(el('span', '', total ? money(total) : units));
+        if (total) { var tl = el('li'); tl.appendChild(el('strong', '', 'Estimated total')); tl.appendChild(el('strong', '', money(total))); }
+        var sum = $('#formSummary'); sum.textContent = '';
+        cart.forEach(function (l) { var li = el('li'); li.appendChild(el('span', '', fullName(l))); li.appendChild(el('strong', '', '× ' + l.qty)); sum.appendChild(li); });
+        if (total) sum.appendChild(tl);
+    }
+
+    var toastTimer;
+    function added(name) {
+        cartBtn.classList.remove('bump'); void cartBtn.offsetWidth; cartBtn.classList.add('bump');
+        if ($('#qv').open) return;
+        $('#toastText').textContent = name + ' added';
+        $('#toast').classList.add('show'); clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { $('#toast').classList.remove('show'); }, 3200);
+    }
+
+    /* ---------- Panels ---------- */
+    function openDialog(d) { $('#toast').classList.remove('show'); setNav(false); if (!d.open) d.showModal(); document.documentElement.classList.add('lock'); }
+    function closeDialog(d) { d.close(); }
+    $$('dialog').forEach(function (d) {
+        d.addEventListener('close', function () { if (!$('dialog[open]')) document.documentElement.classList.remove('lock'); });
+        d.addEventListener('mousedown', function (e) { if (e.target === d) { var r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(d); } });
+        $$('[data-close]', d).forEach(function (b) { b.addEventListener('click', function () { closeDialog(d); }); });
+    });
+    function view(name) {
+        ['Cart', 'Form', 'Done'].forEach(function (v) { $('#view' + v).hidden = v !== name; });
+        $('#cartBack').hidden = name !== 'Form';
+        $('#cartTitle').textContent = name === 'Form' ? 'Your details' : name === 'Done' ? 'Thank you' : 'Your cart';
+    }
+    function openCart() { view('Cart'); openDialog($('#cart')); $('#cartTitle').focus(); }
+    cartBtn.addEventListener('click', openCart);
+    $('#toastCart').addEventListener('click', openCart);
+    $('#cartBack').addEventListener('click', function () { view('Cart'); $('#cartTitle').focus(); });
+    $('#toForm').addEventListener('click', function () { view('Form'); $('#fName').focus(); });
+    $$('[data-view]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var p = byId[b.dataset.view]; qvId = p.id;
+            fillPic($('#qvPic'), p);
+            $('#qv').dataset.tone = p.type.toLowerCase();
+            $('#qvKind').textContent = p.sample ? 'Sample item' : p.full ? p.full + ' · ' + p.label : p.type;
+            $('#qvName').textContent = p.name; $('#qvText').textContent = p.text;
+            var pts = $('#qvPoints'); pts.textContent = '';
+            p.points.forEach(function (t) { var li = el('li'); li.appendChild(icon('fa-leaf')); li.appendChild(document.createTextNode(t)); pts.appendChild(li); });
+            $('#qvRating').hidden = $('#rateBox').hidden = p.sample; $('#rateMsg').textContent = '';
+            if (p.sample) $('#qvRating').textContent = ''; else showRating($('#qvRating'), p.id);
+            paintStars(mine[p.id] || 0);
+            render(); openDialog($('#qv'));
+        });
+    });
+
+    /* ---------- Sending the inquiry ---------- */
+    var form = $('#viewForm'), sending = false;
+    function showErrors(errors) {
+        var first = null;
+        $$('[data-err]', form).forEach(function (s) {
+            var input = form.elements[s.dataset.err], msg = errors[s.dataset.err] || '';
+            s.textContent = msg; input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+            if (msg && !first) first = input;
+        });
+        if (first) first.focus();
+        return !first;
+    }
+    function check() {
+        var er = {}, f = form.elements;
+        if (!f.name.value.trim()) er.name = 'Please enter your name.';
+        if (f.phone.value.replace(/\D/g, '').length < 7) er.phone = 'Please enter a valid phone number.';
+        if (f.email.value.trim() && !/^\S+@\S+\.\S+$/.test(f.email.value.trim())) er.email = 'Please check the email address.';
+        $('#formErr').textContent = cart.length ? '' : 'Your cart is empty. Please add at least one product.';
+        return showErrors(er) && cart.length > 0;
+    }
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (sending || !check()) return;
+        var data = new FormData(form), btn = $('#send'), label = btn.innerHTML;
+        data.append('cart', JSON.stringify(cart));
+        sending = true; btn.disabled = true; btn.textContent = 'Sending...';
+        fetch(location.pathname, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (!res.ok) { showErrors(res.errors || {}); $('#formErr').textContent = res.error; return; }
+                $('#doneRef').textContent = res.ref; cart = []; save(); render(); form.elements.message.value = ''; view('Done'); $('#cartTitle').focus();
+            })
+            .catch(function () { $('#formErr').textContent = 'The inquiry could not be sent. Please check your connection, or use WhatsApp.'; })
+            .then(function () { sending = false; btn.disabled = false; btn.innerHTML = label; });
+    });
+    $('#sendWa').addEventListener('click', function () {
+        if (!check()) return;
+        var f = form.elements, t = ['Hello AlexBC, I would like to inquire about:', ''];
+        cart.forEach(function (l) { t.push('• ' + l.qty + ' x ' + fullName(l) + (priceOf(l) === null ? '' : ' = ' + money(priceOf(l) * l.qty))); });
+        var sumAll = cart.reduce(function (a, l) { return a + (priceOf(l) || 0) * l.qty; }, 0);
+        if (sumAll) t.push('', 'Estimated total: ' + money(sumAll));
+        t.push('', 'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim());
+        if (f.email.value.trim()) t.push('Email: ' + f.email.value.trim());
+        if (f.place.value.trim()) t.push('Company / city: ' + f.place.value.trim());
+        if (f.message.value.trim()) t.push('', f.message.value.trim());
+        window.open('https://wa.me/' + SHOP.wa + '?text=' + encodeURIComponent(t.join('\n')), '_blank', 'noopener');
+    });
+
+    /* ---------- Categories, types and search ---------- */
+    var cat = 'all', type = '', q = $('#q'), typesBox = $('#types');
+    function scrollToShop() {
+        var y = $('#shopBar').parentElement.querySelector('.types').getBoundingClientRect().top + scrollY - $('#shopBar').offsetHeight - 92;
+        scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function buildTypes() {
+        typesBox.textContent = ''; if (cat === 'all') return;
+        var list = [''];
+        $$('[data-group="' + cat + '"] .card').forEach(function (c) { if (list.indexOf(c.dataset.type) < 0) list.push(c.dataset.type); });
+        if (list.length > 2) list.forEach(function (t) {
+            var b = el('button', 'type', t || 'All'); b.type = 'button'; b.setAttribute('aria-pressed', t === type);
+            b.addEventListener('click', function () { type = t; buildTypes(); apply(true); $$('.type')[list.indexOf(t)].focus(); });
+            typesBox.appendChild(b);
+        });
+    }
+    function apply(animate) {
+        var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+        $$('.group').forEach(function (g) {
+            var inCat = cat === 'all' || g.dataset.group === cat, hits = 0;
+            $$('.card', g).forEach(function (c) {
+                var p = byId[c.dataset.id], text = (p.name + ' ' + p.full + ' ' + p.id + ' ' + p.type + ' ' + p.cat + ' ' + p.text).toLowerCase();
+                var ok = inCat && (!type || p.type === type) && words.every(function (w) { return text.indexOf(w) > -1; });
+                c.hidden = !ok; c.classList.remove('swap');
+                if (ok) {
+                    if (animate && !reduceMotion) { c.classList.add('is-visible', 'done'); c.style.animationDelay = Math.min(hits * .04, .4) + 's'; void c.offsetWidth; c.classList.add('swap'); }
+                    hits++; n++;
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-        revealItems.forEach(function(item) { observer.observe(item); });
-
-        // ----- HEADER SHADOW -----
-        var header = document.querySelector('.navbar-compact');
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 30) {
-                header.style.boxShadow = '0 8px 30px rgba(0,0,0,0.06)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
+            g.hidden = !inCat || (!hits && (words.length > 0 || !!type || !$('.soon', g)));
         });
+        $('#none').hidden = !!$$('.group').filter(function (g) { return !g.hidden; }).length;
+        $('#found').textContent = n + (n === 1 ? ' product' : ' products') + ' shown';
+    }
+    function pick(c, move) {
+        cat = c; type = '';
+        $$('.tab').forEach(function (t) { var on = t.dataset.cat === c; t.setAttribute('aria-pressed', on); if (on) t.parentElement.scrollTo({ left: t.offsetLeft - 60, behavior: 'smooth' }); });
+        buildTypes(); apply(true); if (move) scrollToShop();
+    }
+    $$('.tab').forEach(function (t) { t.addEventListener('click', function () { pick(t.dataset.cat, scrollY > $('.group:not([hidden])').offsetTop); }); });
+    $$('[data-go]').forEach(function (t) { t.addEventListener('click', function () { q.value = ''; pick(t.dataset.go, true); }); });
+    q.addEventListener('input', function () { apply(true); });
+    $('#resetFilters').addEventListener('click', function () { q.value = ''; pick('all'); });
 
-        // ----- MOBILE NAV TOGGLE -----
-        window.toggleMobileNav = function() {
-            var nav = document.getElementById('navLinks');
-            nav.classList.toggle('open');
-            if (!nav.classList.contains('open')) {
-                document.querySelectorAll('.has-dropdown').forEach(function(item) {
-                    item.classList.remove('active-dropdown');
-                });
-            }
-        };
-
-        // ----- MOBILE DROPDOWN TOGGLE (FIXED - prevents page scroll) -----
-        window.toggleDropdown = function(event, link) {
-            if (window.innerWidth <= 992) {
-                event.preventDefault();
-                event.stopPropagation();
-                var parent = link.parentElement;
-                document.querySelectorAll('.has-dropdown').forEach(function(item) {
-                    if (item !== parent) {
-                        item.classList.remove('active-dropdown');
-                    }
-                });
-                parent.classList.toggle('active-dropdown');
-                return false;
-            }
-            return true;
-        };
-
-        // Close dropdowns when clicking outside
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 992) {
-                var isDropdown = e.target.closest('.has-dropdown');
-                if (!isDropdown) {
-                    document.querySelectorAll('.has-dropdown').forEach(function(item) {
-                        item.classList.remove('active-dropdown');
-                    });
-                }
-            }
-        });
-
-        // Close mobile nav when clicking a link (except dropdown toggle)
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                if (window.innerWidth <= 992) {
-                    if (this.classList.contains('dropdown-toggle')) {
-                        return;
-                    }
-                    if (this.closest('.dropdown-menu')) {
-                        document.getElementById('navLinks')?.classList.remove('open');
-                        return;
-                    }
-                    document.getElementById('navLinks')?.classList.remove('open');
-                }
-            });
-        });
-
-        // Fix: Prevent dropdown toggle from scrolling
-        document.querySelectorAll('.dropdown-toggle').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                if (window.innerWidth <= 992) {
-                    e.preventDefault();
-                    return false;
-                }
-            });
-        });
-
-    })();
+    load(); render();
+    // links such as commodities.php#gifts open that category
+    var start = location.hash.slice(1);
+    if ($('.tab[data-cat="' + start.replace(/[^a-z]/g, '') + '"]') && start) addEventListener('load', function () { pick(start, true); });
+    addEventListener('storage', function (e) { if (e.key === KEY) { cart = []; load(); render(); } });
+})();
 </script>
 </body>
 </html>

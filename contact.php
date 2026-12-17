@@ -30,8 +30,8 @@
             background: #f5f9fe;
             color: #1e293b;
             line-height: 1.6;
-            overflow-x: hidden;
         }
+        html, body { overflow-x: clip; }
         a { transition: .3s ease; text-decoration: none; }
         img { max-width: 100%; display: block; }
 
@@ -342,58 +342,30 @@
         }
         .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--abc-deep); }
 
-        /* ----- MOBILE NAV - FIXED DROPDOWN ----- */
+        /* ----- MOBILE MENU: toggle in the right corner, menu fills the screen below the header ----- */
         @media (max-width: 992px) {
+            .hamburger { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 auto; border: 0; background: none; border-radius: 12px; }
+            .navbar-compact .container { flex-wrap: nowrap; }
             .navbar-compact .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                padding: 12px 0;
-                gap: 2px;
-                background: #fff;
-                border-radius: 16px;
-                box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-                margin-top: 8px;
+                position: absolute; top: 100%; left: 0; right: 0;
+                height: calc(100vh - var(--menu-top, 150px)); height: calc(100dvh - var(--menu-top, 150px));
+                display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px;
+                padding: 16px 20px 40px; background: #fff; overflow-y: auto;
+                opacity: 0; visibility: hidden; transform: translateY(-8px);
+                transition: opacity .25s ease, transform .25s ease, visibility .25s;
             }
-            .navbar-compact .nav-links.open { display: flex; }
-            .hamburger { display: block; }
-            .navbar-compact .container { flex-wrap: wrap; }
-
-            .navbar-compact .dropdown-menu {
-                position: static;
-                box-shadow: none;
-                border: none;
-                padding-left: 16px;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                display: none;
-                background: transparent;
-                width: 100%;
-            }
-            .navbar-compact .nav-links > li:hover .dropdown-menu { display: none; }
+            .navbar-compact .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+            .navbar-compact .nav-links > li { flex: 0 0 auto; }
+            .navbar-compact .nav-links > li > a { padding: 13px 16px; font-size: 15px; border-radius: 14px; justify-content: space-between; }
+            .navbar-compact .nav-links > li > a.btn-outline { margin: 14px 0 0; justify-content: center; border-radius: 40px; background: linear-gradient(135deg, var(--abc-primary), var(--abc-secondary)); border-color: transparent; color: #fff; }
+            .navbar-compact .dropdown-menu { position: static; display: none; width: 100%; min-width: 0; padding: 4px 0 8px 12px; background: transparent; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+            .navbar-compact .nav-links > li:hover .dropdown-menu { display: none; transform: none; }
             .navbar-compact .nav-links > li.active-dropdown .dropdown-menu { display: block; }
-            .navbar-compact .nav-links > li > a {
-                padding: 0.5rem 0.8rem;
-                width: 100%;
-                justify-content: space-between;
-            }
-            .navbar-compact .dropdown-menu li a {
-                padding: 6px 16px 6px 30px;
-                border-left: 3px solid transparent;
-            }
-            .navbar-compact .dropdown-menu li a:hover {
-                border-left-color: var(--abc-primary);
-            }
-            .navbar-compact .btn-outline {
-                margin-left: 0;
-                width: 100%;
-                text-align: center;
-                margin-top: 4px;
-            }
-            .navbar-compact .nav-links > li > a.dropdown-toggle {
-                pointer-events: auto;
-            }
+            .navbar-compact .nav-links > li:hover > a i.fa-angle-down { transform: none; }
+            .navbar-compact .nav-links > li.active-dropdown > a i.fa-angle-down { transform: rotate(180deg); }
+            .navbar-compact .dropdown-menu li a { padding: 10px 16px; font-size: 14px; }
+            html.nav-lock { overflow: hidden; }
+            html.nav-lock .abc-wa { display: none; }
         }
         .abc-eyebrow {
             display: inline-flex;
@@ -537,16 +509,31 @@
         .abc-wa:hover { color: #fff; transform: translateY(-3px); }
         @keyframes waPulse { 0%,100% { box-shadow: 0 18px 45px rgba(4,65,140,.25); transform: scale(1); } 50% { box-shadow: 0 22px 55px rgba(37,211,102,.35); transform: scale(1.04); } }
 
-        /* ----- REVEAL ----- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        /* ----- SECTION LOADING ANIMATIONS (a different one for each section; --d is set by the script) ----- */
+        .reveal { --ease: cubic-bezier(.22,1,.36,1); }
+        /* Hero: waits for the loading screen, then rises in */
+        body:not(.ready) .page-hero * { animation-play-state: paused; }
+        .page-hero-badge { animation: badgeIn 1s cubic-bezier(.34,1.4,.64,1) .5s both; }
+        @keyframes badgeIn { from { opacity: 0; transform: translateY(-50%) scale(.6) rotate(8deg); } to { opacity: 1; transform: translateY(-50%); } }
+        /* Contact form: card rises, then the heading and each field slide in one by one */
+        .contact-form-wrap.reveal { opacity: 0; transform: translateY(90px); transition: opacity .6s ease var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
+        .contact-form-wrap.reveal.is-visible { opacity: 1; transform: none; }
+        .contact-form-wrap > *:not(form), .contact-form .form-group, .contact-form .btn-submit { opacity: 0; transform: translateX(-46px); }
+        .contact-form-wrap:not(.done) > *:not(form), .contact-form-wrap:not(.done) .form-group, .contact-form-wrap:not(.done) .btn-submit { transition: opacity .7s ease, transform .9s var(--ease); transition-delay: calc(var(--d, 0s) + .3s + var(--n, 0) * .1s); }
+        .contact-form-wrap > h3 { --n: 1; } .contact-form-wrap > .line { --n: 2; } .contact-form-wrap > p { --n: 3; }
+        .contact-form .form-group:nth-child(1) { --n: 4; } .contact-form .form-group:nth-child(2) { --n: 5; } .contact-form .form-group:nth-child(3) { --n: 6; }
+        .contact-form > .form-group { --n: 7 !important; } .contact-form .btn-submit { --n: 8; }
+        .contact-form-wrap.is-visible > *:not(form), .contact-form-wrap.is-visible .form-group, .contact-form-wrap.is-visible .btn-submit { opacity: 1; transform: none; }
+        .contact-form-wrap.done .btn-submit:hover { transform: translateY(-3px); }
+        /* Contact information: card swings open from the right, icons pop in */
+        .contact-info-wrap.reveal { opacity: 0; transform: perspective(1200px) rotateY(-55deg); transform-origin: 100% 50%; transition: opacity .6s ease calc(var(--d, 0s) + .15s), transform 1.3s var(--ease) calc(var(--d, 0s) + .15s); }
+        .contact-info-wrap.reveal.is-visible { opacity: 1; transform: none; }
+        .contact-info-wrap .info-icon { transform: scale(0) rotate(-90deg); transition: transform .8s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + .7s + var(--n, 0) * .12s); }
+        .contact-info-wrap .info-item:nth-child(3) { --n: 1; } .contact-info-wrap .info-item:nth-child(4) { --n: 2; } .contact-info-wrap .info-item:nth-child(5) { --n: 3; }
+        .contact-info-wrap.is-visible .info-icon { transform: none; }
+        /* Footer: columns come into focus from a blur */
+        .abc-footer .reveal { opacity: 0; filter: blur(14px); transition: opacity 1.1s ease var(--d, 0s), filter 1.2s ease var(--d, 0s); }
+        .abc-footer .reveal.is-visible { opacity: 1; filter: blur(0); }
 
         /* ----- PAGE HERO (Colombo skyline) ----- */
         .page-hero {
@@ -895,6 +882,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal, .reveal * { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
         }
     </style>
 </head>
@@ -934,15 +922,13 @@
     <div class="container">
         <a href="index.php" class="brand" style="text-decoration:none;">
             <img src="images/Logo/Alexbc Logo.png" alt="ABC Logo">
-            Alex<span>BC</span>
+            <div>Alex<span>BC</span></div>
         </a>
-        <div class="hamburger" onclick="toggleMobileNav()">
-            <i class="fa fa-bars"></i>
-        </div>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i class="fa fa-bars"></i></button>
         <ul class="nav-links" id="navLinks">
             <li><a href="index.php">HOME</a></li>
             <li class="has-dropdown">
-                <a href="#" class="dropdown-toggle" onclick="toggleDropdown(event, this)">CONSULTANCY <i class="fa fa-angle-down"></i></a>
+                <a href="#" class="dropdown-toggle">CONSULTANCY <i class="fa fa-angle-down"></i></a>
                 <ul class="dropdown-menu">
                     <li><a href="business-finance-consultancy-&-solutions.php">Business Finance Consultancy &amp; Solutions</a></li>
                     <li><a href="administrative-&-operational-consultancy-&-solutions.php">Administrative &amp; Operational Consultancy &amp; Solutions</a></li>
@@ -994,10 +980,10 @@
 <!-- CONTACT SECTION -->
 <section class="contact-section" id="contact">
     <div class="container">
-        <div class="contact-grid reveal">
+        <div class="contact-grid">
 
             <!-- Left: Contact Form -->
-            <div class="contact-form-wrap">
+            <div class="contact-form-wrap reveal">
                 <span class="abc-lk-chip"><i class="fa fa-paper-plane"></i> Send us a message</span>
                 <h3>Contact our experienced team</h3>
                 <div class="line"></div>
@@ -1032,7 +1018,7 @@
             </div>
 
             <!-- Right: Contact Info -->
-            <div class="contact-info-wrap">
+            <div class="contact-info-wrap reveal">
                 <div class="info-head">
                     <h4>Contact Information</h4>
                 </div>
@@ -1089,7 +1075,7 @@
         <div>
             <div class="footer-brand">
                 <img src="images/Logo/Alexbc Logo.png" alt="ABC Logo">
-                Alex<span>BC</span>
+                <div>Alex<span>BC</span></div>
             </div>
             <p style="margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.6); max-width: 300px;">
                 Alex Business Consultancy (Pvt) Ltd provides integrated business finance consulting, strategy, operations, digital transformation, and sustainability solutions.
@@ -1156,24 +1142,33 @@
             scrollProgress.style.width = scrollPercent + '%';
         });
 
-        // ----- PRELOADER -----
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                document.getElementById('preloader').classList.add('hidden');
-            }, 450);
-        });
+        // ----- PRELOADER, then the page animates in -----
+        var started = false;
+        function begin() {
+            if (started) return; started = true;
+            document.getElementById('preloader').classList.add('hidden');
+            document.body.classList.add('ready');
+            setTimeout(startReveal, 350);
+        }
+        window.addEventListener('load', function() { setTimeout(begin, 450); });
+        setTimeout(begin, 3000); // never leave the visitor waiting on a slow image
 
-        // ----- REVEAL ON SCROLL -----
-        var revealItems = document.querySelectorAll('.reveal');
+        // ----- SECTION LOADING ANIMATIONS (styles are in the CSS) -----
+        document.querySelectorAll('.abc-footer .container > div').forEach(function(el) { el.classList.add('reveal'); });
         var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
+            var batch = entries.filter(function(en) { return en.isIntersecting; });
+            batch.sort(function(a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; });
+            batch.forEach(function(en, k) {
+                var el = en.target;
+                el.style.setProperty('--d', (k * 0.12).toFixed(2) + 's');
+                el.classList.add('is-visible');
+                setTimeout(function() { el.classList.add('done'); }, k * 120 + 2400);
+                observer.unobserve(el);
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-        revealItems.forEach(function(item) { observer.observe(item); });
+        function startReveal() {
+            document.querySelectorAll('.reveal').forEach(function(item) { observer.observe(item); });
+        }
 
         // ----- HEADER SHADOW -----
         var header = document.querySelector('.navbar-compact');
@@ -1185,72 +1180,32 @@
             }
         });
 
-        // ----- MOBILE NAV TOGGLE -----
-        window.toggleMobileNav = function() {
-            var nav = document.getElementById('navLinks');
-            nav.classList.toggle('open');
-            if (!nav.classList.contains('open')) {
-                document.querySelectorAll('.has-dropdown').forEach(function(item) {
-                    item.classList.remove('active-dropdown');
-                });
-            }
-        };
-
-        // ----- MOBILE DROPDOWN TOGGLE (FIXED - prevents page scroll) -----
-        window.toggleDropdown = function(event, link) {
-            if (window.innerWidth <= 992) {
-                event.preventDefault();
-                event.stopPropagation();
-                var parent = link.parentElement;
-                document.querySelectorAll('.has-dropdown').forEach(function(item) {
-                    if (item !== parent) {
-                        item.classList.remove('active-dropdown');
-                    }
-                });
-                parent.classList.toggle('active-dropdown');
-                return false;
-            }
-            return true;
-        };
-
-        // Close dropdowns when clicking outside
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 992) {
-                var isDropdown = e.target.closest('.has-dropdown');
-                if (!isDropdown) {
-                    document.querySelectorAll('.has-dropdown').forEach(function(item) {
-                        item.classList.remove('active-dropdown');
-                    });
-                }
-            }
-        });
-
-        // Close mobile nav when clicking a link (except dropdown toggle)
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                if (window.innerWidth <= 992) {
-                    if (this.classList.contains('dropdown-toggle')) {
-                        return;
-                    }
-                    if (this.closest('.dropdown-menu')) {
-                        document.getElementById('navLinks')?.classList.remove('open');
-                        return;
-                    }
-                    document.getElementById('navLinks')?.classList.remove('open');
-                }
-            });
-        });
-
-        // Fix: Prevent dropdown toggle from scrolling
+        // ----- MOBILE MENU -----
+        var nav = document.getElementById('navLinks'), burger = document.getElementById('hamburger');
+        var dropdowns = document.querySelectorAll('.has-dropdown');
+        function isMobile() { return window.innerWidth <= 992; }
+        function closeDropdowns() { dropdowns.forEach(function(d) { d.classList.remove('active-dropdown'); }); }
+        function measureMenu() { document.body.style.setProperty('--menu-top', Math.round(header.getBoundingClientRect().bottom) + 'px'); }
+        function setNav(open) {
+            if (open) measureMenu(); else closeDropdowns();
+            nav.classList.toggle('open', open);
+            document.documentElement.classList.toggle('nav-lock', open);
+            burger.setAttribute('aria-expanded', open);
+            burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            burger.innerHTML = open ? '<i class="fa fa-times"></i>' : '<i class="fa fa-bars"></i>';
+        }
+        burger.addEventListener('click', function() { setNav(!nav.classList.contains('open')); });
         document.querySelectorAll('.dropdown-toggle').forEach(function(link) {
             link.addEventListener('click', function(e) {
-                if (window.innerWidth <= 992) {
-                    e.preventDefault();
-                    return false;
-                }
+                e.preventDefault();
+                if (isMobile()) link.parentElement.classList.toggle('active-dropdown');
             });
         });
-
+        document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(function(link) {
+            link.addEventListener('click', function() { setNav(false); });
+        });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setNav(false); });
+        window.addEventListener('resize', function() { if (!isMobile()) setNav(false); else if (nav.classList.contains('open')) measureMenu(); });
     })();
 </script>
 </body>

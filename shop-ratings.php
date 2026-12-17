@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"GREEN-BAGS":{"a3313ea00a0be7165c2b":5},"CHAI-PACKET":{"a3313ea00a0be7165c2b":5},"CHAI-BAGS":{"a3313ea00a0be7165c2b":5},"GREEN-PACKET":{"a3313ea00a0be7165c2b":5},"BOPF-PACKET":{"a3313ea00a0be7165c2b":5}}

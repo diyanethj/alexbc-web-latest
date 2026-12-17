@@ -164,15 +164,70 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         .section-head h2 em { font-family: var(--display); font-style: italic; font-weight: 600; color: var(--secondary); }
         .section-head p { color: var(--muted); font-size: 17px; }
 
-        /* Section loading: same fade + zoom as the banner slides */
-        .reveal {
-            opacity: 0; transform: scale(1.06);
-            transition: opacity 1.2s ease-in-out var(--d, 0s), transform 1.4s cubic-bezier(.22,1,.36,1) var(--d, 0s);
+        /* =========================================================
+           SECTION LOADING ANIMATIONS (a different one for each section)
+           Hero     : headline lines slide up (see "Hero entrance")
+           Stats    : tiles flip down like a scoreboard, icons pop
+           About    : photo opens like a curtain, text glides in from the right
+           Services : cards are dealt up from a tilted stack
+           Contact  : card unfolds from a thin line, content follows
+           Footer   : columns come into focus from a blur
+           --d is the start delay, set by the script
+           ========================================================= */
+        .reveal { --ease: cubic-bezier(.22,1,.36,1); }
+
+        /* 01 Stats */
+        #stats { perspective: 900px; }
+        #stats.reveal { opacity: 0; transition: opacity .5s ease var(--d, 0s); }
+        #stats.is-visible { opacity: 1; }
+        #stats .stat {
+            opacity: 0; transform: rotateX(-95deg); transform-origin: 50% 0;
+            transition: opacity .4s ease, transform 1.1s cubic-bezier(.34,1.45,.64,1);
+            transition-delay: calc(var(--d, 0s) + var(--i, 0) * .13s + .2s);
         }
-        .reveal.is-visible { opacity: 1; transform: none; }
-        /* stats load one by one */
-        #stats .stat { opacity: 0; transform: scale(1.08); transition: opacity 1s ease-in-out, transform 1.2s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * .12s + .25s); }
+        #stats .stat .ico { transform: scale(0) rotate(-120deg); transition: transform .8s cubic-bezier(.34,1.7,.64,1); transition-delay: calc(var(--d, 0s) + var(--i, 0) * .13s + .55s); }
         #stats.is-visible .stat { opacity: 1; transform: none; }
+        #stats.is-visible .stat .ico { transform: none; }
+
+        /* 02 About */
+        #story .section-head > * { opacity: 0; transform: translateX(-70px); transition: opacity .8s ease var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
+        #story .section-head h2 { transform: translateX(70px); }
+        #story .section-head.is-visible > * { opacity: 1; transform: none; }
+        #story .about-media .main { clip-path: inset(0 100% 0 0 round 28px); transition: clip-path 1.5s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        #story .about-media.is-visible .main { clip-path: inset(-110px -110px -110px -110px round 28px); }
+        #story .about-float { opacity: 0; transform: translateY(40px) scale(.7); transition: opacity .5s ease calc(var(--d, 0s) + 1.1s), transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + 1.1s); }
+        #story .about-media.is-visible .about-float { opacity: 1; transform: none; }
+        #story .about-copy > *:not(.checks), #story .about-copy .checks li { opacity: 0; transform: translateX(60px); transition: opacity .8s ease, transform 1s var(--ease); transition-delay: calc(var(--d, 0s) + var(--n, 0) * .1s); }
+        #story .about-copy.is-visible > *:not(.checks), #story .about-copy.is-visible .checks li { opacity: 1; transform: none; }
+        #story .about-copy > :nth-child(2) { --n: 1; } #story .about-copy > :nth-child(3) { --n: 2; } #story .about-copy > :nth-child(4) { --n: 3; }
+        #story .checks li:nth-child(1) { --n: 4; } #story .checks li:nth-child(2) { --n: 5; } #story .checks li:nth-child(3) { --n: 6; } #story .checks li:nth-child(4) { --n: 7; }
+        #story .about-copy > .signature { --n: 9; }
+
+        /* 03 Services */
+        #comp-offer .section-head > * { clip-path: inset(0 0 100% 0); transform: translateY(50px); transition: clip-path .9s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s); }
+        #comp-offer .section-head.is-visible > * { clip-path: inset(0 0 -20% 0); transform: none; }
+        .service.reveal { opacity: 0; transform: perspective(1100px) translateY(110px) rotateX(-28deg) rotateZ(var(--tilt, -5deg)) scale(.88); transform-origin: 50% 100%; }
+        .service.reveal:nth-child(3n+2) { --tilt: 0deg; }
+        .service.reveal:nth-child(3n) { --tilt: 5deg; }
+        .service.reveal.is-visible { opacity: 1; transform: none; }
+        .service.reveal.done { transform-origin: 50% 50%; }
+
+        /* 04 Contact */
+        .contact-reveal .contact-card { clip-path: inset(49.5% 46% 49.5% 46% round 36px); transition: clip-path 1.3s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .contact-reveal.is-visible .contact-card { clip-path: inset(-110px -110px -110px -110px round 36px); }
+        .contact-reveal .contact-card > .ico { transform: scale(0) rotate(-180deg); transition: transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + .85s); }
+        .contact-reveal .contact-text > * { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s var(--ease); transition-delay: calc(var(--d, 0s) + .95s); }
+        .contact-reveal .contact-text > :nth-child(2) { transition-delay: calc(var(--d, 0s) + 1.07s); }
+        .contact-reveal .contact-text > :nth-child(3) { transition-delay: calc(var(--d, 0s) + 1.19s); }
+        .contact-reveal .contact-btn { opacity: 0; transform: translateX(60px); transition: opacity .6s ease calc(var(--d, 0s) + 1.3s), transform .9s var(--ease) calc(var(--d, 0s) + 1.3s); }
+        .contact-reveal.is-visible .contact-card > .ico, .contact-reveal.is-visible .contact-text > *, .contact-reveal.is-visible .contact-btn { opacity: 1; transform: none; }
+
+        /* 05 Footer */
+        .footer .reveal { opacity: 0; filter: blur(14px); transition: opacity 1.1s ease var(--d, 0s), filter 1.2s ease var(--d, 0s); }
+        .footer .reveal.is-visible { opacity: 1; filter: blur(0); }
+        .footer-bottom.reveal { border-top-color: transparent; position: relative; }
+        .footer-bottom.reveal::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: rgba(255,255,255,.14); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s var(--ease) var(--d, 0s); }
+        .footer-bottom.is-visible::before { transform: none; }
 
         /* =========================================================
            SCROLL PROGRESS
@@ -528,7 +583,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         .hs-track .service-media img { transform: scale(1.12); transition: transform 7s ease-out; }
         .hs-track .service.is-visible .service-media img { transform: scale(1); }
         .hs-track .service.is-visible:hover .service-media img { transform: scale(1.06); transition: transform .8s ease; }
-        .service.reveal:not(.done) { transition: opacity 1.2s ease-in-out var(--d, 0s), transform 1.4s cubic-bezier(.22,1,.36,1) var(--d, 0s), box-shadow .35s, border-color .35s; }
+        .service.reveal:not(.done) { transition: opacity .7s ease var(--d, 0s), transform 1.3s cubic-bezier(.2,1.15,.35,1) var(--d, 0s), box-shadow .35s, border-color .35s; }
         @media (max-width: 992px) {
             .hs { padding: 80px 0; }
             .hs-track { grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -548,22 +603,31 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         }
 
         /* =========================================================
-           FULL-SCREEN SECTIONS THAT CROSS-FADE LIKE THE BANNER (desktop)
+           FULL-SCREEN SECTIONS, EACH WITH ITS OWN TRANSITION (desktop)
            ========================================================= */
         body.fp { overflow: hidden; height: 100vh; }
         .fp .fp-slide {
             position: fixed; inset: 0; z-index: 1;
             overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none;
             display: flex; flex-direction: column; padding-top: 62px; background: var(--bg);
-            opacity: 0; visibility: hidden; transform: scale(1.06);
-            transition: opacity 1.2s ease-in-out, transform 1.4s cubic-bezier(.22,1,.36,1), visibility 0s 1.2s;
+            visibility: hidden;
         }
         .fp .fp-slide::-webkit-scrollbar { display: none; }
-        .fp .fp-slide.active {
-            opacity: 1; visibility: visible; transform: none; z-index: 3;
-            transition: opacity 1.2s ease-in-out, transform 1.4s cubic-bezier(.22,1,.36,1), visibility 0s;
-        }
-        .fp .fp-slide.leaving { z-index: 2; }
+        .fp .fp-slide.active { visibility: visible; z-index: 3; }
+        .fp .fp-slide.leaving { visibility: visible; z-index: 2; } /* stays underneath while the next one opens */
+        .fp .fp-slide.entering { animation: 1.2s cubic-bezier(.77,0,.18,1) backwards; }
+        .fp .fp-first.entering   { animation-name: inZoom; }
+        .fp .fp-stats.entering   { animation-name: inIris; }
+        .fp .fp-white.entering   { animation-name: inCurtain; }
+        .fp .fp-svc.entering     { animation-name: inRise; }
+        .fp .fp-contact.entering { animation-name: inDoors; }
+        .fp .fp-dark.entering    { animation-name: inDiagonal; }
+        @keyframes inZoom     { from { opacity: 0; transform: scale(1.08); } }
+        @keyframes inIris     { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+        @keyframes inCurtain  { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes inRise     { from { transform: translateY(100%); } }
+        @keyframes inDoors    { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes inDiagonal { from { clip-path: polygon(0 100%, 0 100%, 0 100%); } to { clip-path: polygon(0 -100%, 200% 100%, 0 100%); } }
         .fp .fp-slide > :first-child { margin-top: auto; }
         .fp .fp-slide > :last-child { margin-bottom: auto; }
         .fp .fp-slide.fp-first { padding-top: var(--chrome, 112px); }
@@ -642,9 +706,13 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         }
         @media (max-width: 992px) {
             :root { --header-h: 66px; }
-            .menu-toggle { display: grid; place-items: center; }
+            /* toggle sits in the right corner */
+            .site-header .container { justify-content: flex-start; gap: 0; }
+            .menu-toggle { display: grid; place-items: center; margin: 0 -8px 0 auto; flex: 0 0 44px; }
+            /* menu opens directly below the header and fills the rest of the screen */
             .nav {
-                position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+                position: absolute; top: 100%; left: 0; right: 0;
+                height: calc(100vh - var(--menu-top, 106px)); height: calc(100dvh - var(--menu-top, 106px));
                 flex-direction: column; align-items: stretch; gap: 2px;
                 background: #fff; padding: 16px 20px 40px; overflow-y: auto;
                 opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; visibility: hidden;
@@ -657,7 +725,9 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
             .has-dropdown:hover .chev { transform: none; }
             .has-dropdown.open .chev { transform: rotate(180deg); }
             .nav-cta { margin: 14px 0 0; justify-content: center !important; color: #fff !important; }
-            body.nav-open { overflow: hidden; }
+            html.nav-lock { overflow: hidden; }
+            body.nav-open .wa-float, body.nav-open .to-top, body.nav-open .cookie { opacity: 0; visibility: hidden; }
+            .nav > li { flex: 0 0 auto; }
 
             .hero .container { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 30px; }
             .about { grid-template-columns: 1fr; gap: 50px; }
@@ -697,7 +767,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-            .reveal, #stats .stat { opacity: 1 !important; transform: none !important; }
+            .reveal, .reveal *:not(.w) { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
             .about-media .main img { transform: none; }
         }
     </style>
@@ -901,7 +971,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
                 </div>
             </div>
 
-            <div class="reveal reveal-delay-1">
+            <div class="about-copy reveal">
                 <span class="about-tag"><i class="fa-solid fa-location-dot"></i> Proudly Sri Lankan · Colombo</span>
                 <h3 class="about-title scrub">Integrated consultancy designed for <em>long-term business value</em>.</h3>
                 <p class="scrub">At AleX_BC, we deliver top-tier business finance consulting services, addressing our clients' most critical challenges and opportunities. Our expertise spans Accounting and Finance, Cost and Management Accounting, Business Strategy, Marketing, Organizational Structure, Operations, Technology, Digital Transformation, Advanced Analytics, Corporate Finance, Mergers and Acquisitions, and Sustainability.</p>
@@ -958,8 +1028,8 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
 
 <!-- ============ CONTACT ============ -->
 <section class="contact-section" id="contact-us" data-n="04" data-t="Contact">
-    <div class="container">
-        <article class="contact-card reveal">
+    <div class="container contact-reveal reveal">
+        <article class="contact-card">
             <div class="ico"><i class="fa-solid fa-envelope"></i></div>
             <div class="contact-text">
                 <h3>Contact Us</h3>
@@ -970,7 +1040,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
                     <a href="<?= e($site['url']) ?>"><i class="fa-solid fa-globe"></i> www.alexbc.lk</a>
                 </div>
             </div>
-            <a href="contact.php" class="btn btn-light">Get in Touch <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="contact.php" class="btn btn-light contact-btn">Get in Touch <i class="fa-solid fa-arrow-right"></i></a>
         </article>
     </div>
 </section>
@@ -1089,7 +1159,10 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
 
     /* ---------- Mobile nav ---------- */
     var nav = $('#mainNav'), toggle = $('#menuToggle');
+    function measureMenu() { body.style.setProperty('--menu-top', Math.round($('#siteHeader').getBoundingClientRect().bottom) + 'px'); }
     function setNav(open) {
+        if (open) measureMenu();
+        document.documentElement.classList.toggle('nav-lock', open);
         nav.classList.toggle('open', open);
         body.classList.toggle('nav-open', open);
         toggle.setAttribute('aria-expanded', open);
@@ -1241,8 +1314,8 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
     var hs = $('#comp-offer');
     function markDone(el, delay) { setTimeout(function () { el.classList.add('done'); }, (delay + 1.5) * 1000); }
 
-    /* ---------- Full-screen sections that cross-fade like the banner (desktop) ---------- */
-    var fpOn = false, idx = 0, locked = false, needPause = false, lastWheel = 0, acc = 0, lockTimer;
+    /* ---------- Full-screen sections, each with its own transition (desktop) ---------- */
+    var fpOn = false, idx = 0, locked = false, needPause = false, lastWheel = 0, acc = 0, lockTimer, leaveTimer;
     var topBar = $('.top-bar');
     function wantFP() { return innerWidth > 992 && innerHeight >= 600 && !reduceMotion; }
     function measureChrome() {
@@ -1253,9 +1326,9 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
     function activateSlide(slide) {
         if (!revealStarted) return;
         $$('.reveal', slide).filter(function (el) { return !el.classList.contains('is-visible'); }).forEach(function (el, k) {
-            el.style.setProperty('--d', (0.3 + k * 0.15).toFixed(2) + 's');
-            el.classList.add('is-visible'); markDone(el, 0.3 + k * 0.15);
-            if (el.id === 'stats') $$('.stat-num', el).forEach(function (n) { setTimeout(function () { animateCount(n); }, 700); });
+            el.style.setProperty('--d', (0.55 + k * 0.15).toFixed(2) + 's');
+            el.classList.add('is-visible'); markDone(el, 0.55 + k * 0.15);
+            if (el.id === 'stats') $$('.stat-num', el).forEach(function (n) { setTimeout(function () { animateCount(n); }, 950); });
         });
     }
     function lock(ms) {
@@ -1267,10 +1340,12 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         if (i === idx) return;
         dir = dir || (i > idx ? 1 : -1);
         var prev = fpSlides[idx], next = fpSlides[i];
+        clearTimeout(leaveTimer);
+        fpSlides.forEach(function (s) { s.classList.remove('leaving', 'entering'); });
         prev.classList.remove('active'); prev.classList.add('leaving');
-        setTimeout(function () { prev.classList.remove('leaving'); }, 1300);
         next.scrollTop = dir > 0 ? 0 : next.scrollHeight;
-        next.classList.add('active');
+        next.classList.add('active', 'entering');
+        leaveTimer = setTimeout(function () { prev.classList.remove('leaving'); next.classList.remove('entering'); sched(); }, 1250);
         idx = i;
         activateSlide(next);
         lock(1300); sched();
@@ -1393,7 +1468,7 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
     }
     function sched() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
     addEventListener('scroll', sched, { passive: true });
-    addEventListener('resize', function () { setFP(wantFP()); if (fpOn) measureChrome(); sched(); if (innerWidth > 992) setNav(false); });
+    addEventListener('resize', function () { setFP(wantFP()); if (fpOn) measureChrome(); sched(); if (innerWidth > 992) setNav(false); else if (nav.classList.contains('open')) measureMenu(); });
     addEventListener('load', sched);
     setFP(wantFP()); frame();
     // arriving from another page with a link like index.php#story

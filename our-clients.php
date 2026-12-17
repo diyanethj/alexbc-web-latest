@@ -26,8 +26,8 @@
             background: #f5f9fe;
             color: #1e293b;
             line-height: 1.6;
-            overflow-x: hidden;
         }
+        html, body { overflow-x: clip; }
         a { transition: .3s ease; text-decoration: none; }
         img { max-width: 100%; display: block; }
 
@@ -133,36 +133,30 @@
         }
         .navbar-compact .btn-outline:hover { background: var(--abc-primary); color: #fff; }
         .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--abc-deep); }
-        /* Client page reveal language: metrics pop in, the showcase slides in, and industry bands cascade. */
-        .reveal { opacity: 0; transition: opacity .85s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1), filter .85s ease; }
-        .reveal.is-visible { opacity: 1; transform: none !important; filter: none !important; }
-        .stats-strip.reveal { transform: scale(.92); filter: blur(4px); }
-        .stats-strip.reveal .stat { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .8s cubic-bezier(.22,1,.36,1); }
-        .stats-strip.reveal.is-visible .stat { opacity: 1; transform: none; }
-        .stats-strip.reveal .stat:nth-child(2) { transition-delay: .08s; }
-        .stats-strip.reveal .stat:nth-child(3) { transition-delay: .16s; }
-        .stats-strip.reveal .stat:nth-child(4) { transition-delay: .24s; }
-        .showcase.reveal { transform: translateX(56px) scale(.98); }
-        .clients-intro.reveal { transform: translateY(38px); }
-        .filter-bar.reveal { transform: scale(.94); filter: blur(3px); }
-        .industry-head.reveal:nth-of-type(odd) { transform: translateX(-36px); }
-        .industry-head.reveal:nth-of-type(even) { transform: translateX(36px); }
-        .page-cta.reveal { transform: translateY(34px) scale(.96); }
+        /* ----- MOBILE MENU: toggle in the right corner, menu fills the screen below the header ----- */
         @media (max-width: 992px) {
+            .hamburger { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 auto; border: 0; background: none; border-radius: 12px; }
+            .navbar-compact .container { flex-wrap: nowrap; }
             .navbar-compact .nav-links {
-                display: none; flex-direction: column; width: 100%; padding: 12px 0; gap: 2px;
-                background: #fff; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.06); margin-top: 8px;
+                position: absolute; top: 100%; left: 0; right: 0;
+                height: calc(100vh - var(--menu-top, 150px)); height: calc(100dvh - var(--menu-top, 150px));
+                display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px;
+                padding: 16px 20px 40px; background: #fff; overflow-y: auto;
+                opacity: 0; visibility: hidden; transform: translateY(-8px);
+                transition: opacity .25s ease, transform .25s ease, visibility .25s;
             }
-            .navbar-compact .nav-links.open { display: flex; }
-            .hamburger { display: block; }
-            .navbar-compact .dropdown-menu {
-                position: static; box-shadow: none; border: none; padding-left: 16px;
-                opacity: 1; visibility: visible; transform: none; display: none; background: transparent; width: 100%;
-            }
-            .navbar-compact .nav-links > li:hover .dropdown-menu { display: none; }
+            .navbar-compact .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+            .navbar-compact .nav-links > li { flex: 0 0 auto; }
+            .navbar-compact .nav-links > li > a { padding: 13px 16px; font-size: 15px; border-radius: 14px; justify-content: space-between; }
+            .navbar-compact .nav-links > li > a.btn-outline { margin: 14px 0 0; justify-content: center; border-radius: 40px; background: linear-gradient(135deg, var(--abc-primary), var(--abc-secondary)); border-color: transparent; color: #fff; }
+            .navbar-compact .dropdown-menu { position: static; display: none; width: 100%; min-width: 0; padding: 4px 0 8px 12px; background: transparent; border: 0; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+            .navbar-compact .nav-links > li:hover .dropdown-menu { display: none; transform: none; }
             .navbar-compact .nav-links > li.active-dropdown .dropdown-menu { display: block; }
-            .navbar-compact .nav-links > li > a { padding: 0.5rem 0.8rem; width: 100%; justify-content: space-between; }
-            .navbar-compact .btn-outline { margin-left: 0; width: 100%; text-align: center; margin-top: 4px; }
+            .navbar-compact .nav-links > li:hover > a i.fa-angle-down { transform: none; }
+            .navbar-compact .nav-links > li.active-dropdown > a i.fa-angle-down { transform: rotate(180deg); }
+            .navbar-compact .dropdown-menu li a { padding: 10px 16px; font-size: 14px; }
+            html.nav-lock { overflow: hidden; }
+            html.nav-lock .abc-wa { display: none; }
         }
 
         /* ----- PAGE HERO ----- */
@@ -426,9 +420,52 @@
         .abc-wa:hover { color: #fff; transform: translateY(-3px); }
         @keyframes waPulse { 0%,100% { box-shadow: 0 18px 45px rgba(4,65,140,.25); transform: scale(1); } 50% { box-shadow: 0 22px 55px rgba(37,211,102,.35); transform: scale(1.04); } }
 
-        /* ----- REVEAL ----- */
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), transform .8s cubic-bezier(0.22, 1, 0.36, 1); }
-        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        /* ----- SECTION LOADING ANIMATIONS (a different one for each section; --d is set by the script) ----- */
+        .reveal { --ease: cubic-bezier(.22,1,.36,1); }
+        /* Hero: waits for the loading screen, then rises in */
+        body:not(.ready) .page-hero * { animation-play-state: paused; }
+        .page-hero-badge { animation: badgeIn 1s cubic-bezier(.34,1.4,.64,1) .5s both; }
+        @keyframes badgeIn { from { opacity: 0; transform: translateY(-50%) scale(.6) rotate(8deg); } to { opacity: 1; transform: translateY(-50%); } }
+        /* Stats: tiles drop in one by one, icons spin */
+        .stats-strip.reveal { opacity: 0; transition: opacity .5s ease; }
+        .stats-strip.is-visible { opacity: 1; }
+        .stats-strip .stat > * { opacity: 0; transform: translateY(-50px); transition: opacity .6s ease, transform .9s cubic-bezier(.34,1.5,.64,1); transition-delay: calc(.15s + var(--n, 0) * .14s); }
+        .stats-strip .stat > .stat-icon { transform: scale(0) rotate(-180deg); }
+        .stats-strip .stat:nth-child(2) { --n: 1; } .stats-strip .stat:nth-child(3) { --n: 2; } .stats-strip .stat:nth-child(4) { --n: 3; }
+        .stats-strip.is-visible .stat > * { opacity: 1; transform: none; }
+        /* Slideshow: opens from the centre like stage curtains */
+        .showcase-reveal .showcase { clip-path: inset(0 50% 0 50% round 30px); transition: clip-path 1.4s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .showcase-reveal.is-visible .showcase { clip-path: inset(-80px -80px -80px -80px round 30px); }
+        /* Intro: heading rises out of a mask, the line grows */
+        .clients-intro > h5, .clients-intro > h2 { clip-path: inset(0 0 100% 0); transform: translateY(46px); transition: clip-path .9s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s); }
+        .clients-intro > h2 { transition-delay: calc(var(--d, 0s) + .12s); }
+        .clients-intro .line { transform: scaleX(0); transition: transform 1s var(--ease) calc(var(--d, 0s) + .5s); }
+        .clients-intro.is-visible > * { clip-path: inset(0 0 -20% 0); transform: none; }
+        /* Filter: buttons pop in one after another */
+        .filter-bar.reveal { opacity: 0; transition: opacity .5s ease var(--d, 0s); }
+        .filter-bar.is-visible { opacity: 1; }
+        .filter-bar:not(.done) .filter-btn { transform: scale(0); transition: transform .6s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + .2s + var(--n, 0) * .05s); }
+        .filter-bar.is-visible .filter-btn { transform: none; }
+        /* Industries: heading slides in, then the cards (six styles that take turns, set by data-fx) */
+        .industry-head.reveal { opacity: 0; transform: translateX(-60px); transition: opacity .7s ease var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
+        .industry:nth-of-type(even) .industry-head.reveal { transform: translateX(60px); }
+        .industry .industry-head.reveal.is-visible { opacity: 1; transform: none; }
+        .client-card.reveal:not(.done) { transition: opacity .7s ease var(--d, 0s), transform 1s cubic-bezier(.2,1.15,.35,1) var(--d, 0s), box-shadow .4s ease, border-color .4s ease; }
+        [data-fx="0"] .client-card.reveal:not(.is-visible) { opacity: 0; transform: translateY(70px); } /* rise */
+        [data-fx="1"] .client-card.reveal:not(.is-visible) { opacity: 0; transform: perspective(900px) rotateY(60deg); } /* swing open */
+        [data-fx="2"] .client-card.reveal:not(.is-visible) { opacity: 0; transform: scale(.6); } /* zoom */
+        [data-fx="3"] .client-card.reveal:not(.is-visible) { opacity: 0; transform: translateX(-90px); } /* from the left */
+        [data-fx="4"] .client-card.reveal:not(.is-visible) { opacity: 0; transform: perspective(900px) rotateX(-60deg); } /* flip down */
+        [data-fx="5"] .client-card.reveal:not(.is-visible) { opacity: 0; transform: translateX(90px) rotate(5deg); } /* from the right */
+        /* Call to action: banner sweeps across, then the text and buttons */
+        .cta-reveal .page-cta { clip-path: inset(0 100% 0 0 round 28px); transition: clip-path 1.3s cubic-bezier(.77,0,.18,1) var(--d, 0s); }
+        .cta-reveal.is-visible .page-cta { clip-path: inset(-80px -80px -80px -80px round 28px); }
+        .cta-reveal .page-cta > div { opacity: 0; transform: translateY(30px); transition: opacity .7s ease calc(var(--d, 0s) + .7s), transform .9s var(--ease) calc(var(--d, 0s) + .7s); }
+        .cta-reveal .page-cta > .cta-actions { transition-delay: calc(var(--d, 0s) + .9s); }
+        .cta-reveal.is-visible .page-cta > div { opacity: 1; transform: none; }
+        /* Footer: columns come into focus from a blur */
+        .abc-footer .reveal { opacity: 0; filter: blur(14px); transition: opacity 1.1s ease var(--d, 0s), filter 1.2s ease var(--d, 0s); }
+        .abc-footer .reveal.is-visible { opacity: 1; filter: blur(0); }
 
         /* ----- RESPONSIVE ----- */
         @media (max-width: 1100px) {
@@ -483,6 +520,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .reveal, .reveal * { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
         }
     </style>
 </head>
@@ -522,9 +560,9 @@
         <div class="container">
             <a href="index.php" class="brand">
                 <img src="images/ABC.png" alt="ABC Logo">
-                Alex<span>BC</span>
+                <div>Alex<span>BC</span></div>
             </a>
-            <div class="hamburger" id="hamburger"><i class="fa fa-bars"></i></div>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i class="fa fa-bars"></i></button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.php">HOME</a></li>
                 <li class="has-dropdown">
@@ -576,7 +614,7 @@
             </div>
 
             <!-- Client slideshow -->
-            <div class="showcase reveal" aria-roledescription="carousel" aria-label="Client slideshow">
+            <div class="showcase-reveal reveal"><div class="showcase" aria-roledescription="carousel" aria-label="Client slideshow">
                 <div class="showcase-head">
                     <div>
                         <h5>Client Showcase</h5>
@@ -593,7 +631,7 @@
                     <div class="showcase-track" id="showcaseTrack"></div>
                 </div>
                 <div class="showcase-progress"><span id="showcaseBar"></span></div>
-            </div>
+            </div></div>
 
             <!-- Intro -->
             <div class="clients-intro reveal">
@@ -804,7 +842,7 @@
             </div>
 
             <!-- CTA -->
-            <div class="page-cta reveal">
+            <div class="cta-reveal reveal"><div class="page-cta">
                 <div>
                     <h3>Become our next success story</h3>
                     <p>Alex Business Consultancy (Pvt) Ltd &middot; +94 76 803 6368 &middot; info@alexbc.lk</p>
@@ -813,7 +851,7 @@
                     <a href="contact.php" class="abc-btn abc-btn-white">Start a Consultation <i class="fa fa-arrow-right"></i></a>
                     <a href="tel:+94768036368" class="abc-btn abc-btn-outline"><i class="fa fa-phone"></i> Call Us</a>
                 </div>
-            </div>
+            </div></div>
 
         </div>
     </section>
@@ -824,7 +862,7 @@
             <div>
                 <div class="footer-brand">
                     <img src="images/ABC.png" alt="ABC Logo">
-                    Alex<span>BC</span>
+                    <div>Alex<span>BC</span></div>
                 </div>
                 <p style="margin-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.6); max-width: 300px;">
                     Alex Business Consultancy (Pvt) Ltd provides integrated business finance consulting, strategy, operations, digital transformation, and sustainability solutions.
@@ -887,11 +925,6 @@
                 scrollProgress.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
             });
 
-            // ----- PRELOADER -----
-            window.addEventListener('load', function() {
-                setTimeout(function() { document.getElementById('preloader').classList.add('hidden'); }, 450);
-            });
-
             // ----- COUNTER ANIMATION -----
             function runCounter(el) {
                 var target = parseInt(el.getAttribute('data-target'), 10) || 0;
@@ -911,7 +944,6 @@
                     if (entry.isIntersecting) { runCounter(entry.target); counterObs.unobserve(entry.target); }
                 });
             }, { threshold: 0.6 });
-            document.querySelectorAll('.counter').forEach(function(el) { counterObs.observe(el); });
 
             // ----- CLIENT SLIDESHOW (built from the client cards below) -----
             var track = document.getElementById('showcaseTrack');
@@ -998,16 +1030,39 @@
                 });
             });
 
-            // ----- REVEAL ON SCROLL -----
+            // ----- PRELOADER, then the page animates in -----
+            var started = false;
+            function begin() {
+                if (started) return; started = true;
+                document.getElementById('preloader').classList.add('hidden');
+                document.body.classList.add('ready');
+                setTimeout(startReveal, 350);
+            }
+            window.addEventListener('load', function() { setTimeout(begin, 450); });
+            setTimeout(begin, 3000); // never leave the visitor waiting on a slow image
+
+            // ----- SECTION LOADING ANIMATIONS (styles are in the CSS) -----
+            document.querySelectorAll('.abc-footer .container > div').forEach(function(el) { el.classList.add('reveal'); });
+            document.querySelectorAll('.filter-btn').forEach(function(b, i) { b.style.setProperty('--n', i); });
+            document.querySelectorAll('.industry').forEach(function(g, i) {
+                g.setAttribute('data-fx', i % 6);
+                g.querySelectorAll('.client-card').forEach(function(c) { c.classList.add('reveal'); });
+            });
             var observer = new IntersectionObserver(function(entries) {
-                entries.forEach(function(entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
+                var batch = entries.filter(function(en) { return en.isIntersecting; });
+                batch.sort(function(a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; });
+                batch.forEach(function(en, k) {
+                    var el = en.target;
+                    el.style.setProperty('--d', (k * 0.12).toFixed(2) + 's');
+                    el.classList.add('is-visible');
+                    setTimeout(function() { el.classList.add('done'); }, k * 120 + 2400);
+                    observer.unobserve(el);
                 });
             }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-            document.querySelectorAll('.reveal').forEach(function(item) { observer.observe(item); });
+            function startReveal() {
+                document.querySelectorAll('.reveal').forEach(function(item) { observer.observe(item); });
+                document.querySelectorAll('.counter').forEach(function(el) { counterObs.observe(el); });
+            }
 
             // ----- HEADER SHADOW -----
             var header = document.querySelector('.navbar-compact');
@@ -1015,24 +1070,32 @@
                 header.style.boxShadow = window.scrollY > 30 ? '0 8px 30px rgba(0,0,0,0.06)' : 'none';
             });
 
-            // ----- MOBILE NAV -----
-            var nav = document.getElementById('navLinks');
-            document.getElementById('hamburger').addEventListener('click', function() {
-                nav.classList.toggle('open');
-            });
+            // ----- MOBILE MENU -----
+            var nav = document.getElementById('navLinks'), burger = document.getElementById('hamburger');
+            var dropdowns = document.querySelectorAll('.has-dropdown');
+            function isMobile() { return window.innerWidth <= 992; }
+            function closeDropdowns() { dropdowns.forEach(function(d) { d.classList.remove('active-dropdown'); }); }
+            function measureMenu() { document.body.style.setProperty('--menu-top', Math.round(header.getBoundingClientRect().bottom) + 'px'); }
+            function setNav(open) {
+                if (open) measureMenu(); else closeDropdowns();
+                nav.classList.toggle('open', open);
+                document.documentElement.classList.toggle('nav-lock', open);
+                burger.setAttribute('aria-expanded', open);
+                burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                burger.innerHTML = open ? '<i class="fa fa-times"></i>' : '<i class="fa fa-bars"></i>';
+            }
+            burger.addEventListener('click', function() { setNav(!nav.classList.contains('open')); });
             document.querySelectorAll('.dropdown-toggle').forEach(function(link) {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
-                    if (window.innerWidth <= 992) {
-                        link.parentElement.classList.toggle('active-dropdown');
-                    }
+                    if (isMobile()) link.parentElement.classList.toggle('active-dropdown');
                 });
             });
             document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(function(link) {
-                link.addEventListener('click', function() {
-                    if (window.innerWidth <= 992) nav.classList.remove('open');
-                });
+                link.addEventListener('click', function() { setNav(false); });
             });
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setNav(false); });
+            window.addEventListener('resize', function() { if (!isMobile()) setNav(false); else if (nav.classList.contains('open')) measureMenu(); });
         })();
     </script>
 </body>
