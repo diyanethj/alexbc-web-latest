@@ -133,6 +133,21 @@
         }
         .navbar-compact .btn-outline:hover { background: var(--abc-primary); color: #fff; }
         .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--abc-deep); }
+        /* Client page reveal language: metrics pop in, the showcase slides in, and industry bands cascade. */
+        .reveal { opacity: 0; transition: opacity .85s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1), filter .85s ease; }
+        .reveal.is-visible { opacity: 1; transform: none !important; filter: none !important; }
+        .stats-strip.reveal { transform: scale(.92); filter: blur(4px); }
+        .stats-strip.reveal .stat { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+        .stats-strip.reveal.is-visible .stat { opacity: 1; transform: none; }
+        .stats-strip.reveal .stat:nth-child(2) { transition-delay: .08s; }
+        .stats-strip.reveal .stat:nth-child(3) { transition-delay: .16s; }
+        .stats-strip.reveal .stat:nth-child(4) { transition-delay: .24s; }
+        .showcase.reveal { transform: translateX(56px) scale(.98); }
+        .clients-intro.reveal { transform: translateY(38px); }
+        .filter-bar.reveal { transform: scale(.94); filter: blur(3px); }
+        .industry-head.reveal:nth-of-type(odd) { transform: translateX(-36px); }
+        .industry-head.reveal:nth-of-type(even) { transform: translateX(36px); }
+        .page-cta.reveal { transform: translateY(34px) scale(.96); }
         @media (max-width: 992px) {
             .navbar-compact .nav-links {
                 display: none; flex-direction: column; width: 100%; padding: 12px 0; gap: 2px;
@@ -779,6 +794,7 @@
             <div class="industry" data-group="shipping">
                 <div class="industry-head reveal">
                     <span class="icon"><i class="fa fa-ship"></i></span>
+                    
                     <h3>Shipping &amp; Maritime Industry</h3>
                     <span class="badge">1 client</span>
                 </div>
