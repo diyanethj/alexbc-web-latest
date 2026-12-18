@@ -11,11 +11,70 @@ function alex_site_db(): ?PDO
     // config.php is included in this function's scope, so support its local
     // assignment as well as an explicitly global config array.
     $cfg = $GLOBALS['admin_config'] ?? ($admin_config ?? []);
+    $GLOBALS['admin_config'] = $cfg;
     if (empty($cfg['dsn']) || !isset($cfg['username'], $cfg['password'])) { $pdo = null; return null; }
     try {
         $pdo = new PDO($cfg['dsn'], $cfg['username'], $cfg['password'], [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
         return $pdo;
     } catch (Throwable $e) { error_log('AlexBC site database unavailable: ' . $e->getMessage()); $pdo = null; return null; }
+}
+
+/** Send a UTF-8 plain text message through the configured authenticated SMTP server. */
+function alex_site_send_email(string $to, string $subject, string $body, string $replyTo = 'info@alexbc.lk'): bool
+{
+    $configFile = __DIR__ . '/admin/config.php';
+    if (!is_file($configFile)) return false;
+    require_once $configFile;
+    $cfg = $GLOBALS['admin_config'] ?? ($admin_config ?? []);
+    $host = trim((string)($cfg['smtp_host'] ?? 'smtp.hostinger.com'));
+    $port = (int)($cfg['smtp_port'] ?? 465);
+    $username = trim((string)($cfg['smtp_username'] ?? ''));
+    $password = (string)(getenv('ALEXBC_SMTP_PASSWORD') ?: ($cfg['smtp_password'] ?? ''));
+    $from = trim((string)($cfg['smtp_from'] ?? $username));
+    if ($host === '' || $port < 1 || $port > 65535 || $username === '' || $password === '' || !filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL) || !filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
+        error_log('AlexBC SMTP is not configured or an email address is invalid.');
+        return false;
+    }
+    $socket = @stream_socket_client('ssl://' . $host . ':' . $port, $errno, $errstr, 15, STREAM_CLIENT_CONNECT);
+    if (!$socket) { error_log('AlexBC SMTP connection failed: ' . $errstr . ' (' . $errno . ')'); return false; }
+    stream_set_timeout($socket, 15);
+    $read = static function (array $expected) use ($socket): bool {
+        $response = '';
+        do {
+            $line = fgets($socket, 515);
+            if ($line === false) return false;
+            $response = $line;
+        } while (strlen($line) >= 4 && $line[3] === '-');
+        $code = (int)substr($response, 0, 3);
+        if (!in_array($code, $expected, true)) { error_log('AlexBC SMTP server rejected a command: ' . trim($response)); return false; }
+        return true;
+    };
+    $command = static function (string $line, array $expected) use ($socket, $read): bool {
+        if (fwrite($socket, $line . "\r\n") === false) return false;
+        return $read($expected);
+    };
+    $ok = $read([220])
+        && $command('EHLO alexbc.lk', [250])
+        && $command('AUTH LOGIN', [334])
+        && $command(base64_encode($username), [334])
+        && $command(base64_encode($password), [235])
+        && $command('MAIL FROM:<' . $from . '>', [250])
+        && $command('RCPT TO:<' . $to . '>', [250, 251])
+        && $command('DATA', [354]);
+    if ($ok) {
+        $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+        $headers = 'Date: ' . date(DATE_RFC2822) . "\r\n" .
+            'From: AlexBC Orders <' . $from . ">\r\n" .
+            'To: <' . $to . ">\r\n" .
+            'Reply-To: <' . $replyTo . ">\r\n" .
+            'Subject: ' . $encodedSubject . "\r\n" .
+            "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" .
+            chunk_split(base64_encode($body), 76, "\r\n");
+        $ok = fwrite($socket, $headers . "\r\n.\r\n") !== false && $read([250]);
+    }
+    if ($ok) $command('QUIT', [221]);
+    fclose($socket);
+    return $ok;
 }
 
 function alex_site_setting(string $key, string $default = ''): string
@@ -220,6 +279,49 @@ function alex_apply_global_site_effects(string $html): string
     return $close === false ? $html : substr($html, 0, $close).$effects.substr($html, $close);
 }
 
+function alex_apply_homepage_counters(string $html, string $pageSlug): string
+{
+    if (!in_array($pageSlug, ['index','home'], true)) return $html;
+    $db = alex_site_db();
+    if (!$db) return $html;
+    try { $clientCount = (int)$db->query('SELECT COUNT(*) FROM clients WHERE is_active=1')->fetchColumn(); }
+    catch (Throwable $e) { $clientCount = 0; }
+    $defaults = [
+        ['key'=>'clients','label'=>'Number of Clients','value'=>(string)$clientCount,'format'=>'number'],
+        ['key'=>'employees','label'=>'Number of Employees','value'=>'1580','format'=>'number'],
+        ['key'=>'green_leaf','label'=>"Green Leaf KG's",'value'=>'31011668','format'=>'million'],
+        ['key'=>'made_tea','label'=>"Made Tea KG's",'value'=>'6609627','format'=>'million'],
+        ['key'=>'revenue','label'=>'Total Revenue LKR','value'=>'9390310022','format'=>'billion'],
+        ['key'=>'assets','label'=>'Total Assets LKR','value'=>'4419806043','format'=>'billion'],
+    ];
+    $saved = json_decode(alex_site_setting('homepage_counters','[]'), true);
+    if (!is_array($saved)) $saved=[];
+    foreach ($defaults as &$item) {
+        if ($item['key']==='clients') continue;
+        $entry=$saved[$item['key']]??null;
+        if (!is_array($entry)) continue;
+        if (isset($entry['label'])&&is_string($entry['label'])&&trim($entry['label'])!=='') $item['label']=trim($entry['label']);
+        if (isset($entry['value'])&&is_numeric($entry['value'])&&(float)$entry['value']>=0) $item['value']=(string)$entry['value'];
+        if (in_array($entry['format']??'', ['number','million','billion'],true)) $item['format']=$entry['format'];
+    }
+    unset($item);
+    $index=0;
+    $html=preg_replace_callback('~<div\b[^>]*\bclass\s*=\s*(["\'])[^"\']*\bstat-num\b[^"\']*\1[^>]*>.*?</div>~is',function($match)use(&$index,$defaults){
+        $item=$defaults[$index++]??null;if(!$item)return $match[0];
+        $end=strpos($match[0],'>');if($end===false)return $match[0];
+        $opening=substr($match[0],0,$end+1);
+        if(preg_match('~\bdata-count\s*=\s*(["\']).*?\1~i',$opening))$opening=preg_replace('~\bdata-count\s*=\s*(["\']).*?\1~i','data-count="'.alex_site_h($item['value']).'"',$opening,1);
+        else $opening=substr($opening,0,-1).' data-count="'.alex_site_h($item['value']).'">';
+        if(preg_match('~\bdata-format\s*=\s*(["\']).*?\1~i',$opening)){
+            if($item['format']==='number')$opening=preg_replace('~\s+data-format\s*=\s*(["\']).*?\1~i','',$opening,1);
+            else $opening=preg_replace('~\bdata-format\s*=\s*(["\']).*?\1~i','data-format="'.alex_site_h($item['format']).'"',$opening,1);
+        }elseif($item['format']!=='number')$opening=substr($opening,0,-1).' data-format="'.alex_site_h($item['format']).'">';
+        return $opening.substr($match[0],$end+1);
+    },$html)??$html;
+    $index=0;
+    return preg_replace_callback('~<div\b[^>]*\bclass\s*=\s*(["\'])[^"\']*\bstat-label\b[^"\']*\1[^>]*>.*?</div>~is',function($match)use(&$index,$defaults){$item=$defaults[$index++]??null;if(!$item)return $match[0];$end=strpos($match[0],'>');return $end===false?$match[0]:substr($match[0],0,$end+1).alex_site_h($item['label']).'</div>';},$html)??$html;
+}
+
 function alex_render_public_page(string $html): string
 {
     if ($html === '' || stripos($html, '</body>') === false) return $html;
@@ -244,6 +346,7 @@ function alex_render_public_page(string $html): string
             }
         } catch (Throwable $e) { $pageLoadFailed = true; error_log('AlexBC managed page load failed: '.$e->getMessage()); }
         if ($page && !$pageLoadFailed) $html = alex_apply_consultancy_services($html);
+        $html = alex_apply_homepage_counters($html, $filename);
         if (($pageLoadFailed || !$page) && in_array($filename,$databasePages,true)) {
             http_response_code(503);
             $message = $pageLoadFailed ? 'Page content is temporarily unavailable.' : 'This public page has no active database content record.';

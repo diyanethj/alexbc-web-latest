@@ -36,6 +36,18 @@ $orders = [];
 $selectedOrder = null;
 $error = '';
 $message = '';
+$directTracking = array_key_exists('token',$_GET);
+if ($directTracking) {
+    $trackingToken=is_string($_GET['token']??null)?$_GET['token']:'';
+    if (!preg_match('/^[a-f0-9]{64}$/i',$trackingToken)) $error='This tracking link is not valid.';
+    else {
+        $lookup=$db->prepare('SELECT reference,status,created_at,items_json,total,email FROM orders WHERE tracking_token=? LIMIT 1');
+        $lookup->execute([hash('sha256',strtolower($trackingToken))]);
+        $selectedOrder=$lookup->fetch()?:null;
+        if (!$selectedOrder) $error='This tracking link is invalid or no longer available.';
+        else { $email=(string)$selectedOrder['email']; $orders=[$selectedOrder]; }
+    }
+}
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $sentToken = $_POST['csrf'] ?? '';
     if (!is_string($sentToken) || !hash_equals($_SESSION['track_csrf'], $sentToken)) {
@@ -48,7 +60,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         http_response_code(429);
         $error = 'Too many lookup attempts. Please wait 15 minutes and try again.';
     } else {
-        $query = $db->prepare('SELECT reference,status,created_at,items_json,total FROM orders WHERE email=? ORDER BY created_at DESC,id DESC LIMIT 50');
+        $query = $db->prepare('SELECT reference,status,created_at,items_json,total,email FROM orders WHERE email=? ORDER BY created_at DESC,id DESC LIMIT 50');
         $query->execute([$email]);
         $orders = $query->fetchAll();
         if (!$orders) {
@@ -64,6 +76,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 $items = $selectedOrder ? json_decode((string)$selectedOrder['items_json'], true) : [];
 if (!is_array($items)) $items = [];
+$hasUnpricedItems=false;foreach($items as $item)if(is_array($item)&&array_key_exists('unit_price',$item)&&$item['unit_price']===null)$hasUnpricedItems=true;
 $statusLabels = ['pending'=>'Received','processing'=>'Being processed','completed'=>'Completed','cancelled'=>'Cancelled'];
 $statusClass = $selectedOrder ? (string)$selectedOrder['status'] : '';
 ?>
@@ -85,9 +98,10 @@ $statusClass = $selectedOrder ? (string)$selectedOrder['status'] : '';
 <header class="top"><div class="wrap"><a href="commodities.php">AlexBC <span style="color:#4fd1c5">Shop</span></a></div></header>
 <main class="wrap main">
     <section class="panel">
-        <h1>Track your order</h1>
-        <p class="muted">Enter the email address used for your order. You can then choose an order to see its latest status.</p>
+        <h1><?= $directTracking?'Your order status':'Track your order' ?></h1>
+        <p class="muted"><?= $directTracking?'This private link shows the latest status for this order.':'Enter the email address used for your order. You can then choose an order to see its latest status.' ?></p>
         <?php if ($error): ?><p class="error" role="alert"><?= track_e($error) ?></p><?php endif; ?>
+        <?php if (!$directTracking): ?>
         <form method="post" action="track-order.php">
             <input type="hidden" name="csrf" value="<?= track_e($_SESSION['track_csrf']) ?>">
             <input type="hidden" name="action" value="lookup">
@@ -96,10 +110,11 @@ $statusClass = $selectedOrder ? (string)$selectedOrder['status'] : '';
             </label>
             <button type="submit">Find my orders</button>
         </form>
+        <?php endif; ?>
         <?php if ($message): ?><p class="notice" role="status"><?= track_e($message) ?></p><?php endif; ?>
     </section>
 
-    <?php if ($orders): ?>
+    <?php if ($orders && !$directTracking): ?>
     <section class="panel">
         <h2>Your orders</h2>
         <form method="post" action="track-order.php">
@@ -124,7 +139,8 @@ $statusClass = $selectedOrder ? (string)$selectedOrder['status'] : '';
         <div class="order-meta"><div><strong><?= track_e($selectedOrder['reference']) ?></strong><div class="muted">Placed <?= track_e(date('F j, Y',strtotime($selectedOrder['created_at']))) ?></div></div><div class="status <?= track_e($statusClass) ?>"><?= track_e($statusLabels[$selectedOrder['status']]??$selectedOrder['status']) ?></div></div>
         <h2>Order items</h2>
         <?php if ($items): ?><ul class="items"><?php foreach ($items as $item): if (!is_array($item)) continue; ?><li><?= (int)($item['quantity']??1) ?> × <?= track_e($item['name']??$item['sku']??'Item') ?><?php if (!empty($item['size'])): ?> · <?= track_e($item['size']) ?><?php endif; ?></li><?php endforeach; ?></ul><?php else: ?><p class="muted">Item details are unavailable.</p><?php endif; ?>
-        <p class="total">Estimated total: Rs <?= number_format((float)$selectedOrder['total'],2) ?></p>
+        <?php if((float)$selectedOrder['total']>0): ?><p class="total">Estimated total: Rs <?= number_format((float)$selectedOrder['total'],2) ?></p><?php else: ?><p class="total">Price will be confirmed by AlexBC.</p><?php endif; ?>
+        <?php if($hasUnpricedItems&&(float)$selectedOrder['total']>0): ?><p class="muted">The estimate excludes items marked price on request. Our team will confirm the complete price by email.</p><?php endif; ?>
         <p class="muted">This is an inquiry order. Our team will confirm availability and delivery with you.</p>
     </section>
     <?php endif; ?>

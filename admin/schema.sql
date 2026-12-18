@@ -90,9 +90,10 @@ CREATE TABLE IF NOT EXISTS orders (
  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, reference VARCHAR(40) NOT NULL UNIQUE,
  customer_name VARCHAR(120) NOT NULL, email VARCHAR(190) NOT NULL DEFAULT '', phone VARCHAR(40) NOT NULL,
  address VARCHAR(255) NOT NULL DEFAULT '', items_json JSON NOT NULL, total DECIMAL(12,2) NOT NULL DEFAULT 0,
+ tracking_token CHAR(64) NULL,
  customer_note TEXT NULL, status ENUM('pending','processing','completed','cancelled') NOT NULL DEFAULT 'pending',
  ip_hash CHAR(64) NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
- KEY idx_orders_status(status,created_at), KEY idx_orders_email(email)
+ UNIQUE KEY uq_orders_tracking_token(tracking_token), KEY idx_orders_status(status,created_at), KEY idx_orders_email(email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO categories(slug,name,description,image,icon,phone_line,sort_order) VALUES

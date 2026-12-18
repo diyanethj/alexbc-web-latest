@@ -121,28 +121,55 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             . ($price !== null ? ' @ ' . rupees($price) . ' = ' . rupees($price * $qty) : ' - price on request');
         if ($price !== null) $total += $price * $qty; else $unpriced = true;
     }
-    if (!$rows) $errors['cart'] = 'Your cart is empty. Please add at least one product.';
+    $customTeaRequested = ($_POST['custom_tea'] ?? '0') === '1';
+    if ($customTeaRequested) {
+        $teaSku=clean($_POST['custom_tea_sku']??'',40);
+        $teaWeight=trim(is_string($_POST['custom_tea_weight']??null)?$_POST['custom_tea_weight']:'');
+        $teaUnit=(string)($_POST['custom_tea_unit']??'');
+        $teaPack=(string)($_POST['custom_tea_pack']??'');
+        $bagCount=filter_var($_POST['custom_tea_bag_count']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>10000]]);
+        $packCount=filter_var($_POST['custom_tea_pack_count']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>9999]]);
+        $teaProduct=$byId[$teaSku]??null;
+        if (!$teaProduct || $teaProduct['cat']!=='tea' || $teaProduct['sample']) $errors['custom_tea']='Choose a listed Ceylon tea product.';
+        if (!is_numeric($teaWeight)||(float)$teaWeight<=0||(float)$teaWeight>1000000) $errors['custom_tea']='Enter a valid custom weight.';
+        if (!in_array($teaUnit,['g','kg'],true)) $errors['custom_tea']='Choose grams or kilograms.';
+        if (!in_array($teaPack,['packet','tea_bags'],true)) $errors['custom_tea']='Choose packet or tea bag packing.';
+        if ($teaPack==='tea_bags'&&$bagCount===false) $errors['custom_tea']='Enter the number of tea bags in each pack.';
+        if ($packCount===false) $errors['custom_tea']='Enter how many packs you need.';
+        if (!$errors) {
+            $weightText=rtrim(rtrim(number_format((float)$teaWeight,3,'.',''),'0'),'.').' '.$teaUnit;
+            $packText=$teaPack==='tea_bags'?'Tea bags, '.$bagCount.' bags per pack':'Loose tea packet';
+            $size='Custom '.$weightText.'; '.$packText;
+            $customTeaDetails=['product_sku'=>$teaSku,'weight'=>(float)$teaWeight,'weight_unit'=>$teaUnit,'packing'=>$teaPack,'bags_per_pack'=>$teaPack==='tea_bags'?(int)$bagCount:null,'pack_count'=>(int)$packCount];
+            $orderItems[]=['sku'=>'CUSTOM-'.$teaSku,'name'=>$teaProduct['name'],'size'=>$size,'quantity'=>(int)$packCount,'unit_price'=>null,'custom_tea'=>$customTeaDetails];
+            $rows['custom-tea']='  Custom tea: '.$packCount.' x '.$teaProduct['name'].'; '.$weightText.' per pack; '.$packText.' - price to be confirmed';
+            $unpriced=true;
+        }
+    }
+    if (!$rows && !$customTeaRequested) $errors['cart'] = 'Your cart is empty. Please add at least one product or a custom tea order.';
     if ($errors) reply(422, ['ok' => false, 'errors' => $errors, 'error' => reset($errors)]);
     if (tooMany('inq', 600, 5)) reply(429, ['ok' => false, 'error' => 'You have sent several inquiries already. Please wait a few minutes, or send this one on WhatsApp.']);
 
-    $ref  = 'ALX-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+    $ref  = 'ALX-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
+    $trackingToken=bin2hex(random_bytes(32));
+    $trackingUrl=rtrim((string)($site['url']?:'https://www.alexbc.lk'),'/').'/track-order.php?token='.$trackingToken;
     // Save a durable order/inquiry before attempting email delivery. Cart prices above
     // are recalculated from the server-side catalogue, never trusted from the browser.
     if ($db = alex_site_db()) {
         try {
-            $q = $db->prepare("INSERT INTO orders(reference,customer_name,email,phone,address,items_json,total,customer_note,ip_hash) VALUES(?,?,?,?,?,?,?,?,?)");
-            $q->execute([$ref,$name,$email,$phone,$place,json_encode($orderItems,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),$total,$message,hash('sha256',($_SERVER['REMOTE_ADDR']??'').'|'.($_SERVER['HTTP_USER_AGENT']??''))]);
+            $q = $db->prepare("INSERT INTO orders(reference,customer_name,email,phone,address,items_json,total,customer_note,ip_hash,tracking_token) VALUES(?,?,?,?,?,?,?,?,?,?)");
+            $q->execute([$ref,$name,$email,$phone,$place,json_encode($orderItems,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR),$total,$message,hash('sha256',($_SERVER['REMOTE_ADDR']??'').'|'.($_SERVER['HTTP_USER_AGENT']??'')),hash('sha256',$trackingToken)]);
         } catch (Throwable $e) { error_log('AlexBC order save failed: '.$e->getMessage()); reply(500,['ok'=>false,'error'=>'Your request could not be recorded. Please try again or contact us by phone.']); }
     }
-    $body = "New product inquiry $ref\n\nPRODUCTS\n" . implode("\n", $rows) . "\n"
+    $orderDetails = "Order reference: $ref\n\nITEMS\n" . implode("\n", $rows) . "\n"
         . ($total ? "\n  Estimated total: " . rupees($total) . ($unpriced ? ' (items without a price are not included)' : '') . "\n" : '')
         . "\nCUSTOMER\n  Name: $name\n  Phone: $phone\n  Email: " . ($email ?: '-') . "\n  Company / city: " . ($place ?: '-') . "\n"
-        . "\nMESSAGE\n" . ($message ?: '-') . "\n\nSent from " . $site['url'] . "/commodities.php\n";
-    $headers = 'From: AlexBC Shop <' . $site['email'] . ">\r\n" . ($email !== '' ? "Reply-To: $email\r\n" : '')
-        . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
-    $sent = @mail($site['email'], "Product inquiry $ref", chunk_split(base64_encode($body)), $headers);
-    if (!$sent && !alex_site_db()) reply(500, ['ok' => false, 'error' => 'Sorry, the inquiry could not be sent. Please use the WhatsApp button, or call us: tea ' . $lines['tea']['phone'] . ', other items ' . $lines['main']['phone'] . '.']);
-    reply(200, ['ok' => true, 'ref' => $ref]);
+        . "\nMESSAGE\n" . ($message ?: '-') . "\n\nTrack your order: $trackingUrl\n";
+    $customerBody="Thank you for your order inquiry with AlexBC. Our team will confirm availability, final pricing and delivery.\n\n".$orderDetails;
+    $customerSent=alex_site_send_email($email,'We received your AlexBC order inquiry '.$ref,$customerBody,'info@alexbc.lk');
+    $businessSent=alex_site_send_email('info@alexbc.lk','New shop order inquiry '.$ref,$orderDetails,$email);
+    if(!$customerSent||!$businessSent)error_log('AlexBC inquiry email delivery incomplete for '.$ref.' (customer='.($customerSent?'yes':'no').', business='.($businessSent?'yes':'no').')');
+    reply(200,['ok'=>true,'ref'=>$ref,'tracking_url'=>$trackingUrl,'emails_sent'=>(bool)($customerSent&&$businessSent)]);
 }
 
 // =====================================================================
@@ -758,9 +785,9 @@ $shopJson = json_encode([
         .field { margin-bottom: 15px; }
         .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
         .field label span { font-weight: 500; color: var(--muted); }
-        .field input, .field textarea { width: 100%; padding: 12px 14px; border: 1.5px solid rgba(15,31,51,.18); border-radius: 12px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+        .field input, .field textarea, .field select { width: 100%; padding: 12px 14px; border: 1.5px solid rgba(15,31,51,.18); border-radius: 12px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
         .field textarea { min-height: 92px; resize: vertical; }
-        .field input:focus, .field textarea:focus { outline: 3px solid rgba(13,179,164,.25); outline-offset: 0; border-color: var(--primary); }
+        .field input:focus, .field textarea:focus, .field select:focus { outline: 3px solid rgba(13,179,164,.25); outline-offset: 0; border-color: var(--primary); }
         .field [aria-invalid="true"] { border-color: #b42318; }
         .err { display: block; margin-top: 5px; font-size: 13.5px; font-weight: 600; color: #b42318; }
         .form-err { margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; background: #fdeceb; color: #8f1d14; font-size: 14.5px; font-weight: 600; }
@@ -768,6 +795,17 @@ $shopJson = json_encode([
         .hp { position: absolute; left: -9999px; }
         .summary { margin-bottom: 18px; padding: 14px 16px; border-radius: 14px; background: var(--bg); font-size: 14px; }
         .summary li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+        .custom-tea-request { margin: 0 0 20px; padding: 15px; border: 1px solid rgba(13,179,164,.28); border-radius: 16px; background: linear-gradient(135deg,#f0fbf8,#f7fbff); }
+        .custom-tea-toggle { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:800; cursor:pointer; }
+        .custom-tea-toggle input { width:18px; height:18px; accent-color:var(--primary); }
+        .custom-tea-hint { margin:6px 0 12px 28px; color:var(--muted); font-size:13px; }
+        .custom-tea-fields { display:grid; grid-template-columns:1fr; gap:0 12px; }
+        .custom-tea-fields[hidden] { display:none; }
+        .custom-tea-row { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; }
+        .custom-tea-error { margin:0; color:#b42318; font-size:13px; font-weight:650; }
+        .tracking-link-wrap { margin:0 0 22px; font-size:14px; }
+        .tracking-link-wrap a { color:var(--primary-600); font-weight:800; text-decoration:underline; }
+        @media(max-width:560px){.custom-tea-request{padding:12px}.custom-tea-row{gap:8px}}
         .btn-wa { background: #0f7a3d; color: #fff; }
         .btn-wa:hover { background: #0b6231; }
         .btn[disabled] { opacity: .6; cursor: progress; }
@@ -1162,11 +1200,24 @@ $shopJson = json_encode([
             <p class="note">No payment now. We will confirm the total and delivery with you.</p>
             <button type="button" class="btn btn-primary" id="toForm">Continue to Inquiry <i class="fa-solid fa-arrow-right"></i></button>
         </div>
+        <div class="cart-foot custom-tea-start"><p class="note">Need a custom tea weight or pack size?</p><button type="button" class="btn btn-outline" id="customTeaStart">Build a custom tea order <i class="fa-solid fa-leaf"></i></button></div>
     </div>
 
     <form class="view" id="viewForm" method="post" novalidate hidden>
         <div class="scroll">
             <ul class="summary" id="formSummary"></ul>
+            <section class="custom-tea-request" aria-labelledby="customTeaHeading">
+                <label class="custom-tea-toggle"><input type="hidden" name="custom_tea" value="0"><input id="customTeaEnabled" type="checkbox" name="custom_tea" value="1"> <span id="customTeaHeading">Add a custom tea order</span></label>
+                <p class="custom-tea-hint">Choose your tea, weight and packing. We will confirm the price by email.</p>
+                <div class="custom-tea-fields" id="customTeaFields" hidden>
+                    <div class="field"><label for="customTeaProduct">Tea product</label><select id="customTeaProduct" name="custom_tea_sku"><option value="">Choose a Ceylon tea</option><?php foreach($products as $product)if($product['cat']==='tea'&&!$product['sample']): ?><option value="<?=e($product['id'])?>"><?=e(trim(($product['full']?:'').' '.$product['name']))?></option><?php endif ?></select></div>
+                    <div class="custom-tea-row"><div class="field"><label for="customTeaWeight">Custom weight per pack</label><input id="customTeaWeight" type="number" name="custom_tea_weight" min="1" max="1000000" step="any" placeholder="e.g. 500"></div><div class="field"><label for="customTeaUnit">Weight unit</label><select id="customTeaUnit" name="custom_tea_unit"><option value="g">Grams</option><option value="kg">Kilograms</option></select></div></div>
+                    <div class="field"><label for="customTeaPack">Packing</label><select id="customTeaPack" name="custom_tea_pack"><option value="packet">Loose tea packet</option><option value="tea_bags">Tea bags</option></select></div>
+                    <div class="field" id="customTeaBagCountWrap" hidden><label for="customTeaBagCount">Tea bags per pack</label><input id="customTeaBagCount" type="number" name="custom_tea_bag_count" min="1" max="10000" step="1" placeholder="e.g. 50"></div>
+                    <div class="field"><label for="customTeaPackCount">Number of packs</label><input id="customTeaPackCount" type="number" name="custom_tea_pack_count" min="1" max="9999" step="1" value="1"></div>
+                </div>
+                <p class="custom-tea-error" id="customTeaError" role="alert"></p>
+            </section>
             <div class="field"><label for="fName">Full name</label><input id="fName" name="name" maxlength="80" autocomplete="name" aria-describedby="eName"><span class="err" id="eName" data-err="name"></span></div>
             <div class="field"><label for="fPhone">Phone or WhatsApp number</label><input id="fPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" aria-describedby="ePhone"><span class="err" id="ePhone" data-err="phone"></span></div>
             <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="190" autocomplete="email" required aria-describedby="eEmail"><span class="err" id="eEmail" data-err="email"></span></div>
@@ -1177,7 +1228,7 @@ $shopJson = json_encode([
         <div class="cart-foot">
             <div class="form-err" id="formErr" role="alert"></div>
             <button type="submit" class="btn btn-primary" id="send">Send Inquiry <i class="fa-solid fa-paper-plane"></i></button>
-            <p class="note wa-note" id="waNote" hidden>Or use WhatsApp. Tea and other items go to different numbers, so tap both.</p>
+            <p class="note wa-note" id="waNote" hidden>WhatsApp inquiries are also recorded. We will email your order details and tracking link.</p>
             <div class="wa-btns">
                 <button type="button" class="btn btn-wa" data-wa="tea"><i class="fa-brands fa-whatsapp"></i> <span></span></button>
                 <button type="button" class="btn btn-wa" data-wa="main"><i class="fa-brands fa-whatsapp"></i> <span></span></button>
@@ -1189,8 +1240,8 @@ $shopJson = json_encode([
         <div class="scroll done-view">
             <i class="fa-solid fa-circle-check"></i>
             <h3>Inquiry sent</h3>
-            <p>Thank you. We will contact you to confirm the total, availability and delivery.</p>
-            <div class="ref">Reference: <span id="doneRef"></span></div><br>
+            <p id="doneMessage">We will confirm your price, availability and delivery by email.</p>
+            <div class="ref">Reference: <span id="doneRef"></span></div><p class="tracking-link-wrap">Track your order: <a id="doneTracking" href="#" target="_blank" rel="noopener">Open tracking link</a></p>
             <button type="button" class="btn btn-primary" data-close>Continue Shopping</button>
         </div>
     </div>
@@ -1537,6 +1588,7 @@ $shopJson = json_encode([
     $('#toastCart').addEventListener('click', openCart);
     $('#cartBack').addEventListener('click', function () { view('Cart'); $('#cartTitle').focus(); });
     $('#toForm').addEventListener('click', function () { view('Form'); $('#fName').focus(); });
+    $('#customTeaStart').addEventListener('click', function () { view('Form'); customTeaEnabled.checked = true; syncCustomTeaFields(); $('#customTeaProduct').focus(); });
     $$('[data-view]').forEach(function (b) {
         b.addEventListener('click', function () {
             var p = byId[b.dataset.view]; qvId = p.id;
@@ -1555,7 +1607,14 @@ $shopJson = json_encode([
     });
 
     /* ---------- Sending the inquiry ---------- */
-    var form = $('#viewForm'), sending = false;
+    var form = $('#viewForm'), sending = false, customTeaEnabled = $('#customTeaEnabled');
+    function syncCustomTeaFields() {
+        $('#customTeaFields').hidden = !customTeaEnabled.checked;
+        $('#customTeaBagCountWrap').hidden = $('#customTeaPack').value !== 'tea_bags';
+    }
+    customTeaEnabled.addEventListener('change', syncCustomTeaFields);
+    $('#customTeaPack').addEventListener('change', syncCustomTeaFields);
+    syncCustomTeaFields();
     function showErrors(errors) {
         var first = null;
         $$('[data-err]', form).forEach(function (s) {
@@ -1563,44 +1622,72 @@ $shopJson = json_encode([
             s.textContent = msg; input.setAttribute('aria-invalid', msg ? 'true' : 'false');
             if (msg && !first) first = input;
         });
+        $('#customTeaError').textContent = errors.custom_tea || '';
         if (first) first.focus();
-        return !first;
+        return !first && !errors.custom_tea;
     }
     function check() {
         var er = {}, f = form.elements;
         if (!f.name.value.trim()) er.name = 'Please enter your name.';
         if (f.phone.value.replace(/\D/g, '').length < 7) er.phone = 'Please enter a valid phone number.';
         if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) er.email = 'Please enter a valid email address so you can track the order.';
-        $('#formErr').textContent = cart.length ? '' : 'Your cart is empty. Please add at least one product.';
-        return showErrors(er) && cart.length > 0;
+        var customWeight=Number($('#customTeaWeight').value),customPacks=Number($('#customTeaPackCount').value),customBags=Number($('#customTeaBagCount').value);
+        var customValid = !customTeaEnabled.checked || ($('#customTeaProduct').value && customWeight>0&&customWeight<=1000000&&Number.isInteger(customPacks)&&customPacks>0&&customPacks<=9999&&($('#customTeaPack').value!=='tea_bags'||(Number.isInteger(customBags)&&customBags>0&&customBags<=10000)));
+        if (!customValid) er.custom_tea = 'Complete the custom tea product, weight, packing and quantity details.';
+        var hasCustom = customTeaEnabled.checked;
+        $('#formErr').textContent = cart.length || hasCustom ? '' : 'Your cart is empty. Add a product or choose a custom tea order.';
+        return showErrors(er) && (cart.length > 0 || hasCustom);
+    }
+    function updateDone(res) {
+        $('#doneRef').textContent = res.ref;
+        $('#doneTracking').href = res.tracking_url || 'track-order.php';
+        $('#doneMessage').textContent = res.emails_sent ? 'Order details and your tracking link have been emailed to you and AlexBC.' : 'Your order was recorded. Email delivery could not be confirmed; use the tracking link below.';
+        cart = []; save(); render(); form.elements.message.value = ''; customTeaEnabled.checked=false; $('#customTeaProduct').value=''; $('#customTeaWeight').value=''; $('#customTeaPackCount').value='1'; $('#customTeaBagCount').value=''; syncCustomTeaFields(); view('Done'); $('#cartTitle').focus();
     }
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (sending || !check()) return;
         var data = new FormData(form), btn = $('#send'), label = btn.innerHTML;
+        data.delete('custom_tea'); data.append('custom_tea', customTeaEnabled.checked ? '1' : '0');
         data.append('cart', JSON.stringify(cart));
         sending = true; btn.disabled = true; btn.textContent = 'Sending...';
         fetch(location.pathname, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
             .then(function (r) { return r.json(); })
             .then(function (res) {
                 if (!res.ok) { showErrors(res.errors || {}); $('#formErr').textContent = res.error; return; }
-                $('#doneRef').textContent = res.ref; cart = []; save(); render(); form.elements.message.value = ''; view('Done'); $('#cartTitle').focus();
+                updateDone(res);
             })
             .catch(function () { $('#formErr').textContent = 'The inquiry could not be sent. Please check your connection, or use WhatsApp.'; })
             .then(function () { sending = false; btn.disabled = false; btn.innerHTML = label; });
     });
     $$('[data-wa]').forEach(function (b) {
         b.addEventListener('click', function () {
-            if (!check()) return;
-            var list = linesFor(b.dataset.wa), f = form.elements, t = ['Hello AlexBC, I would like to inquire about:', ''];
+            if (sending || !check()) return;
+            var list = linesFor(b.dataset.wa), includeCustom = b.dataset.wa === 'tea' && customTeaEnabled.checked;
+            if (!list.length && !includeCustom) { $('#formErr').textContent = b.dataset.wa === 'tea' ? 'There are no tea products in your cart.' : 'There are no other products in your cart.'; return; }
+            var f = form.elements, t = ['Hello AlexBC, I would like to inquire about:', ''];
             list.forEach(function (l) { t.push('• ' + l.qty + ' x ' + fullName(l) + (priceOf(l) === null ? '' : ' = ' + money(priceOf(l) * l.qty))); });
             var sumAll = list.reduce(function (a, l) { return a + (priceOf(l) || 0) * l.qty; }, 0);
             if (sumAll) t.push('', 'Estimated total: ' + money(sumAll));
+            if (includeCustom) t.push('Custom tea: ' + $('#customTeaPackCount').value + ' x ' + $('#customTeaProduct').selectedOptions[0].textContent + ', ' + $('#customTeaWeight').value + ' ' + $('#customTeaUnit').value + ' per pack, ' + ($('#customTeaPack').value === 'tea_bags' ? $('#customTeaBagCount').value + ' tea bags per pack' : 'loose tea packet') + ' (price to be confirmed)');
             t.push('', 'Name: ' + f.name.value.trim(), 'Phone: ' + f.phone.value.trim());
             if (f.email.value.trim()) t.push('Email: ' + f.email.value.trim());
             if (f.place.value.trim()) t.push('Company / city: ' + f.place.value.trim());
             if (f.message.value.trim()) t.push('', f.message.value.trim());
-            window.open('https://wa.me/' + SHOP.lines[b.dataset.wa].wa + '?text=' + encodeURIComponent(t.join('\n')), '_blank', 'noopener');
+            var waWindow = window.open('about:blank', '_blank');
+            var data = new FormData(form); data.delete('custom_tea'); data.append('custom_tea', includeCustom ? '1' : '0'); data.append('cart', JSON.stringify(list));
+            sending = true; $$('[data-wa]').forEach(function (button) { button.disabled = true; });
+            fetch(location.pathname, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res.ok) { showErrors(res.errors || {}); $('#formErr').textContent = res.error; if (waWindow) waWindow.close(); return; }
+                    t.push('', 'Order reference: ' + res.ref, 'Track order: ' + res.tracking_url);
+                    var waUrl = 'https://wa.me/' + SHOP.lines[b.dataset.wa].wa + '?text=' + encodeURIComponent(t.join('\n'));
+                    if (waWindow) waWindow.location.href = waUrl; else location.href = waUrl;
+                    updateDone(res);
+                })
+                .catch(function () { $('#formErr').textContent = 'The order could not be recorded. Please try Send Inquiry again.'; if (waWindow) waWindow.close(); })
+                .then(function () { sending = false; $$('[data-wa]').forEach(function (button) { button.disabled = false; }); });
         });
     });
 
@@ -1657,3 +1744,4 @@ $shopJson = json_encode([
 </script>
 </body>
 </html>
+
