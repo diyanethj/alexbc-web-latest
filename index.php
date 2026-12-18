@@ -644,7 +644,8 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
         .fp.fp-down .site-header { top: 0; }
 
         /* banner fills the first screen */
-        .fp .hero { min-height: calc(100vh - var(--chrome, 112px) - 44px); flex: 1 0 auto; }
+        .fp .ticker { flex: 0 0 auto; }
+        .fp .hero { min-height: calc(100vh - var(--chrome, 112px) - var(--ticker-h, 48px)); flex: 1 0 auto; }
         .fp .hero .container { padding-top: 28px; padding-bottom: 20px; }
         .fp .hero-controls { padding-bottom: 26px; }
         .fp .hero h1 { font-size: clamp(36px, min(4.6vw, 7.2vh), 64px); margin: 16px 0 14px; }
@@ -1318,11 +1319,14 @@ $waText = rawurlencode('Hi, I would like to know more about your consultancy ser
     /* ---------- Full-screen sections, each with its own transition (desktop) ---------- */
     var fpOn = false, idx = 0, locked = false, needPause = false, lastWheel = 0, acc = 0, lockTimer, leaveTimer;
     var topBar = $('.top-bar');
-    function wantFP() { return innerWidth > 992 && innerHeight >= 600 && !reduceMotion; }
+    // Short laptop viewports need normal page scrolling so the ticker and
+    // homepage hero are not forced into a fixed screen and clipped below it.
+    function wantFP() { return innerWidth > 992 && innerHeight >= 800 && !reduceMotion; }
     function measureChrome() {
         var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
         body.style.setProperty('--tb', topBar.offsetHeight + 'px');
         body.style.setProperty('--chrome', (topBar.offsetHeight + hh) + 'px');
+        body.style.setProperty('--ticker-h', $('.ticker').offsetHeight + 'px');
     }
     function activateSlide(slide) {
         if (!revealStarted) return;

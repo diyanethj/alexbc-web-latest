@@ -741,7 +741,7 @@ $pageUrl = $site['url'] . '/our-team.php';
         <article class="featured reveal">
             <div>
                 <div class="profile-image">
-                    <img src="images/consultants/pradeep.png" alt="Pradeep Alexander - Managing Director" width="300" height="300">
+                    <img src="images/uploads/consultants/pradeep.png" alt="Pradeep Alexander - Managing Director" width="300" height="300">
                 </div>
                 <div class="profile-exp"><strong>25+</strong><span>Years of experience</span></div>
             </div>
@@ -1020,7 +1020,9 @@ $team = array_map(function ($member) {
     /* ---------- Full-screen sections, each with its own transition (desktop) ---------- */
     var fpOn = false, idx = 0, locked = false, needPause = false, lastWheel = 0, acc = 0, lockTimer, leaveTimer;
     var topBar = $('.top-bar');
-    function wantFP() { return innerWidth > 992 && innerHeight >= 600 && !reduceMotion; }
+    // Short laptop viewports need normal page scrolling so the hero and ticker
+    // are not compressed into a fixed screen and clipped below the fold.
+    function wantFP() { return innerWidth > 992 && innerHeight >= 800 && !reduceMotion; }
     function measureChrome() {
         var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
         body.style.setProperty('--tb', topBar.offsetHeight + 'px');
