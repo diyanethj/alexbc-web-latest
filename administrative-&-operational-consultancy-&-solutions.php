@@ -22,6 +22,8 @@ $site = [
 $year = date('Y');
 function e($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 $waText = rawurlencode('Hey, can I know about your consultancy services?');
+$consultancyServiceGroups = ['finance'=>[], 'operations'=>[], 'education'=>[]];
+foreach (alex_consultancy_services() as $service) $consultancyServiceGroups[$service['service_group']][] = $service;
 $pageUrl = $site['url'] . '/administrative-%26-operational-consultancy-%26-solutions.php';
 ?>
 <!DOCTYPE html>
@@ -781,6 +783,7 @@ $pageUrl = $site['url'] . '/administrative-%26-operational-consultancy-%26-solut
                 <span class="eyebrow">What we offer</span>
                 <h2>Our financial services <em>include</em></h2>
             </div>
+            <?php if (!empty($consultancyServiceGroups['finance'])): ?><style>.tab-pane[data-tab="tab1"] > .toggle-list:not(.db-services){display:none}</style><div class="toggle-list db-services"><?php alex_render_consultancy_services($consultancyServiceGroups['finance'],'accordion'); ?></div><?php endif; ?>
             <div class="toggle-list">
                 <details class="toggle-item reveal" open>
                     <summary><span class="icon"><i class="fa-solid fa-file-invoice-dollar"></i></span> <span class="label">Financial Reporting</span> <i class="fa-solid fa-chevron-down arrow"></i></summary>
@@ -843,6 +846,7 @@ $pageUrl = $site['url'] . '/administrative-%26-operational-consultancy-%26-solut
                 <span class="eyebrow">What we offer</span>
                 <h2>Our services <em>include</em></h2>
             </div>
+            <?php if (!empty($consultancyServiceGroups['operations'])): ?><style>.tab-pane[data-tab="tab2"] > .toggle-list:not(.db-services){display:none}</style><div class="toggle-list cols-4 db-services"><?php alex_render_consultancy_services($consultancyServiceGroups['operations'],'accordion'); ?></div><?php endif; ?>
             <div class="toggle-list cols-4">
                 <details class="toggle-item reveal" open>
                     <summary><span class="icon"><i class="fa-solid fa-diagram-project"></i></span> <span class="label">Planning &amp; Project Management</span> <i class="fa-solid fa-chevron-down arrow"></i></summary>
@@ -882,6 +886,7 @@ $pageUrl = $site['url'] . '/administrative-%26-operational-consultancy-%26-solut
                 <span class="eyebrow">What we offer</span>
                 <h2>Our expertise <em>includes</em></h2>
             </div>
+            <?php if (!empty($consultancyServiceGroups['education'])): ?><style>.tab-pane[data-tab="tab3"] > .toggle-list:not(.db-services){display:none}</style><ul class="toggle-list db-services"><?php alex_render_consultancy_services($consultancyServiceGroups['education'],'list'); ?></ul><?php endif; ?>
             <ul class="toggle-list">
                 <?php foreach (['Online and Technical Education Support', 'Teacher Training and Development', 'Developing National and International Partnerships', 'Career Advice and Guidance', 'Curriculum Development', 'Certificate, Diploma, HND, Degree & Master level program development (UGC, TVEC, OTHM, etc)', 'Leadership Support for School Administrators', 'Institutional Approvals for Educational Organizations (UGC, TVEC, Pearson, OTHM, etc)', 'Advising on Teaching and Learning Processes'] as $item): ?>
                     <li class="toggle-item reveal"><span class="icon"><i class="fa-solid fa-check"></i></span> <?= e($item) ?></li>

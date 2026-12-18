@@ -39,6 +39,94 @@ function alex_site_social(string $key): string
     $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
     return in_array($scheme, ['https','http'], true) ? $url : '#';
 }
+function alex_consultancy_services(): array
+{
+    $db = alex_site_db();
+    if (!$db) return [];
+    try {
+        $rows = $db->query("SELECT service_group,title,icon,subpoints_json FROM consultancy_services WHERE is_active=1 ORDER BY service_group,sort_order,id")->fetchAll();
+        foreach ($rows as &$row) {
+            $points = json_decode((string)($row['subpoints_json'] ?? '[]'), true);
+            $row['subpoints'] = is_array($points) ? array_values(array_filter($points, 'is_string')) : [];
+        }
+        unset($row);
+        return $rows;
+    } catch (Throwable $e) { error_log('AlexBC consultancy services load failed: '.$e->getMessage()); return []; }
+}
+function alex_render_consultancy_services(array $rows, string $layout = 'accordion'): void
+{
+    echo alex_consultancy_services_markup($rows, $layout);
+}
+function alex_consultancy_services_markup(array $rows, string $layout = 'accordion'): string
+{
+    $html = '';
+    foreach ($rows as $row) {
+        $title = alex_site_h($row['title'] ?? '');
+        $icon = preg_match('/^fa-[a-z0-9-]{1,80}$/', (string)($row['icon'] ?? '')) ? (string)$row['icon'] : 'fa-check';
+        if ($layout === 'accordion') {
+            $html .= '<details class="toggle-item reveal" open><summary><span class="icon"><i class="fa-solid '.alex_site_h($icon).'"></i></span> <span class="label">'.$title.'</span> <i class="fa-solid fa-chevron-down arrow"></i></summary>';
+            if (!empty($row['subpoints'])) { $html .= '<ul class="toggle-detail">'; foreach ($row['subpoints'] as $point) $html .= '<li>'.alex_site_h($point).'</li>'; $html .= '</ul>'; }
+            $html .= '</details>';
+        } else {
+            $html .= '<li class="toggle-item reveal"><span class="icon"><i class="fa-solid '.alex_site_h($icon).'"></i></span> '.$title;
+            if (!empty($row['subpoints'])) { $html .= '<ul class="toggle-detail">'; foreach ($row['subpoints'] as $point) $html .= '<li>'.alex_site_h($point).'</li>'; $html .= '</ul>'; }
+            $html .= '</li>';
+        }
+    }
+    return $html;
+}
+function alex_find_html_element_span(string $html, string $pattern, int $offset = 0): ?array
+{
+    if (!preg_match($pattern, $html, $match, PREG_OFFSET_CAPTURE, $offset)) return null;
+    $opening = $match[0][0]; $start = $match[0][1];
+    if (!preg_match('/^<([A-Za-z][A-Za-z0-9:-]*)\b/', $opening, $tagMatch)) return null;
+    $tag = $tagMatch[1]; $innerStart = $start + strlen($opening);
+    if (preg_match('~/\s*>$~', $opening)) return [$start, $innerStart, $innerStart];
+    $tokens = '~</?'.preg_quote($tag,'~').'\b[^>]*>~i';
+    if (!preg_match_all($tokens, $html, $all, PREG_OFFSET_CAPTURE, $innerStart)) return null;
+    $depth = 1;
+    foreach ($all[0] as $token) {
+        if (preg_match('~^</~', $token[0])) $depth--;
+        elseif (!preg_match('~/\s*>$~', $token[0])) $depth++;
+        if ($depth === 0) return [$start, $innerStart, $token[1]];
+    }
+    return null;
+}
+function alex_apply_consultancy_services(string $html): string
+{
+    $db = alex_site_db();
+    if (!$db) return $html;
+    try {
+        $rows = $db->query('SELECT service_group,title,icon,subpoints_json FROM consultancy_services WHERE is_active=1 ORDER BY service_group,sort_order,id')->fetchAll();
+        $groups = ['finance'=>[], 'operations'=>[], 'education'=>[]];
+        foreach ($rows as $row) {
+            if (!isset($groups[$row['service_group']])) continue;
+            $points = json_decode((string)($row['subpoints_json'] ?? '[]'), true);
+            $row['subpoints'] = is_array($points) ? array_values(array_filter($points, 'is_string')) : [];
+            $groups[$row['service_group']][] = $row;
+        }
+        foreach (['finance'=>'tab1','operations'=>'tab2','education'=>'tab3'] as $group=>$tab) {
+            $section = alex_find_html_element_span($html, '~<section\b(?=[^>]*\bid\s*=\s*(["\'])services\1)[^>]*>~i');
+            if (!$section) continue;
+            $sectionEnd = stripos($html, '</section>', $section[1]);
+            if ($sectionEnd === false) continue;
+            $sectionHtml = substr($html, $section[0], $sectionEnd + 10 - $section[0]);
+            $pane = alex_find_html_element_span($sectionHtml, '~<div\b(?=[^>]*\bdata-tab\s*=\s*(["\'])'.preg_quote($tab,'~').'\1)[^>]*>~i');
+            if (!$pane) continue;
+            $paneHtml = substr($sectionHtml, $pane[0], $pane[2] + strlen('</div>') - $pane[0]);
+            $list = alex_find_html_element_span($paneHtml, '~<(div|ul)\b(?=[^>]*\bclass\s*=\s*(["\'])[^"\']*\btoggle-list\b[^"\']*\2)[^>]*>~i');
+            if (!$list) continue;
+            $listTag = preg_match('~^<(ul)\b~i', substr($paneHtml,$list[0])) ? 'ul' : 'div';
+            $listHtml = substr($paneHtml,$list[0],$list[2]+strlen('</'.$listTag.'>')-$list[0]);
+            $layout = stripos($listHtml,'<details') !== false ? 'accordion' : 'list';
+            $itemsHtml = alex_consultancy_services_markup($groups[$group], $layout);
+            $paneHtml = substr($paneHtml,0,$list[1]).$itemsHtml.substr($paneHtml,$list[2]);
+            $sectionHtml = substr($sectionHtml,0,$pane[0]).$paneHtml.substr($sectionHtml,$pane[2]+strlen('</div>'));
+            $html = substr($html,0,$section[0]).$sectionHtml.substr($html,$sectionEnd+10);
+        }
+        return $html;
+    } catch (Throwable $e) { error_log('AlexBC consultancy services render failed: '.$e->getMessage()); return $html; }
+}
 function alex_site_h($value): string { return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
 function alex_apply_public_settings(string $html): string
@@ -117,6 +205,7 @@ function alex_render_public_page(string $html): string
                 if (!empty($page['title'])) $html=preg_replace('~<title\b[^>]*>.*?</title>~is','<title>'.alex_site_h($page['title']).'</title>',$html,1)??$html;
             }
         } catch (Throwable $e) { $pageLoadFailed = true; error_log('AlexBC managed page load failed: '.$e->getMessage()); }
+        if ($page && !$pageLoadFailed) $html = alex_apply_consultancy_services($html);
         if (($pageLoadFailed || !$page) && in_array($filename,$databasePages,true)) {
             http_response_code(503);
             $message = $pageLoadFailed ? 'Page content is temporarily unavailable.' : 'This public page has no active database content record.';
