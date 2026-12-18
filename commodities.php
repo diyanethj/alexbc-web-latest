@@ -8,6 +8,27 @@ try {
     $settings = $db->query('SELECT setting_key,setting_value FROM site_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
     $site = ['name'=>$settings['site_name']??'', 'url'=>$settings['site_url']??'', 'email'=>$settings['contact_email']??'', 'phone'=>$settings['contact_phone']??'', 'phone_raw'=>preg_replace('/\\D+/','',$settings['contact_phone']??''), 'wa'=>$settings['whatsapp_number']??'', 'city'=>$settings['city']??'', 'logo'=>$settings['site_logo']??'', 'social'=>['facebook-f'=>alex_site_social('social_facebook'),'x-twitter'=>alex_site_social('social_x'),'linkedin-in'=>alex_site_social('social_linkedin'),'instagram'=>alex_site_social('social_instagram'),'youtube'=>alex_site_social('social_youtube')]];
     $lines = ['tea'=>['label'=>'Tea','phone'=>$settings['tea_contact_phone']??'', 'raw'=>$settings['tea_contact_phone_raw']??'', 'wa'=>$settings['tea_whatsapp_number']??''], 'main'=>['label'=>'Other items','phone'=>$site['phone'],'raw'=>$site['phone_raw'],'wa'=>$site['wa']]];
+    // Admin numbers may be entered in local Sri Lankan format (e.g. 0771234567).
+    // WhatsApp requires country code digits without a leading plus sign.
+    $toWhatsAppDigits = static function ($number): string {
+        $digits = preg_replace('/\D+/', '', (string)$number);
+        if ($digits === '') return '';
+        if (str_starts_with($digits, '00')) $digits = substr($digits, 2);
+        if (str_starts_with($digits, '0')) return '94' . substr($digits, 1);
+        return str_starts_with($digits, '94') ? $digits : '94' . $digits;
+    };
+    $toLocalDisplay = static function ($number): string {
+        $digits = preg_replace('/\D+/', '', (string)$number);
+        if (str_starts_with($digits, '0094')) return '0' . substr($digits, 4);
+        if (str_starts_with($digits, '94')) return '0' . substr($digits, 2);
+        return (string)$number;
+    };
+    $site['phone'] = $toLocalDisplay($site['phone']);
+    foreach ($lines as &$line) $line['phone'] = $toLocalDisplay($line['phone']);
+    unset($line);
+    $site['wa'] = $toWhatsAppDigits($site['wa']);
+    foreach ($lines as &$line) $line['wa'] = $toWhatsAppDigits($line['wa']);
+    unset($line);
     $showSamples = ($settings['show_sample_products']??'1') !== '0';
     $categories = [];
     foreach ($db->query('SELECT * FROM categories WHERE is_active=1 ORDER BY sort_order,id')->fetchAll() as $c) {
