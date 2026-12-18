@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if(isset($_GET['expired'])): ?><div class="auth-notice" role="status"><span>↻</span><p>Your session expired. Please sign in again.</p></div><?php endif ?>
             <?php if($error): ?><div class="auth-error" role="alert"><span class="error-symbol">!</span><div><strong><?=str_contains($error,'Too many')?'Pause for a moment':'That didn’t match'?></strong><p><?=e($error)?></p></div></div><?php endif ?>
             <form class="auth-form" method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label class="auth-field">Email address<input name="email" type="email" required autocomplete="username" placeholder="you@alexbc.lk" value="<?=e($_POST['email']??'')?>"></label><label class="auth-field">Password<input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></label><button class="auth-submit" type="submit"><span>Sign in securely</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button></form>
-            <div class="auth-card-foot"><span><i></i> Protected admin access</span><a href="setup.php">Initial setup</a></div>
+            <div class="auth-card-foot"><span><i></i> Protected admin access</span><span>AlexBC Admin</span></div>
             <?php endif ?>
         </div>
         <footer class="auth-footer"><span>© <?=date('Y')?> Alex Business Consultancy</span><span>Private and secure</span></footer>

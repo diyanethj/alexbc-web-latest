@@ -182,6 +182,44 @@ function alex_replace_element(string $html, string $id, string $replacement): ?s
     return substr($html,0,$innerStart).$replacement.substr($html,$innerEnd);
 }
 
+function alex_apply_global_site_effects(string $html): string
+{
+    $popupEnabled = alex_site_setting('popup_enabled', '0') === '1';
+    $popupImages = json_decode(alex_site_setting('popup_images', '[]'), true);
+    if (!is_array($popupImages) || !$popupImages) {
+        $legacyImage = alex_site_setting('popup_image', '');
+        $popupImages = $legacyImage !== '' ? [['path'=>$legacyImage,'enabled'=>true,'order'=>1]] : [];
+    }
+    $popupImages = array_values(array_filter($popupImages, static fn($image) => is_array($image) && !empty($image['enabled']) && is_string($image['path'] ?? null) && str_starts_with($image['path'],'images/uploads/') && !str_contains($image['path'],'..')));
+    usort($popupImages, static fn($a,$b) => ((int)($a['order'] ?? 0)) <=> ((int)($b['order'] ?? 0)));
+    $popupImagePaths = array_values(array_map(static fn($image) => $image['path'], $popupImages));
+    $popupPages = json_decode(alex_site_setting('popup_pages', '[]'), true);
+    $pageSlug = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''), '.php');
+    $showPopup = $popupEnabled && is_array($popupPages) && in_array($pageSlug, $popupPages, true) && $popupImagePaths;
+    $seasonal = alex_site_setting('seasonal_animation', 'none');
+    if (!in_array($seasonal, ['christmas','new_year'], true)) $seasonal = 'none';
+    if (!$showPopup && $seasonal === 'none') return $html;
+
+    $effects = '<style>
+    .alex-site-popup{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(7,20,33,.78);backdrop-filter:blur(7px);animation:alex-popup-in .28s ease both}
+    .alex-site-popup[hidden]{display:none}.alex-site-popup-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;max-width:min(94vw,1000px);max-height:92vh;padding:18px;border:1px solid #ffffff2a;border-radius:18px;background:#102a3e;box-shadow:0 25px 90px #0008;animation:alex-popup-card-in .38s cubic-bezier(.2,.9,.25,1.2) both}.alex-site-popup-figure{min-width:0;margin:0;text-align:center}.alex-site-popup-figure img{display:block;max-width:min(78vw,850px);max-height:78vh;object-fit:contain;border-radius:10px}.alex-site-popup-close{position:absolute;top:-14px;right:-14px;z-index:2;width:42px;height:42px;padding:0;border:2px solid white;border-radius:50%;background:#102a3e;color:#fff;font:500 27px/1 Arial;box-shadow:0 5px 20px #0005;cursor:pointer}.alex-site-popup-close:hover,.alex-site-popup-arrow:hover{background:#087f76}.alex-site-popup-arrow{width:42px;height:48px;padding:0;border:1px solid #ffffff38;border-radius:11px;background:#ffffff14;color:#fff;font:400 30px/1 Arial;cursor:pointer}.alex-site-popup-count{display:block;margin-top:11px;color:#d7e4ea;font:600 12px/1.4 Arial,sans-serif}.alex-site-popup[hidden] .alex-site-popup-card{animation:none}@keyframes alex-popup-in{from{opacity:0}to{opacity:1}}@keyframes alex-popup-card-in{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+    #alex-seasonal-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2147482000;pointer-events:none}
+    @media(max-width:600px){.alex-site-popup-card{gap:7px;padding:12px}.alex-site-popup-arrow{width:34px;height:42px}.alex-site-popup-figure img{max-width:66vw;max-height:76vh}.alex-site-popup-close{top:-11px;right:-9px;width:36px;height:36px}}
+    .alex-site-popup,.alex-site-popup *{cursor:auto!important}.alex-site-popup button{cursor:pointer!important}body.alex-popup-open.has-cursor,body.alex-popup-open.has-cursor *{cursor:auto!important}
+    .alex-site-popup-card{display:block;width:max-content;max-width:60vw;max-height:88vh;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}.alex-site-popup-figure{position:relative;display:block;width:max-content;max-width:60vw;max-height:88vh;margin:0;text-align:center}.alex-site-popup-figure img{display:block;max-width:60vw;max-height:88vh;border-radius:14px;object-fit:contain}.alex-site-popup-arrow{position:absolute;top:50%;z-index:1;transform:translateY(-50%);background:rgba(10,25,40,.72);border-color:#ffffff70}.alex-popup-previous{left:12px}.alex-popup-next{right:12px}.alex-site-popup-count{position:absolute;right:50%;bottom:12px;transform:translateX(50%);margin:0;padding:6px 11px;border-radius:20px;background:rgba(10,25,40,.72);color:#fff}.alex-site-popup-close{top:-14px;right:-14px}
+    @media(max-width:600px){.alex-site-popup-card,.alex-site-popup-figure{max-width:60vw;max-height:86vh}.alex-site-popup-figure img{max-width:60vw;max-height:86vh}.alex-popup-previous{left:8px}.alex-popup-next{right:8px}}
+    @media(prefers-reduced-motion:reduce){.alex-site-popup,.alex-site-popup-card{animation:none}}
+    </style>';
+    if ($showPopup) {
+        $effects .= '<div class="alex-site-popup" id="alexSitePopup" role="dialog" aria-modal="true" aria-label="Site announcement" hidden><div class="alex-site-popup-card"><button class="alex-site-popup-close" type="button" aria-label="Close popup">&times;</button><button class="alex-site-popup-arrow alex-popup-previous" type="button" aria-label="Previous image">&#8249;</button><figure class="alex-site-popup-figure"><img id="alexPopupImage" src="" alt="Site announcement"><figcaption class="alex-site-popup-count" id="alexPopupCount"></figcaption></figure><button class="alex-site-popup-arrow alex-popup-next" type="button" aria-label="Next image">&#8250;</button></div></div><script>(function(){var modal=document.getElementById("alexSitePopup"),image=document.getElementById("alexPopupImage"),count=document.getElementById("alexPopupCount"),slides='.json_encode($popupImagePaths,JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_AMP|JSON_HEX_QUOT).',index=0,key="alex-popup-dismissed:"+JSON.stringify(slides),timer=null;try{if(sessionStorage.getItem(key)==="1")return;}catch(e){}function showSlide(){image.src=slides[index];count.textContent=slides.length>1?(index+1)+" / "+slides.length:"";}function step(direction){index=(index+direction+slides.length)%slides.length;showSlide();}function hide(){modal.hidden=true;document.body.classList.remove("alex-popup-open");if(timer)clearInterval(timer);try{sessionStorage.setItem(key,"1");}catch(e){}}modal.querySelector(".alex-site-popup-close").addEventListener("click",hide);modal.addEventListener("click",function(e){if(e.target===modal)hide();});modal.querySelector(".alex-popup-previous").addEventListener("click",function(){step(-1);});modal.querySelector(".alex-popup-next").addEventListener("click",function(){step(1);});document.addEventListener("keydown",function(e){if(modal.hidden)return;if(e.key==="Escape")hide();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);});window.setTimeout(function(){showSlide();modal.hidden=false;document.body.classList.add("alex-popup-open");if(slides.length>1)timer=window.setInterval(function(){step(1);},4500);},1500);})();</script>';
+    }
+    if ($seasonal !== 'none') {
+        $effects .= '<canvas id="alex-seasonal-canvas" aria-hidden="true"></canvas><script>(function(){var mode='.json_encode($seasonal).',canvas=document.getElementById("alex-seasonal-canvas"),ctx=canvas.getContext("2d");if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){canvas.remove();return;}var w,h,dpr=Math.min(window.devicePixelRatio||1,2),items=[],last=0;function resize(){w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}resize();addEventListener("resize",resize,{passive:true});if(mode==="christmas"){var count=Math.min(95,Math.max(35,Math.round(w/14)));for(var i=0;i<count;i++)items.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*3,v:.7+Math.random()*1.8,s:.3+Math.random()*1.1,a:.3+Math.random()*.6,p:Math.random()*6.28});function draw(t){if(t-last<28){requestAnimationFrame(draw);return;}last=t;ctx.clearRect(0,0,w,h);for(var j=0;j<items.length;j++){var f=items[j];f.y+=f.v;f.x+=Math.sin(t*.0007+f.p)*f.s;if(f.y>h+6){f.y=-8;f.x=Math.random()*w;}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.fill();}requestAnimationFrame(draw);}requestAnimationFrame(draw);}else{var colors=["#ffd166","#ef476f","#06d6a0","#4cc9f0","#c77dff","#ffffff","#ff8fab","#9bf6ff"],rockets=[];function burst(x,y,color){var n=72+Math.floor(Math.random()*45),offset=Math.random()*Math.PI*2;for(var i=0;i<n;i++){var a=Math.PI*2*i/n+offset,s=1.5+Math.random()*4.1,life=58+Math.random()*48;items.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:life,max:life,size:.8+Math.random()*1.8,color:Math.random()<.16?"#fff":color,tail:1.5+Math.random()*3});}for(var j=0;j<18;j++){var sa=Math.PI*2*Math.random(),ss=.5+Math.random()*2.3,sl=34+Math.random()*28;items.push({x:x,y:y,vx:Math.cos(sa)*ss,vy:Math.sin(sa)*ss,life:sl,max:sl,size:.6+Math.random(),color:"#fff3c4",tail:2});}}function launch(){var x=innerWidth*(.08+Math.random()*.84),color=colors[Math.floor(Math.random()*colors.length)];rockets.push({x:x,y:h+8,px:x,py:h+8,vx:(Math.random()-.5)*.75,vy:-(5+Math.random()*2.5),target:h*(.14+Math.random()*.43),color:color});}for(var initial=0;initial<4;initial++)setTimeout(launch,initial*230);var next=0;function draw(t){if(t-last<24){requestAnimationFrame(draw);return;}last=t;ctx.clearRect(0,0,w,h);if(t>next){var salvo=2+Math.floor(Math.random()*2);for(var s=0;s<salvo;s++)setTimeout(launch,s*100);next=t+420+Math.random()*280;}for(var r=rockets.length-1;r>=0;r--){var rocket=rockets[r];rocket.px=rocket.x;rocket.py=rocket.y;rocket.x+=rocket.vx;rocket.y+=rocket.vy;rocket.vy+=.025;ctx.globalAlpha=.85;ctx.strokeStyle=rocket.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rocket.px,rocket.py);ctx.lineTo(rocket.x,rocket.y);ctx.stroke();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(rocket.x,rocket.y,2.2,0,Math.PI*2);ctx.fill();if(rocket.y<=rocket.target||rocket.vy>=0){burst(rocket.x,rocket.y,rocket.color);rockets.splice(r,1);}}for(var i=items.length-1;i>=0;i--){var p=items[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.994;p.vy*=.994;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.x-p.vx*p.tail,p.y-p.vy*p.tail);ctx.lineTo(p.x,p.y);ctx.stroke();if(p.life<=0)items.splice(i,1);}ctx.globalAlpha=1;requestAnimationFrame(draw);}requestAnimationFrame(draw);}})();</script>';
+    }
+    $close = strripos($html, '</body>');
+    return $close === false ? $html : substr($html, 0, $close).$effects.substr($html, $close);
+}
+
 function alex_render_public_page(string $html): string
 {
     if ($html === '' || stripos($html, '</body>') === false) return $html;
@@ -219,7 +257,7 @@ function alex_render_public_page(string $html): string
         $q = $db->prepare('SELECT page_slug,section_key,title,subtitle,body,image FROM page_sections WHERE is_active=1 AND (page_slug=? OR page_slug=?) ORDER BY sort_order,id');
         $q->execute([$filename, '*']);
         $sections = $q->fetchAll();
-        if (!$sections) return alex_apply_public_settings($html);
+        if (!$sections) return alex_apply_global_site_effects(alex_apply_public_settings($html));
         $append = [];
         foreach ($sections as $section) {
             $title = trim((string)$section['title']); $subtitle = trim((string)$section['subtitle']); $body = trim((string)$section['body']); $image = trim((string)$section['image']);
@@ -240,7 +278,7 @@ function alex_render_public_page(string $html): string
             $pos = strripos($html, '</body>');
             $html = substr($html, 0, $pos).$blocks.substr($html, $pos);
         }
-        return alex_apply_public_settings($html);
+        return alex_apply_global_site_effects(alex_apply_public_settings($html));
     } catch (Throwable $e) {
         error_log('AlexBC page content load failed: '.$e->getMessage());
         if (in_array($filename,$databasePages,true)) {
